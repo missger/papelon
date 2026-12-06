@@ -10,7 +10,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "tsx --test tests/*.test.ts"
+    "test": "tsx --test tests/*.test.ts",
+    "previews": "tsx scripts/previews.ts",
+    "prebuild": "npm run previews"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.6",

@@ -1,0 +1,51 @@
+---
+import BarraApp from './BarraApp.astro';
+import InstalarApp from './InstalarApp.astro';
+import { ruta } from '../../lib/ruta';
+interface Props { actual?: string }
+const { actual } = Astro.props;
+---
+<BarraApp
+  franja={false}
+  actual={actual}
+  items={[
+    { id: 'inicio', href: ruta('/'), label: 'Inicio', icono: 'inicio' },
+    { id: 'navidad', href: ruta('/navidad/'), label: 'Navidad', icono: 'regalo' },
+    { id: 'carrito', href: ruta('/carrito/'), label: 'Carrito', icono: 'bolsa' },
+    { id: 'preguntas', href: ruta('/preguntas/'), label: 'Preguntas', icono: 'pregunta' },
+  ]}
+  accion={{ tipo: 'link', label: 'Diseñar', icono: 'pincel', href: ruta('/laboratorio/') }}
+/>
+<InstalarApp nombre="Papelón" />
+
+<script>
+  import { cantidad, leerCarrito } from '../../lib/carrito';
+  // Insignia del carrito en la barra (lee el carrito validado; sin storage queda oculta)
+  function pintar() {
+    const a = document.querySelector<HTMLAnchorElement>('.barra-app a[href$="/carrito/"]');
+    if (!a) return;
+    let n = 0;
+    try { n = cantidad(leerCarrito(localStorage)); } catch {}
+    let b = a.querySelector<HTMLElement>('.insignia-carrito');
+    if (!b) { b = document.createElement('b'); b.className = 'insignia-carrito'; a.append(b); }
+    b.textContent = String(n);
+    b.hidden = n === 0;
+    b.setAttribute('aria-label', `${n} en el carrito`);
+  }
+  document.addEventListener('astro:page-load', pintar);
+  addEventListener('papelon:carrito', pintar);
+</script>
+
+<style is:global>
+  :root {
+    --kit-bg: #0E0A07; --kit-fg: #FFFCF9; --kit-muted: #C6B8AA;
+    --kit-accent: #FFE100; --kit-accent-fg: #0E0A07;
+  }
+  .barra-app a { position: relative; }
+  .insignia-carrito {
+    position: absolute; top: 2px; right: calc(50% - 22px);
+    min-width: 18px; height: 18px; padding-inline: 4px; border-radius: 999px;
+    background: var(--tinta-magenta); color: #FFFFFF; font-size: 11px; line-height: 18px; text-align: center;
+  }
+  @media (min-width: 900px) { .barra-app { display: none; } body { padding-bottom: 0 !important; } }
+</style>

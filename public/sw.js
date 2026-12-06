@@ -1,8 +1,9 @@
-/* Service worker Toulouse — shell precacheado, HTML network-first, assets stale-while-revalidate. */
-const VERSION = 'tls-v3';
+/* Service worker Papelón — shell precacheado, HTML network-first, assets stale-while-revalidate. */
+const VERSION = 'ppl-v1';
 // Ruta base donde vive el sitio ("" en la raíz, "/toulouse-cafe-bistro" en GitHub Pages)
 const BASE = new URL(self.registration.scope).pathname.replace(/\/$/, '');
-const PAGINAS = [BASE + '/', BASE + '/carta'];
+// /laboratorio y /carrito no se precachean: red primero (sin conexión caen a la portada si nunca se visitaron)
+const PAGINAS = [BASE + '/', BASE + '/navidad', BASE + '/preguntas'];
 const SHELL = [...PAGINAS, ...['/manifest.webmanifest', '/favicon.svg', '/icons/icon-192.png', '/icons/icon-512.png'].map((p) => BASE + p)];
 
 // Las respuestas redirigidas no se pueden usar para navegación: se copian limpias.

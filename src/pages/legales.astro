@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Términos y privacidad · Papelón" description="Términos de compra y política de privacidad de Papelón (borrador)." noindex>
+  <section class="seccion">
+    <div class="contenedor texto">
+      <p class="borrador">[BORRADOR – revisar con abogado: derecho a retracto en productos personalizados y Ley 21.719 de datos personales]</p>
+      <h1 class="titulo">Términos y privacidad</h1>
+      <h2>Productos personalizados</h2>
+      <p>Cada papel se imprime con el diseño que tú armas. Por ser un producto hecho a pedido, una vez impreso no se puede devolver salvo falla de impresión o daño en el despacho; en ese caso lo reimprimimos sin costo.</p>
+      <h2>Tus fotos y textos</h2>
+      <p>Declaras que tienes derecho a usar las fotos y textos de tu diseño. No imprimimos logos, personajes con derechos de autor, fotos de terceros sin permiso ni contenido ofensivo. Revisamos cada foto antes de imprimir.</p>
+      <h2>Privacidad</h2>
+      <p>Las fotos se achican en tu teléfono antes de subirlas, lo que borra los datos de ubicación (EXIF/GPS). Guardamos las fotos de diseños no comprados por 30 días y los archivos de impresión hasta 60 días después de la entrega. Puedes pedir que borremos tus datos en cualquier momento escribiéndonos por WhatsApp.</p>
+      <h2>Precios</h2>
+      <p>Los precios incluyen IVA. El despacho se cobra aparte, a costo. Emitimos boleta por cada compra.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .texto { max-width: 70ch; }
+  .texto h2 { font-size: 1.25rem; font-weight: 800; margin-top: var(--space-4); }
+  .texto p { color: var(--ss-muted-foreground); }
+  .borrador { padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); background: var(--ss-warning); color: var(--ss-warning-foreground); font-weight: 700; }
+</style>

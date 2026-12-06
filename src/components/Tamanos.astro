@@ -1,0 +1,64 @@
+---
+import Precio from './Precio.astro';
+import { desde, precio, tablaPrecios, PRECIO_TUBO, PRECIO_DIGITAL } from '../data/precios';
+import { formatoPrecio } from '../lib/precio';
+const t = tablaPrecios();
+const tamanos = [
+  { nombre: '61×70', que: 'Joyas, tazas, libros, botellas, poleras. Si es chico, te sobra para otro regalo.', valor: desde('pliego') },
+  { nombre: 'XL 61×100', que: 'Zapatos, zapatillas, juguetes medianos.', valor: desde('pliego_xl') },
+  { nombre: 'A medida', que: 'Hasta 61×150 para la caja de la consola o el regalo que no cabe en ninguna parte.', valor: precio('a_medida', 'blanco', 105) },
+];
+const filas = [
+  { nombre: 'Pliego 61×70', p: t.pliego },
+  { nombre: 'Pliego XL 61×100', p: t.pliego_xl },
+  { nombre: 'Kit (2 pliegos + tarjeta + etiqueta)', p: t.kit },
+];
+---
+<div class="tamanos">
+  <ul role="list" class="lista">
+    {tamanos.map((x) => (
+      <li class="tam marcas-corte" data-reveal>
+        <b class="nombre">{x.nombre}</b>
+        <p>{x.que}</p>
+        <Precio valor={x.valor} desde />
+      </li>
+    ))}
+  </ul>
+
+  <div class="tabla-envoltorio" data-reveal>
+    <h3 class="h3">¿Por qué el color cuesta más?</h3>
+    <p class="muted">Porque la tinta no crece en los árboles. Un fondo blanco gasta poca; un full color, harta. Tú eliges.</p>
+    <div class="scroll" data-scroll-x tabindex="0" role="region" aria-label="Tabla de precios por tipo de fondo">
+      <table>
+        <thead><tr><th scope="col">Producto</th><th scope="col">Fondo blanco</th><th scope="col">Fondo pastel</th><th scope="col">Full color</th></tr></thead>
+        <tbody>
+          {filas.map((f) => (
+            <tr><th scope="row">{f.nombre}</th><td><Precio valor={f.p.blanco} /></td><td><Precio valor={f.p.pastel} /></td><td><Precio valor={f.p.color} /></td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted nota">Tubo personalizado: +{formatoPrecio(PRECIO_TUBO)} · Descarga digital (PDF para imprimir donde quieras): {formatoPrecio(PRECIO_DIGITAL)} · Precios con IVA. El despacho se cobra a costo, aparte.</p>
+  </div>
+</div>
+
+<style>
+  .tamanos { display: grid; gap: var(--space-8); }
+  .lista { display: grid; gap: var(--space-6); }
+  .tam { display: grid; gap: var(--space-2); padding: var(--space-5); margin: 10px; background: var(--ss-surface); border-radius: 4px; box-shadow: var(--sombra-papel); }
+  .nombre { font-family: var(--font-display); font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .tam p { color: var(--ss-muted-foreground); }
+  .tam :global(.precio) { font-weight: 700; font-size: 1.125rem; color: var(--ss-primary); }
+  .h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+  .tabla-envoltorio { display: grid; gap: var(--space-3); }
+  .muted { color: var(--ss-muted-foreground); }
+  .nota { font-size: 0.875rem; }
+  .scroll { overflow-x: auto; border-radius: var(--radius-card); background: var(--ss-surface); box-shadow: inset 0 0 0 1px var(--ss-border); }
+  table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+  th, td { padding: var(--space-3) var(--space-4); text-align: left; }
+  thead th { font-size: 0.875rem; color: var(--ss-muted-foreground); font-weight: 600; }
+  tbody tr + tr { border-top: 1px solid var(--ss-border); }
+  tbody th { font-weight: 600; min-width: 12ch; }
+  td :global(.precio) { font-weight: 700; }
+  @media (min-width: 760px) { .lista { grid-template-columns: repeat(3, 1fr); } }
+</style>

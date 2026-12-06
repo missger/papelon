@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import { ruta } from '../lib/ruta';
+import { HORARIO, RETIRO, whatsappUrl } from '../data/negocio';
+import { desde, PRECIO_DIGITAL, PRECIO_TUBO } from '../data/precios';
+import { ZONAS } from '../data/despacho';
+import { formatoPrecio } from '../lib/precio';
+const rmA = ZONAS.find((z) => z.id === 'rm-a')!.tarifa, rmB = ZONAS.find((z) => z.id === 'rm-b')!.tarifa;
+const preguntas = [
+  { p: '¿Qué tamaño necesito?', r: `En el laboratorio te preguntamos qué vas a envolver y te recomendamos el tamaño. El pliego 61×70 alcanza para joyas, tazas, libros, botellas y poleras; el XL 61×100 para zapatos y juguetes; y a medida llegamos hasta 61×150.` },
+  { p: '¿Cuánto cuesta?', r: `Depende del tamaño y de cuánta tinta usa tu diseño: el pliego 61×70 parte en ${formatoPrecio(desde('pliego'))} con fondo blanco. El laboratorio te muestra el precio exacto mientras diseñas, y te avisa si un fondo blanco te sale más barato.` },
+  { p: '¿Cuándo llega?', r: `${HORARIO.despacho} ${HORARIO.retiro} Días hábiles de lunes a viernes.` },
+  { p: '¿Dónde retiro?', r: `${RETIRO}. Te avisamos por WhatsApp cuando esté listo.` },
+  { p: '¿Cuánto cuesta el despacho?', r: `Lo cobramos a costo, sin ganancia: RM zona A ${formatoPrecio(rmA)}, RM zona B ${formatoPrecio(rmB)} y regiones según destino. Las tarifas todavía son referenciales.` },
+  { p: '¿Cómo llega el papel?', r: `Enrollado en un tubo de cartón, para que no se arrugue. El tubo personalizado con tu diseño cuesta ${formatoPrecio(PRECIO_TUBO)} adicionales.` },
+  { p: '¿Puedo imprimirlo yo?', r: `Sí: la descarga digital (${formatoPrecio(PRECIO_DIGITAL)}) es un PDF listo para imprimir donde quieras.` },
+  { p: '¿Puedo usar cualquier foto?', r: 'Solo fotos que sean tuyas o que tengas permiso de usar. Nada de logos, personajes ni fotos de famosos. Antes de imprimir revisamos cada foto.' },
+  { p: '¿Qué pasa con mis fotos?', r: 'En esta versión tus fotos no salen de tu teléfono: el diseño se guarda en tu navegador y las fotos nos las mandas por WhatsApp junto con el pedido. Las borramos una vez entregado.' },
+];
+---
+<Base title="Preguntas frecuentes · Papelón" description="Tamaños, precios, plazos, retiro, despacho y fotos." actual="preguntas">
+  <section class="seccion">
+    <div class="contenedor">
+      <h1 class="titulo">Preguntas frecuentes</h1>
+      <div class="lista">
+        {preguntas.map((x) => (
+          <details>
+            <summary>{x.p}</summary>
+            <p>{x.r}</p>
+          </details>
+        ))}
+      </div>
+      <p class="mas">¿Otra duda? <a href={whatsappUrl} target="_blank" rel="noopener">Escríbenos por WhatsApp<span class="sr-only"> (se abre en otra pestaña)</span></a> o mira los <a href={ruta('/legales/')}>términos</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lista { display: grid; border-top: 1px solid var(--ss-border); }
+  details { border-bottom: 1px solid var(--ss-border); }
+  summary { display: flex; align-items: center; min-height: 56px; font-weight: 700; font-size: 1.125rem; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; margin-left: auto; padding-left: var(--space-3); font-size: 1.5rem; color: var(--ss-primary); }
+  details[open] summary::after { content: '–'; }
+  details p { padding-bottom: var(--space-5); max-width: 62ch; color: var(--ss-muted-foreground); }
+  .mas a { font-weight: 700; color: var(--ss-primary); display: inline-block; min-height: var(--tap); line-height: var(--tap); }
+</style>

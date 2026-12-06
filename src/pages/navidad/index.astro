@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ruta } from '../../lib/ruta';
+import TarjetaPlantilla from '../../components/TarjetaPlantilla.astro';
+import { OCASIONES } from '../../data/ocasiones';
+import { PLANTILLAS } from '../../data/plantillas/index';
+const o = OCASIONES.find((x) => x.slug === 'navidad')!;
+---
+<Base title="Papel de regalo de Navidad personalizado · Papelón" description={o.bajada} actual="navidad">
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="cabeza">
+        <p class="eyebrow">Ocasión</p>
+        <h1 class="titulo">Navidad</h1>
+        <p class="bajada">{o.bajada}</p>
+        <nav aria-label="Subtemas" class="chips">
+          {o.subtemas.map((s) => <a href={ruta(`/navidad/${s.slug}/`)}>{s.nombre}</a>)}
+        </nav>
+      </div>
+      {o.subtemas.map((s, i) => (
+        <section class="subtema" aria-labelledby={`t-${s.slug}`}>
+          <div class="sub-cabeza">
+            <h2 id={`t-${s.slug}`} class="h2">{s.nombre}</h2>
+            <a href={ruta(`/navidad/${s.slug}/`)} class="ver">Ver {s.nombre.toLowerCase()} <span aria-hidden="true">→</span></a>
+          </div>
+          <ul role="list" class="grilla">
+            {PLANTILLAS.filter((p) => p.subtema === s.slug).map((p, j) => <li><TarjetaPlantilla plantilla={p} prioridad={i === 0 && j === 0} /></li>)}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cabeza { display: grid; gap: var(--space-4); }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .chips a { display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: var(--space-5); border-radius: var(--radius-pill); box-shadow: inset 0 0 0 2px var(--ss-foreground); font-weight: 700; text-decoration: none; }
+  .subtema { display: grid; gap: var(--space-4); padding-top: var(--space-6); }
+  .sub-cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; }
+  .h2 { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; }
+  .ver { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; color: var(--ss-primary); }
+  .grilla { display: grid; gap: var(--space-6); }
+  @media (min-width: 760px) { .grilla { grid-template-columns: repeat(3, 1fr); } }
+</style>

@@ -1,16 +1,164 @@
 ---
+import Base from '../layouts/Base.astro';
+import { ruta } from '../lib/ruta';
+import Envoltorio from '../components/Envoltorio.astro';
+import Tamanos from '../components/Tamanos.astro';
+import Precio from '../components/Precio.astro';
+import { OCASIONES } from '../data/ocasiones';
+import { previewDe, PLANTILLAS } from '../data/plantillas/index';
+import { desde } from '../data/precios';
+import { HORARIO, RETIRO } from '../data/negocio';
+const navidad = OCASIONES[0];
+const portada = (sub: string) => PLANTILLAS.find((p) => p.subtema === sub)!;
 ---
+<Base title="Papelón · Papel de regalo personalizado en Santiago" description="Diseña en tu celular papel de regalo con la cara, el nombre o el chiste del festejado. Mañana en tu casa o hoy en Inés de Suárez." actual="inicio">
+  <section class="hero">
+    <div class="contenedor hero-grid">
+      <div class="hero-texto">
+        <p class="eyebrow">Papel de regalo personalizado</p>
+        <h1 class="titulo hero-titulo">Regala un <em>papelón.</em></h1>
+        <p class="bajada">Diseñas tú, en el celular y en minutos: la cara del festejado, su nombre, un chiste interno y stickers. Mañana en tu casa, o hoy mismo en Inés de Suárez.</p>
+        <div class="acciones">
+          <a class="boton-primario" href={ruta('/laboratorio/')}>Diseña tu papel</a>
+          <a class="boton-secundario" href={ruta('/navidad/')}>Ver ideas de Navidad</a>
+        </div>
+        <p class="desde">Pliego 61×70 <Precio valor={desde('pliego')} desde /> · sin mínimos</p>
+      </div>
+    </div>
+  </section>
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+  <section class="seccion pasos-seccion" aria-labelledby="t-pasos">
+    <div class="contenedor">
+      <h2 id="t-pasos" class="titulo" data-reveal>Así de fácil</h2>
+      <ol class="pasos" role="list">
+        <li data-reveal><span class="num">1</span><b>Dinos qué vas a envolver</b><p>Polera, zapatos, la caja de la consola: te decimos qué tamaño necesitas.</p></li>
+        <li data-reveal><span class="num">2</span><b>Arma tu papel</b><p>Sube una foto, escribe el nombre, tira stickers y elige cómo se repite.</p></li>
+        <li data-reveal><span class="num">3</span><b>Lo imprimimos</b><p>Pide antes de las 12:00 y sale mañana. O retíralo hoy cerca del metro.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion diferida" aria-labelledby="t-ideas">
+    <div class="contenedor">
+      <div>
+        <p class="eyebrow">{navidad.nombre}</p>
+        <h2 id="t-ideas" class="titulo" data-reveal>Ideas para partir</h2>
+      </div>
+      <ul role="list" class="ideas">
+        {navidad.subtemas.map((s) => {
+          const img = previewDe(portada(s.slug).id);
+          return (
+            <li data-reveal>
+              <a href={ruta(`/navidad/${s.slug}/`)} class="idea">
+                <span class="hoja marcas-corte">
+                  <picture>
+                    <source srcset={ruta(img.avif)} type="image/avif" />
+                    <img src={ruta(img.webp)} width={img.w} height={img.h} alt={`Papel de regalo de Navidad: ${s.nombre}`} loading="lazy" decoding="async" />
+                  </picture>
+                </span>
+                <b>{s.nombre}</b>
+                <span class="muted">{s.descripcion}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion diferida envoltorio-seccion" aria-labelledby="t-envoltorio">
+    <div class="contenedor dos">
+      <div>
+        <h2 id="t-envoltorio" class="titulo" data-reveal>Lo ves envuelto <em>antes</em> de pedirlo</h2>
+        <p class="bajada" data-reveal>El laboratorio te muestra el regalo ya envuelto, con la forma de lo que vas a regalar. Lo que ves es lo que imprimimos: el mismo dibujo, a 150 puntos por pulgada.</p>
+      </div>
+      <Envoltorio />
+    </div>
+  </section>
+
+  <section class="seccion diferida" aria-labelledby="t-tamanos" id="tamanos">
+    <div class="contenedor">
+      <h2 id="t-tamanos" class="titulo" data-reveal>¿Qué tamaño necesito?</h2>
+      <Tamanos />
+    </div>
+  </section>
+
+  <section class="seccion diferida entrega" aria-labelledby="t-entrega">
+    <div class="contenedor">
+      <h2 id="t-entrega" class="titulo" data-reveal>Mañana en tu casa. <em>Hoy</em> en Inés de Suárez.</h2>
+      <ul role="list" class="promesas">
+        <li data-reveal><b data-promesa="despacho">Pide antes de las 12:00 y sale a despacho al día hábil siguiente</b><span class="muted">{HORARIO.despacho}</span></li>
+        <li data-reveal><b data-promesa="retiro">Pide antes de las 12:00 y retíralo el mismo día en la oficina</b><span class="muted">{RETIRO}.</span></li>
+        <li data-reveal><b>El laboratorio no cierra</b><span class="muted">{HORARIO.laboratorio} Diseña a las 3 de la mañana si quieres.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion diferida final">
+    <div class="contenedor final-caja">
+      <h2 class="titulo" data-reveal>¿Listo para el papelón?</h2>
+      <a class="boton-primario" href={ruta('/laboratorio/')} data-reveal>Diseña tu papel</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { promesa } from '../lib/entrega';
+  function pintar() {
+    for (const el of document.querySelectorAll<HTMLElement>('[data-promesa]')) {
+      const e = el.dataset.promesa as 'retiro' | 'despacho';
+      const t = promesa(new Date(), e).texto;
+      el.textContent = 'Si pides ahora: ' + t[0].toLowerCase() + t.slice(1);
+    }
+  }
+  document.addEventListener('astro:page-load', pintar);
+</script>
+
+<style>
+  .hero { padding-block: var(--space-8) var(--space-9); background:
+    radial-gradient(circle at 104% -2%, color-mix(in srgb, var(--tinta-amarilla) 55%, transparent) 0 90px, transparent 91px),
+    radial-gradient(circle at -6% 104%, color-mix(in srgb, var(--tinta-cian) 30%, transparent) 0 60px, transparent 61px); }
+  .hero-texto { display: grid; gap: var(--space-5); justify-items: start; }
+  .hero-titulo { font-size: clamp(2.75rem, 1.6rem + 6vw, 4rem); } /* 44 → 64 (D-002) */
+  .acciones { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .boton-primario, .boton-secundario {
+    display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap-cta); padding-inline: var(--space-6);
+    border-radius: var(--radius-pill); font-weight: 700; font-size: 1.125rem; text-decoration: none;
+    transition: transform var(--dur-fast) var(--ease-spring);
+  }
+  .boton-primario { background: var(--ss-primary); color: var(--ss-primary-foreground); box-shadow: 0 4px 0 var(--ss-primary-800); }
+  .boton-secundario { box-shadow: inset 0 0 0 2px var(--ss-foreground); color: var(--ss-foreground); }
+  .boton-primario:active, .boton-secundario:active { transform: translateY(2px); }
+  .desde { color: var(--ss-muted-foreground); }
+  .desde :global(.precio) { color: var(--ss-foreground); font-weight: 700; }
+
+  .pasos { display: grid; gap: var(--space-5); counter-reset: paso; }
+  .pasos li { display: grid; gap: var(--space-2); padding: var(--space-5); border-radius: var(--radius-card); background: var(--ss-surface); box-shadow: inset 0 0 0 1px var(--ss-border); }
+  .pasos b { font-size: 1.25rem; }
+  .pasos p { color: var(--ss-muted-foreground); }
+  .num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ss-foreground); color: var(--ss-surface); font-weight: 800; font-size: 1.25rem; }
+
+  .ideas { display: grid; gap: var(--space-6); }
+  .idea { display: grid; gap: var(--space-2); text-decoration: none; color: inherit; }
+  .idea b { font-size: 1.25rem; padding-inline: 10px; }
+  .idea .muted { padding-inline: 10px; color: var(--ss-muted-foreground); }
+  .hoja { display: block; margin: 10px; }
+  .hoja img { width: 100%; height: auto; border-radius: 4px; box-shadow: var(--sombra-papel); }
+
+  .envoltorio-seccion { background: var(--ss-chrome); }
+  .dos { align-items: center; }
+
+  .promesas { display: grid; gap: var(--space-4); }
+  .promesas li { display: grid; gap: var(--space-1); padding-left: var(--space-5); border-left: 4px solid var(--ss-primary); }
+  .promesas b { font-size: 1.125rem; }
+  .promesas .muted { color: var(--ss-muted-foreground); }
+
+  .final-caja { justify-items: center; text-align: center; }
+
+  @media (min-width: 760px) {
+    .pasos { grid-template-columns: repeat(3, 1fr); }
+    .ideas { grid-template-columns: repeat(3, 1fr); }
+    .dos { grid-template-columns: 1fr 1fr; }
+    .promesas { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

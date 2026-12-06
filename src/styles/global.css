@@ -30,31 +30,49 @@ a { color: inherit; text-underline-offset: 0.2em; }
   border-radius: 4px;
 }
 
-/* Títulos al estilo de la carta: mayúsculas con barra "|" */
-.titulo-carta {
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  line-height: 1.05;
-  font-size: clamp(1.75rem, 1.2rem + 2.6vw, 3.25rem);
+/* Títulos Papelón: grotesca gruesa y apretada */
+.titulo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  font-size: clamp(2rem, 1.4rem + 3vw, 2.75rem); /* 32 → 44 (D-002) */
+  text-wrap: balance;
 }
-.titulo-carta::before { content: "|"; color: var(--ss-primary); margin-right: 0.08em; font-weight: 500; }
+.titulo em { font-style: normal; color: var(--ss-primary); }
 
 .eyebrow {
-  font-size: 0.75rem;
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ss-primary);
 }
 
-.cita {
-  font-family: var(--font-quote);
-  font-style: italic;
-  font-weight: 400;
-  color: var(--brand-sand);
-  line-height: 1.1;
+.bajada { font-size: 1.125rem; color: var(--ss-muted-foreground); max-width: 46ch; text-wrap: pretty; }
+
+.seccion { padding-block: var(--space-10); }
+.seccion > .contenedor { display: grid; gap: var(--space-6); }
+
+/* Marcas de corte de imprenta en las 4 esquinas (firma gráfica, decorativa) */
+.marcas-corte { position: relative; }
+.marcas-corte::before {
+  content: ""; position: absolute; inset: -10px; pointer-events: none;
+  --m: color-mix(in srgb, var(--ss-foreground) 55%, transparent);
+  background:
+    linear-gradient(var(--m), var(--m)) 0 9px / 14px 1.5px no-repeat,
+    linear-gradient(var(--m), var(--m)) 9px 0 / 1.5px 14px no-repeat,
+    linear-gradient(var(--m), var(--m)) 100% 9px / 14px 1.5px no-repeat,
+    linear-gradient(var(--m), var(--m)) calc(100% - 9px) 0 / 1.5px 14px no-repeat,
+    linear-gradient(var(--m), var(--m)) 0 calc(100% - 9px) / 14px 1.5px no-repeat,
+    linear-gradient(var(--m), var(--m)) 9px 100% / 1.5px 14px no-repeat,
+    linear-gradient(var(--m), var(--m)) 100% calc(100% - 9px) / 14px 1.5px no-repeat,
+    linear-gradient(var(--m), var(--m)) calc(100% - 9px) 100% / 1.5px 14px no-repeat;
 }
+
+/* Secciones bajo el pliegue: no compiten con el LCP */
+.diferida { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 
 .contenedor {
   width: 100%;

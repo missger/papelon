@@ -1,43 +1,44 @@
 ---
 import { ruta } from '../lib/ruta';
 import Logo from './Logo.astro';
-import Icono from './Icono.astro';
-import { whatsappUrl } from '../data/negocio';
-interface Props { actual: 'inicio' | 'carta' }
+interface Props { actual?: 'inicio' | 'navidad' | 'preguntas' | 'carrito' | 'laboratorio' }
 const { actual } = Astro.props;
+const enlaces = [
+  { id: 'navidad', href: ruta('/navidad/'), label: 'Navidad' },
+  { id: 'preguntas', href: ruta('/preguntas/'), label: 'Preguntas' },
+  { id: 'carrito', href: ruta('/carrito/'), label: 'Carrito' },
+] as const;
 ---
 <header class="encabezado">
   <div class="contenedor fila">
-    <a href={ruta("/")} class="marca" aria-label="Toulouse Café Bistró, inicio" aria-current={actual === 'inicio' ? 'page' : undefined}>
+    <a href={ruta('/')} class="marca" aria-label="Papelón, inicio" aria-current={actual === 'inicio' ? 'page' : undefined} transition:name="logo">
       <Logo />
     </a>
     <nav aria-label="Principal">
-      <a href={ruta("/carta")} class="enlace" aria-current={actual === 'carta' ? 'page' : undefined}>La carta</a>
-      <a href={whatsappUrl} class="enlace icono" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp (se abre en otra pestaña)">
-        <Icono nombre="mensaje" tamano={22} />
-      </a>
+      {enlaces.map((e) => <a href={e.href} class="enlace" aria-current={actual === e.id ? 'page' : undefined}>{e.label}</a>)}
+      <a href={ruta('/laboratorio/')} class="cta" aria-current={actual === 'laboratorio' ? 'page' : undefined}>Diseña tu papel</a>
     </nav>
   </div>
 </header>
 
 <style>
   .encabezado {
-    position: fixed;
-    inset: 0 0 auto 0;
-    z-index: 50;
+    position: sticky; top: 0; z-index: 50;
     padding-top: env(safe-area-inset-top);
-    background: linear-gradient(to bottom, color-mix(in srgb, var(--ss-background) 80%, transparent), transparent);
+    background: var(--ss-background);
+    border-bottom: 1px solid color-mix(in srgb, var(--ss-border) 60%, transparent);
   }
-  .fila { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
-  .marca { display: flex; align-items: center; min-height: var(--tap); width: 112px; }
-  nav { display: flex; align-items: center; gap: var(--space-2); }
+  .fila { display: flex; align-items: center; justify-content: space-between; min-height: 60px; gap: var(--space-4); }
+  .marca { display: flex; align-items: center; min-height: var(--tap); text-decoration: none; }
+  nav { display: none; align-items: center; gap: var(--space-1); }
   .enlace {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-height: var(--tap); min-width: var(--tap);
-    padding-inline: var(--space-3);
-    font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-    text-decoration: none; color: var(--ss-foreground);
+    display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: var(--space-3);
+    font-weight: 600; text-decoration: none; color: var(--ss-foreground);
   }
-  .enlace.icono { padding-inline: 0; color: var(--brand-sand); }
-  .enlace[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--ss-primary); text-underline-offset: 0.5em; }
+  .enlace[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--ss-primary); text-underline-offset: 0.45em; }
+  .cta {
+    display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: var(--space-5); margin-left: var(--space-2);
+    border-radius: var(--radius-pill); background: var(--ss-primary); color: var(--ss-primary-foreground); font-weight: 700; text-decoration: none;
+  }
+  @media (min-width: 900px) { nav { display: flex; } }
 </style>

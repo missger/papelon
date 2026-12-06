@@ -1,16 +1,21 @@
 ---
 import { ruta } from '../lib/ruta';
 import { ClientRouter } from 'astro:transitions';
+import fuente from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import '../styles/motion.css';
+import Encabezado from '../components/Encabezado.astro';
+import Pie from '../components/Pie.astro';
+import KitPapelon from '../components/kit/KitPapelon.astro';
 
 interface Props {
   title: string;
   description: string;
-  /** false cuando la página usa la barra del kit app (ya lleva la franja) */
-  franja?: boolean;
+  actual?: 'inicio' | 'navidad' | 'preguntas' | 'carrito' | 'laboratorio';
+  noindex?: boolean;
+  pie?: boolean;
 }
-const { title, description, franja = true } = Astro.props;
+const { title, description, actual, noindex = false, pie = true } = Astro.props;
 ---
 
 <!doctype html>
@@ -20,11 +25,13 @@ const { title, description, franja = true } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#FCF1E7" />
     <meta name="color-scheme" content="light" />
-    <link rel="icon" type="image/svg+xml" href={ruta("/favicon.svg")} />
-    <link rel="apple-touch-icon" href={ruta("/icons/apple-180.png")} />
-    <link rel="manifest" href={ruta("/manifest.webmanifest")} />
+    <link rel="preload" as="font" type="font/woff2" href={fuente} crossorigin />
+    <link rel="icon" type="image/svg+xml" href={ruta('/favicon.svg')} />
+    <link rel="apple-touch-icon" href={ruta('/icons/apple-180.png')} />
+    <link rel="manifest" href={ruta('/manifest.webmanifest')} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="es_CL" />
@@ -32,7 +39,10 @@ const { title, description, franja = true } = Astro.props;
   </head>
   <body>
     <a class="salto" href="#contenido">Saltar al contenido</a>
-    <slot />
+    <Encabezado actual={actual} />
+    <main id="contenido"><slot /></main>
+    {pie && <Pie />}
+    <KitPapelon actual={actual} />
     <script>
       import '../scripts/reveal';
     </script>

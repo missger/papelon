@@ -1,11 +1,15 @@
 ---
-import logo from '../assets/logo-toulouse.svg?raw';
+/* Wordmark "Papelón" con cruz de registro de imprenta (firma gráfica). Texto real con la fuente de marca. */
 interface Props { class?: string }
 const { class: cls } = Astro.props;
 ---
-<span class:list={['logo', cls]} set:html={logo} />
+<span class:list={['logo', cls]}>
+  <svg class="registro" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v21M1.5 12h21" stroke="currentColor" stroke-width="2"/></svg>
+  <span class="palabra">Papelón</span>
+</span>
 
 <style>
-  .logo { display: block; color: var(--brand-sand); }
-  .logo :global(svg) { width: 100%; height: auto; overflow: visible; }
+  .logo { display: inline-flex; align-items: center; gap: 0.3em; color: var(--ss-foreground); line-height: 1; }
+  .registro { width: 0.85em; height: 0.85em; color: var(--ss-primary); flex: none; }
+  .palabra { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em; font-size: 1.5rem; font-variation-settings: 'wdth' 90; }
 </style>
