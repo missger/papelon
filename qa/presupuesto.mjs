@@ -1,5 +1,5 @@
 // Presupuesto JS por ruta (gzip): scripts de módulo + islas + imports estáticos y dinámicos alcanzables.
-// Uso: node qa/presupuesto.mjs  (después de npm run build). Falla si / ≠ laboratorio > 100 KB o laboratorio > 250 KB.
+// Uso: node qa/presupuesto.mjs  (después de npm run build). Falla si una ruta ≠ /taller/ pasa de 100 KB o /taller/ pasa de 250 KB.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { join, relative, dirname, resolve, sep } from 'node:path';

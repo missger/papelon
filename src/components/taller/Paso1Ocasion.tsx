@@ -48,9 +48,9 @@ export default function Paso1Ocasion({ e, caja, onCambio, onCaja, onDespues }:
   return (
     <div class="t-paso1">
       <h2 class="t-titulo">¿Para qué ocasión es?</h2>
-      <div class="t-pestanas" role="tablist" aria-label="Grupos de ocasiones">
+      <div class="t-pestanas" role="group" aria-label="Grupos de ocasiones">
         {GRUPOS.map((g) => (
-          <button key={g.id} type="button" role="tab" class="chip" aria-selected={grupo === g.id} aria-pressed={grupo === g.id} onClick={() => setGrupo(g.id)}>{g.nombre}</button>
+          <button key={g.id} type="button" class="chip" aria-pressed={grupo === g.id} onClick={() => setGrupo(g.id)}>{g.nombre}</button>
         ))}
       </div>
       <div class="chips" role="group" aria-label="Ocasiones">

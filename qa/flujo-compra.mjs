@@ -1,5 +1,5 @@
-// Flujo completo de compra en Chrome headless: portada → Navidad → Oficina → plantilla → guía → texto → foto falsa (error)
-// → foto real → patrón disperso → kit → carrito → datos → enlace wa.me (número, total, #d= que reconstruye el diseño).
+// Flujo completo de compra en Chrome headless: portada → Ocasiones → Cumpleaños infantil → diseño base → Taller (frase, foto falsa (error),
+// foto real, patrón disperso) → kit → carrito → datos → enlace wa.me (número, total, transferencia, #d= que reconstruye el diseño).
 // Uso: node qa/flujo-compra.mjs [base] [ancho]   (sin ancho: 390×844 y 1440×900; además una corrida con storage bloqueado)
 import { fileURLToPath } from 'node:url';
 import { abrir, esperar } from './navegador.mjs';
@@ -32,33 +32,28 @@ async function corrida(b, [w, h], bloqueado) {
   p.on('pageerror', (e) => errores.push(e.message));
   if (bloqueado) await p.evaluateOnNewDocument(() => { Storage.prototype.setItem = () => { throw new DOMException('bloqueado', 'SecurityError'); }; });
   const clic = (sel, txt) => p.evaluate((s, t) => { const e = [...document.querySelectorAll(s)].find((x) => x.textContent.includes(t)); if (!e) throw new Error(`no hay ${s} "${t}"`); e.click(); }, sel, txt);
+  const sub = async (nombre) => { await clic('.t-progreso', 'Paso'); await p.waitForSelector('.t-hoja'); await clic('.t-orden-item', nombre); await esperar(500); };
   const ir = async (sel, txt) => { await Promise.all([p.waitForFunction((u) => location.href !== u, {}, p.url()), clic(sel, txt)]); await p.waitForNetworkIdle({ idleTime: 300 }); };
 
   await p.goto(`${base}/`, { waitUntil: 'networkidle0' });
   await revisarPantalla(p, `${nombre} portada`);
-  await ir('a', 'Ver ideas de Navidad');
-  await ir('.chips a', 'Oficina');
-  exigir(p.url().endsWith('/navidad/oficina/'), `${nombre}: no llegó a Oficina`);
-  await revisarPantalla(p, `${nombre} oficina`);
-  await ir('.tarjeta a', 'Usar esta plantilla');
-  await p.waitForSelector('.lab-chip'); await esperar(800);
-  await revisarPantalla(p, `${nombre} laboratorio`);
+  await ir('a', 'Ver ocasiones');
+  await ir('a.ocasion', 'Cumpleaños infantil');
+  exigir(p.url().endsWith('/ocasiones/cumpleanos-infantil/'), `${nombre}: no llegó a Cumpleaños infantil`);
+  await revisarPantalla(p, `${nombre} ocasión`);
+  await ir('.plantilla a', 'Usar este diseño');
+  await p.waitForSelector('.t-progreso'); await esperar(800);
+  await revisarPantalla(p, `${nombre} taller`);
+  exigir((await p.$eval('.precio-producto', (e) => e.textContent)).startsWith('Pliego 61×70'), `${nombre}: la base no partió en 61×70`);
 
-  // Guía: Polera → 61×70
-  await clic('.lab-herramientas button', 'Tamaño'); await esperar(150);
-  await clic('.panel-tamano .lab-boton', 'envolver'); await p.waitForSelector('.guia-objeto');
-  await clic('.guia-objeto', 'Polera'); await esperar(200);
-  await clic('.guia-resultado .lab-boton--primario', 'Usar'); await esperar(200);
-  exigir((await p.$eval('.precio-producto', (e) => e.textContent)).startsWith('Pliego 61×70'), `${nombre}: la guía no dejó 61×70`);
-
-  // Texto editable de la plantilla
-  await clic('.lab-herramientas button', 'Texto'); await p.waitForSelector('.panel-texto input[type=text]');
+  // Frase: el campo Nombre de la base
+  await sub('Frase'); await p.waitForSelector('.panel-texto input[type=text]');
   await p.$eval('.panel-texto input[type=text]', (e) => { e.select(); });
-  await p.type('.panel-texto input[type=text]', 'Jefa Ana');
+  await p.type('.panel-texto input[type=text]', 'Matilde');
   await esperar(300);
 
   // Foto falsa → error amable y el lienzo sigue vivo; luego una real
-  await clic('.lab-herramientas button', 'Foto'); await p.waitForSelector('.panel-foto input[type=file]');
+  await sub('Foto'); await p.waitForSelector('.panel-foto input[type=file]');
   await (await p.$('.panel-foto input[type=file]')).uploadFile(fixture('falsa.heic'));
   await p.waitForSelector('.panel-foto .lab-error', { timeout: 5000 }).catch(() => exigir(false, `${nombre}: sin mensaje de error con .heic falso`));
   exigir(!!(await p.$('.lienzo canvas')), `${nombre}: el lienzo murió tras la foto falsa`);
@@ -66,7 +61,7 @@ async function corrida(b, [w, h], bloqueado) {
   await p.waitForSelector('.lab-dpi', { timeout: 8000 }).catch(() => exigir(false, `${nombre}: la foto real no quedó en el diseño`));
 
   // Patrón disperso
-  await clic('.lab-herramientas button', 'Patrón'); await esperar(150);
+  await sub('Patrón'); await esperar(150);
   await clic('.modo', 'Disperso'); await esperar(900);
 
   // Kit al carrito
@@ -74,7 +69,7 @@ async function corrida(b, [w, h], bloqueado) {
   await clic('.producto', 'Kit'); await esperar(200);
   await clic('.agregar .lab-boton--primario', 'Agregar al carrito');
   await p.waitForSelector('.agregar a[href$="/carrito/"]').catch(() => exigir(false, `${nombre}: no se pudo agregar al carrito`));
-  await ir('.agregar a', 'Ver carrito');
+  await ir('.agregar a', 'Ir a pagar');
   await p.waitForSelector('.linea', { timeout: 5000 }).catch(() => exigir(false, `${nombre}: carrito vacío tras agregar`));
   await esperar(800);
   await revisarPantalla(p, `${nombre} carrito`);
@@ -92,6 +87,8 @@ async function corrida(b, [w, h], bloqueado) {
   exigir(u.origin + u.pathname === 'https://wa.me/56962543173', `${nombre}: número de WhatsApp incorrecto (${u.pathname})`);
   exigir(msg.includes(`Total referencial: ${totalPantalla}`), `${nombre}: el total del mensaje no calza con la pantalla (${totalPantalla})`);
   exigir(/1 × Pliego XL 61×100/.test(msg), `${nombre}: el mensaje no trae el XL`);
+  exigir(/Pago: transferencia por/.test(msg), `${nombre}: el mensaje no trae la transferencia`);
+  exigir(!!(await p.$('.pago')), `${nombre}: el carrito no muestra los datos de transferencia`);
   const enlace = msg.match(/Diseño: (\S+#d=[\w-]+)/)?.[1];
   exigir(!!enlace, `${nombre}: el mensaje no trae enlace #d=`);
 
@@ -99,11 +96,11 @@ async function corrida(b, [w, h], bloqueado) {
   if (enlace && !bloqueado) {
     const guardado = await p.evaluate(() => { const k = Object.keys(localStorage).find((x) => x.startsWith('papelon:diseno:')); return k && JSON.parse(localStorage.getItem(k)); });
     const c2 = await b.createBrowserContext(), q = await c2.newPage();
-    await q.goto(enlace.replace('/laboratorio/#', '/laboratorio/?debug#'), { waitUntil: 'networkidle0' });
+    await q.goto(enlace.replace('/taller/#', '/taller/?debug#'), { waitUntil: 'networkidle0' });
     await q.waitForFunction(() => window.__papelonDebug); await esperar(300);
     const abierto = await q.evaluate(() => window.__papelonDebug.diseno());
     exigir(JSON.stringify(abierto) === JSON.stringify({ ...guardado, formato: 100 }), `${nombre}: el enlace #d= no reconstruye el diseño pedido (61×100); abre ${abierto?.formato}`);
-    exigir(!(await q.$('#guia-titulo')), `${nombre}: el enlace abrió la guía en vez del diseño`);
+    exigir((await q.$eval('.t-progreso', (e) => e.textContent).catch(() => '')).includes('Míralo envuelto'), `${nombre}: el enlace no abrió el diseño en ¡Míralo envuelto!`);
     await c2.close();
   }
   exigir(!errores.length, `${nombre}: consola con errores: ${errores.slice(0, 3).join(' | ')}`);

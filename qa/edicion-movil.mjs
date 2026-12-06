@@ -8,7 +8,7 @@ const b = await abrir();
 const p = await b.newPage();
 await p.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
 const errores = []; p.on('pageerror', (e) => errores.push(e.message));
-await p.goto(`${base}/laboratorio/?debug&plantilla=familia-tio-famoso`, { waitUntil: 'networkidle0' });
+await p.goto(`${base}/taller/?debug&plantilla=cumple-nombre-gigante`, { waitUntil: 'networkidle0' });
 await p.waitForFunction(() => window.__papelonDebug); await esperar(900);
 
 // (1) arrastre táctil de la primera capa editable, sin tocarla antes
@@ -25,8 +25,9 @@ const movido = Math.hypot(c1.x - c0.x, c1.y - c0.y) * ppc;
 if (movido < 40) fallas.push(`(1) primer arrastre táctil movió ${Math.round(movido)} px de 67`);
 
 // (2) recargar tras editar desde plantilla
-await p.evaluate(() => [...document.querySelectorAll('.lab-herramientas button')].find((b) => b.textContent.includes('Patrón')).click());
-await esperar(150);
+await p.evaluate(() => document.querySelector('.t-progreso').click()); await esperar(300);
+await p.evaluate(() => [...document.querySelectorAll('.t-orden-item')].find((b) => b.textContent.includes('Patrón')).click());
+await esperar(400);
 await p.evaluate(() => [...document.querySelectorAll('.modo')].find((b) => b.textContent.includes('Grilla')).click());
 await esperar(900); // autoguardado 500 ms
 const url = p.url();

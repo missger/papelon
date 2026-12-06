@@ -8,7 +8,7 @@ const fixture = JSON.parse(readFileSync(new URL('../tests/fixtures/diseno-prueba
 const ref = readFileSync(new URL('../tests/referencias/colocaciones.json', import.meta.url), 'utf8');
 const b = await abrir();
 const p = await b.newPage();
-await p.goto(`${base}/laboratorio/?debug`, { waitUntil: 'networkidle0' });
+await p.goto(`${base}/taller/?debug`, { waitUntil: 'networkidle0' });
 await p.waitForFunction(() => window.__papelonDebug);
 const r = await p.evaluate((f) => {
   const { colocaciones, validarDiseno } = window.__papelonDebug;

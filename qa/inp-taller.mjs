@@ -1,5 +1,5 @@
-// INP aproximado del laboratorio con CPU 4× más lenta: duración de los eventos (PerformanceEventTiming) al usar las herramientas.
-// Uso: node qa/inp-laboratorio.mjs [base]   Meta: peor interacción < 200 ms.
+// INP aproximado del Taller con CPU 4× más lenta: duración de los eventos (PerformanceEventTiming) al recorrer los sub-pasos.
+// Uso: node qa/inp-taller.mjs [base]   Meta: peor interacción < 200 ms.
 import { abrir, esperar } from './navegador.mjs';
 const base = process.argv[2] ?? 'http://localhost:4330/papelon';
 const b = await abrir();
@@ -10,7 +10,7 @@ await p.evaluateOnNewDocument(() => {
   new PerformanceObserver((l) => { for (const e of l.getEntries()) if (e.interactionId) window.__eventos.push({ n: e.name, d: e.duration }); })
     .observe({ type: 'event', buffered: true, durationThreshold: 16 });
 });
-await p.goto(`${base}/laboratorio/?plantilla=ninos-nombre-grande`, { waitUntil: 'networkidle0' });
+await p.goto(`${base}/taller/?plantilla=cumple-nombre-gigante`, { waitUntil: 'networkidle0' });
 await esperar(1200);
 const cdp = await p.createCDPSession();
 await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
@@ -18,16 +18,17 @@ const tocar = async (sel, txt) => {
   const h = await p.evaluateHandle((s, t) => [...document.querySelectorAll(s)].find((x) => x.textContent.includes(t)), sel, txt);
   await h.asElement().tap(); await esperar(700);
 };
-await tocar('.lab-herramientas button', 'Patrón');
-for (const m of ['Grilla', 'Disperso', 'Diagonal']) await tocar('.modo', m);
-await tocar('.lab-boton', 'Otra mezcla');
-await tocar('.lab-herramientas button', 'Fondo');
+const sig = () => tocar('.t-botonera .boton--primario', 'Siguiente');
 await tocar('.panel-fondo .chip', 'Trama');
 await tocar('.panel-fondo .chip', 'Color');
-await tocar('.lab-herramientas button', 'Texto');
-await tocar('.lab-vistas button', 'Pliego');
-await tocar('.lab-vistas button', 'Envuelto');
-await tocar('.lab-vistas button', 'Motivo');
+await sig(); // Frase
+await p.focus('.panel-texto input[type=text]'); await p.keyboard.type('Sofía!', { delay: 120 }); await esperar(700);
+await sig(); await sig(); await tocar('.t-botonera .t-enlace', 'Saltar'); // Stickers → Foto → Patrón
+for (const m of ['Grilla', 'Disperso', 'Diagonal']) await tocar('.modo', m);
+await tocar('.lab-boton', 'Otra mezcla');
+await sig(); // ¡Míralo envuelto!
+await tocar('.t-botonera .boton', 'Atrás');
+await tocar('.t-progreso', 'Paso'); await tocar('.t-orden-item', 'Frase');
 await p.focus('.panel-texto input[type=text]'); await p.keyboard.type('Sofía!', { delay: 120 }); await esperar(700);
 const ev = await p.evaluate(() => window.__eventos);
 await b.close();

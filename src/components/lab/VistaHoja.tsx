@@ -5,7 +5,12 @@ import { recursos, versionRecursos, asegurarRecursos } from './recursos.ts';
 import { dibujarHoja } from '../../lib/diseno/render.ts';
 import { ROLLO_CM, nombreLargo, pxPliego } from '../../lib/diseno/medidas.ts';
 
-const enReposo = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 500 }) : setTimeout(f, 1));
+// Se redibuja en el primer momento ocioso: esperar más (antes 150 ms) atrasaba el cuadro del toque hasta el redibujo
+// y el INP con CPU 4× subía a ~330 ms; así queda en ~110 ms (qa/inp-taller.mjs). Un cambio nuevo cancela el pendiente.
+const enReposo = (f: () => void): (() => void) => {
+  if ('requestIdleCallback' in window) { const id = requestIdleCallback(f, { timeout: 200 }); return () => cancelIdleCallback(id); }
+  const id = setTimeout(f, 1); return () => clearTimeout(id);
+};
 
 export default function VistaHoja() {
   const caja = useRef<HTMLDivElement>(null);
@@ -16,7 +21,7 @@ export default function VistaHoja() {
     const c = lienzo.current, k = caja.current;
     if (!c || !k) return;
     asegurarRecursos(d);
-    let t: ReturnType<typeof setTimeout>;
+    let cancelar = () => {};
     const dibujar = () => {
       const anchoCss = Math.min(k.clientWidth - 24, ((k.clientHeight - 24) * ROLLO_CM) / d.formato);
       if (anchoCss <= 0) return;
@@ -24,14 +29,15 @@ export default function VistaHoja() {
       // dpi = ancho en px físicos / 24 in, con tope de 2048 px de ancho
       const dpi = Math.min(2048, anchoCss * devicePixelRatio) / (ROLLO_CM / 2.54);
       const { w, h } = pxPliego(d.formato, dpi, false);
-      c.width = w; c.height = h;
+      // Reasignar width/height recrea el búfer del canvas (caro en GPU): solo si cambió el tamaño
+      if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
       const ctx = c.getContext('2d');
-      if (ctx) dibujarHoja(ctx, d, recursos, { dpi, conSangrado: false });
+      if (ctx) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, w, h); dibujarHoja(ctx, d, recursos, { dpi, conSangrado: false }); }
     };
-    const programar = () => { clearTimeout(t); t = setTimeout(() => enReposo(dibujar), 150); };
+    const programar = () => { cancelar(); cancelar = enReposo(dibujar); };
     programar();
     const ro = new ResizeObserver(programar); ro.observe(k);
-    return () => { clearTimeout(t); ro.disconnect(); };
+    return () => { cancelar(); ro.disconnect(); };
   }, [d, ver]);
 
   return (

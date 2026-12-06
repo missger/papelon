@@ -1,5 +1,5 @@
 // Isla del Taller de Don Pliego (client:only): flujo guiado en 4 pasos. Solo esta ruta carga Preact + signals + Konva.
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { cargarInicial, aplicar, deshacer, rehacer, puedeDeshacer, puedeRehacer, avisoGuardado, diseno, nombreDiseno, objeto as objetoLab } from '../lab/estado.ts';
 import AgregarCarrito from '../lab/AgregarCarrito.tsx';
 import { nuevoDiseno, validarDiseno } from '../../lib/diseno/esquema.ts';
@@ -37,6 +37,8 @@ export default function Taller() {
   const [aviso, setAviso] = useState<string | undefined>();
   const [orden, setOrden] = useState(false);
   const [cajaMedidas, setCajaMedidas] = useState<Caja | null>(null);
+  const actual = useRef<EstadoTaller | null>(null);
+  actual.current = e;
 
   useEffect(() => {
     const s = almacenSeguro();
@@ -127,7 +129,7 @@ export default function Taller() {
           )}
           {e.paso === 3 && (
             <Paso3Edicion e={e} onOrden={() => setOrden(true)} onPedir={() => ir({ ...e, paso: 4 })}
-              onAyudaVista={() => ir({ ...e, ayudaVista: true })} onGuia={() => ir({ ...e, paso: 1 })} />
+              onAyudaVista={() => { const a = actual.current; if (!a) return; const n = { ...a, ayudaVista: true }; setE(n); guardarEstado(sesion(), n); history.replaceState({ taller: n }, ''); }} onGuia={() => ir({ ...e, paso: 1 })} />
           )}
           {e.paso === 4 && <div class="t-pedido tarjeta"><AgregarCarrito onCerrar={() => ir(anterior(e))} /></div>}
         </div>
