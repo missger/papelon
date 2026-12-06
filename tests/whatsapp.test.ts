@@ -36,3 +36,8 @@ test('& # ? ñ sobreviven el enlace', () => {
   assert.equal(decodeURIComponent(url.split('?text=')[1]), m);
   assert.equal(numeroWhatsApp('+56 9 6254 3173'), '56962543173');
 });
+
+test('mensajePedido menciona transferencia por el total y el comprobante', () => {
+  const m = mensajePedido(agregar([], l), { nombre: 'A', entrega: 'retiro' }, enlaces);
+  assert.match(m, /Pago: transferencia por \$ 5\.990\. Te mando el comprobante en este chat\.$/);
+});

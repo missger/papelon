@@ -67,8 +67,25 @@ async function recorrer(ancho, alto) {
   }
   await foto('4-pedido');
   if (!(await p.$('.agregar'))) fallas.push(`${ancho}: el paso 4 no muestra el pedido`);
+  // Paso 4 → carrito → "Transfiere y listo"
+  await click('.agregar .lab-boton--primario', 'Agregar al carrito');
+  await click('.agregar a', 'Ir a pagar');
+  await p.waitForSelector('.pago', { timeout: 8000 }).catch(() => fallas.push(`${ancho}: el carrito no muestra el pago`));
+  await esperar(600);
+  const pago = await p.evaluate(() => document.querySelector('.pago')?.textContent ?? '');
+  if (!pago.includes('Datos bancarios por confirmar')) fallas.push(`${ancho}: falta el aviso de datos por confirmar`);
+  if (await p.evaluate((w) => document.documentElement.scrollWidth > w, ancho)) fallas.push(`${ancho}: el carrito tiene scroll horizontal`);
+  await click('.pago .boton', 'Copiar datos');
+  const st = await p.$eval('.pago-estado', (e) => e.textContent);
+  if (!st) fallas.push(`${ancho}: Copiar datos no da respuesta`);
+  const wa = await p.$eval('.enviar', (e) => decodeURIComponent(e.href));
+  if (!/Pago: transferencia por \$ [\d.]+/.test(wa)) fallas.push(`${ancho}: el mensaje de WhatsApp no menciona la transferencia`);
+  await p.screenshot({ path: fileURLToPath(new URL(`${ancho}-5-carrito.png`, out)), fullPage: true });
+  await esperar(600);
+  await p.goto(`${base}/taller/`, { waitUntil: 'networkidle0' }); await esperar(800);
   // Orden del Taller: volver a 3, abrir la hoja, Escape la cierra
-  await p.goBack(); await esperar(500);
+  // Al volver al Taller sigue en el paso 4 (estado de la sesión): Atrás lleva a ¡Míralo envuelto!
+  await click('.t-botonera .boton', 'Atrás');
   await click('.t-progreso'); await foto('3-orden');
   if (!(await p.$('.t-hoja'))) fallas.push(`${ancho}: no abre el orden del Taller`);
   await p.keyboard.press('Escape'); await esperar(300);

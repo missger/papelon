@@ -44,7 +44,7 @@ export default function AgregarCarrito({ onCerrar }: { onCerrar: () => void }) {
   if (listo === 'ok') return (
     <div class="agregar" role="status">
       <p class="guia-frase"><b>¡Listo!</b> "{nombre}" está en tu carrito.</p>
-      <a class="lab-boton lab-boton--primario" href={ruta('/carrito/')}>Ver carrito</a>
+      <a class="lab-boton lab-boton--primario" href={ruta('/carrito/')}>Ir a pagar</a>
       <button type="button" class="lab-boton" onClick={onCerrar}>Seguir diseñando</button>
     </div>
   );

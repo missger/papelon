@@ -7,6 +7,6 @@ export const whatsappUrl = `https://wa.me/${WHATSAPP}`;
 export const RETIRO = 'Oficina a pasos del metro Inés de Suárez (Providencia)';
 export const HORARIO = {
   laboratorio: 'El Taller de Don Pliego está abierto las 24 horas.',
-  despacho: 'Si transfieres antes de las 12:00 (día hábil), tu pedido sale en 24 horas.',
+  despacho: 'Si transfieres antes de las 12:00 (día hábil), tu pedido sale a despacho al día hábil siguiente.',
   retiro: 'Si transfieres antes del mediodía, lo retiras el mismo día.',
 };

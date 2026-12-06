@@ -1,4 +1,4 @@
-// Carrito (isla client:load). Precios siempre desde precio() + tarifaDespacho(); el envío es por WhatsApp solo en la demo.
+// Carrito (isla client:load). Precios siempre desde precio() + tarifaDespacho(); pago por transferencia y comprobante por WhatsApp.
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { agregar, cambiarProducto, claveLinea, disenoDeLinea, guardarCarrito, leerCarrito, quitar, subtotal, tieneFisicos, total, type Linea } from '../../lib/carrito.ts';
 import { NOMBRE_TRAMO as TRAMO } from '../../lib/diseno/tramo.ts';
@@ -15,6 +15,8 @@ import { formatoPrecio } from '../../lib/precio.ts';
 import { ruta } from '../../lib/ruta.ts';
 import { WHATSAPP } from '../../data/negocio.ts';
 import { almacenSeguro } from '../../lib/almacen-seguro.ts';
+import PagoTransferencia from './PagoTransferencia.tsx';
+import DonPliego from '../taller/DonPliego.tsx';
 
 const COMUNAS = Object.keys(COMUNAS_RM).sort((a, b) => a.localeCompare(b, 'es'));
 const OPCIONES: { p: ProductoId; largo?: number; nombre: string }[] = [
@@ -85,10 +87,10 @@ export default function Carrito() {
   if (!lista.length) return (
     <div class="carrito-vacio">
       <p class="titulo-vacio">Tu carrito está vacío</p>
-      <p class="muted">Todavía no armas ningún papelón.</p>
+      <p class="muted">Todavía no armas ningún papel en el Taller.</p>
       <div class="acciones">
-        <a class="boton-primario" href={ruta('/laboratorio/')}>Diseña tu papel</a>
-        <a class="boton-secundario" href={ruta('/navidad/')}>Ver ideas de Navidad</a>
+        <a class="boton boton--primario" href={ruta('/taller/')}>Entra al Taller</a>
+        <a class="boton boton--secundario" href={ruta('/ocasiones/')}>Ver ocasiones</a>
       </div>
     </div>
   );
@@ -157,12 +159,17 @@ export default function Carrito() {
           {fisico && <p><span>Despacho</span><b>{tarifa === null ? 'elige destino' : formatoPrecio(tarifa)}</b></p>}
           <p class="total"><span>Total</span><b>{formatoPrecio(suma)}</b></p>
         </div>
+        <PagoTransferencia total={suma} porConfirmar={fisico && tarifa === null} />
+        <div class="don-dice">
+          <DonPliego soloCara expresion="feliz" tam={56} titulo="" />
+          <p class="globo">Apenas veo la transferencia, pongo manos a la obra.</p>
+        </div>
         {intento && errores.length > 0 && <ul class="errores" role="alert">{errores.map((x) => <li key={x}>{x}</li>)}</ul>}
-        <a class="boton-primario enviar" href={href} target="_blank" rel="noopener"
+        <a class="boton boton--primario enviar" href={href} target="_blank" rel="noopener"
           onClick={(e) => { setIntento(true); if (errores.length) e.preventDefault(); }}>
-          Enviar pedido por WhatsApp<span class="sr-only"> (se abre WhatsApp)</span>
+          Enviar pedido y comprobante por WhatsApp<span class="sr-only"> (se abre WhatsApp)</span>
         </a>
-        <p class="muted aviso">Si usaste fotos, envíalas en el mismo chat: en esta versión no salen de tu teléfono. Confirmamos el pago y la entrega por WhatsApp.</p>
+        <p class="muted aviso">Si usaste fotos, envíalas en el mismo chat: en esta versión no salen de tu teléfono.</p>
       </form>
     </div>
   );

@@ -30,3 +30,9 @@ test('la zona del dispositivo no importa: 02:30 UTC del martes es lunes 23:30 en
 test('corte = 12:00 de Santiago del día de producción', () => {
   assert.equal(promesa(new Date('2026-12-07T14:59:00Z'), 'retiro').corte.toISOString(), '2026-12-07T15:00:00.000Z');
 });
+
+test('promesa dice "si transfieres antes de las 12:00" (con el día cuando no es hoy)', () => {
+  assert.match(promesa(new Date('2026-12-07T14:59:00Z'), 'retiro').texto, /si transfieres antes de las 12:00$/);
+  assert.match(promesa(new Date('2026-12-07T15:00:00Z'), 'retiro').texto, /si transfieres antes de las 12:00 de mañana$/);
+  assert.match(promesa(new Date('2026-12-11T16:00:00Z'), 'despacho').texto, /si transfieres antes de las 12:00 del lunes$/);
+});

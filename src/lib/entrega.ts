@@ -31,8 +31,11 @@ export function promesa(ahora: Date, e: Entrega): { texto: string; corte: Date }
   const produccion = habil(hoy) && l.h < CORTE_HORA ? hoy : siguienteHabil(hoy);
   const offset = comoUTC(hoy, l.h) + l.min * 6e4 - Math.floor(ahora.getTime() / 6e4) * 6e4; // hora local − UTC
   const corte = new Date(comoUTC(produccion, CORTE_HORA) - offset);
+  // Sin pasarela: lo que corre el reloj es la transferencia, no el clic en "pedir"
+  const dia = cuando(produccion, hoy);
+  const si = `si transfieres antes de las 12:00${dia === 'hoy' ? '' : dia === 'mañana' ? ' de mañana' : ' d' + dia}`;
   const texto = e === 'retiro'
-    ? `Retíralo ${cuando(produccion, hoy)} en la oficina (metro Inés de Suárez)`
-    : `Sale a despacho ${cuando(siguienteHabil(produccion), hoy)}`;
+    ? `Retíralo ${dia} en la oficina (metro Inés de Suárez) ${si}`
+    : `Sale a despacho ${cuando(siguienteHabil(produccion), hoy)} ${si}`;
   return { texto, corte };
 }

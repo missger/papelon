@@ -1,4 +1,4 @@
-// Envío del pedido por WhatsApp (solo la demo). El backend lo reemplaza por Flow sin tocar carrito ni editor.
+// Envío del pedido por WhatsApp; el pago es por transferencia y el comprobante llega por este mismo chat.
 import { formatoPrecio } from '../precio.ts';
 import { PRODUCTOS } from '../../data/precios.ts';
 import { REGIONES, tarifaDespacho } from '../../data/despacho.ts';
@@ -24,15 +24,17 @@ export function mensajePedido(lista: Linea[], datos: { nombre: string; entrega: 
     : datos.entrega === 'retiro' ? 'Entrega: retiro en la oficina (metro Inés de Suárez) · $ 0'
     : tarifa === null ? `Entrega: despacho a ${destino || '(sin comuna)'} · por confirmar`
     : `Entrega: despacho a ${destino} · ${formatoPrecio(tarifa)}`;
+  const totalTexto = `${formatoPrecio(total(lista, tarifa ?? 0))}${tarifa === null ? ' + despacho' : ''}`;
   return [
     'Hola Don Pliego, quiero pedir:',
     ...lineas,
     entrega,
-    `Total referencial: ${formatoPrecio(total(lista, tarifa ?? 0))}${tarifa === null ? ' + despacho' : ''}`,
+    `Total referencial: ${totalTexto}`,
     `A nombre de: ${datos.nombre.trim()}`,
     ...(datos.nota?.trim() ? [`Nota: ${datos.nota.trim()}`] : []),
     ...(lista.length ? ['Si usé fotos, te las mando en este mismo chat.'] : []),
     '(Pedido armado en el Taller de Don Pliego · Donpliego)',
+    `Pago: transferencia por ${totalTexto}. Te mando el comprobante en este chat.`,
   ].join('\n');
 }
 

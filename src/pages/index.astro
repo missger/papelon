@@ -106,7 +106,7 @@ const PASOS = [
     for (const el of document.querySelectorAll<HTMLElement>('[data-promesa]')) {
       const e = el.dataset.promesa as 'retiro' | 'despacho';
       const t = promesa(new Date(), e).texto;
-      el.textContent = 'Si transfieres ahora: ' + t[0].toLowerCase() + t.slice(1);
+      el.textContent = t + '.';
     }
   }
   document.addEventListener('astro:page-load', pintar);
