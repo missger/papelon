@@ -15,6 +15,11 @@
   "dependencies": {
     "@astrojs/preact": "^6.1.6",
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource/bungee": "^5.3.0",
+    "@fontsource/caveat": "^5.3.0",
+    "@fontsource/fredoka": "^5.3.0",
+    "@fontsource/mountains-of-christmas": "^5.3.0",
+    "@fontsource/pacifico": "^5.3.0",
     "@preact/signals": "^2.11.4",
     "astro": "^7.4.14",
     "konva": "^10.13.0",

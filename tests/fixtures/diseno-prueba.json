@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "formato": "S",
+  "fondo": { "tipo": "trama", "trama": "lunares", "color": "#FFFCF9", "color2": "#FFC5D7", "escala_cm": 2 },
+  "motivo": {
+    "ancho_cm": 14,
+    "alto_cm": 12,
+    "capas": [
+      { "tipo": "foto", "id": "f1", "x": 0, "y": -1.5, "rot": 0, "escala": 1, "editable": true, "etiquetaCampo": "Foto del festejado", "fotoId": "no-existe", "mascara": "circulo", "recorte": { "x": 0, "y": 0, "w": 1, "h": 1 }, "ancho_cm": 7 },
+      { "tipo": "texto", "id": "t1", "x": 0, "y": 4, "rot": -6, "escala": 1, "editable": true, "texto": "Ñandú José", "fuente": "bricolage", "tamano_pt": 40, "color": "#C3006A", "contorno": { "color": "#FFFCF9", "ancho_pt": 3 } },
+      { "tipo": "sticker", "id": "s1", "x": 5, "y": -4, "rot": 15, "escala": 1, "editable": false, "stickerId": "cuadro", "ancho_cm": 3 }
+    ]
+  },
+  "patron": { "modo": "disperso", "espaciado_cm": 2, "escala": 1, "rotacion": 0, "rotacionAleatoria": 20, "semilla": 7 }
+}
