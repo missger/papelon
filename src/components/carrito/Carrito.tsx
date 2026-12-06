@@ -1,6 +1,7 @@
 // Carrito (isla client:load). Precios siempre desde precio() + tarifaDespacho(); el envío es por WhatsApp solo en la demo.
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { agregar, cambiarProducto, claveLinea, guardarCarrito, leerCarrito, quitar, subtotal, tieneFisicos, total, type Linea } from '../../lib/carrito.ts';
+import { agregar, cambiarProducto, claveLinea, disenoDeLinea, guardarCarrito, leerCarrito, quitar, subtotal, tieneFisicos, total, type Linea } from '../../lib/carrito.ts';
+import { NOMBRE_TRAMO as TRAMO } from '../../lib/diseno/tramo.ts';
 import { PRODUCTOS, precio, type ProductoId } from '../../data/precios.ts';
 import { COMUNAS_RM, REGIONES, tarifaDespacho } from '../../data/despacho.ts';
 import { leerDiseno } from '../../lib/diseno/almacen.ts';
@@ -21,23 +22,24 @@ const OPCIONES: { p: ProductoId; largo?: number; nombre: string }[] = [
   { p: 'kit', largo: 70, nombre: 'Kit (2 pliegos)' }, { p: 'a_medida', nombre: 'A medida' }, { p: 'digital', nombre: 'Descarga digital' },
 ];
 const nombreProducto = (l: Linea) => (l.producto === 'a_medida' ? `A medida ${nombreLargo(l.largo_cm)}` : PRODUCTOS[l.producto].nombre);
-const TRAMO = { blanco: 'fondo blanco', pastel: 'fondo pastel', color: 'full color' } as const;
 
 const almacen = almacenSeguro;
 
-function Miniatura({ id }: { id: string }) {
+function Miniatura({ l }: { l: Linea }) {
+  const id = l.disenoId;
   const c = useRef<HTMLCanvasElement>(null);
   const [falta, setFalta] = useState(false);
   useEffect(() => {
-    const d = leerDiseno(almacen(), id);
-    if (!d || !c.current) { setFalta(true); return; }
+    const guardado = leerDiseno(almacen(), id);
+    if (!guardado || !c.current) { setFalta(true); return; }
+    const d = disenoDeLinea(guardado, l);
     cargarRecursos(d).then((r) => {
       const el = c.current; if (!el) return;
       const { w, h } = pxPliego(d.formato, 8, false);
       el.width = w; el.height = h;
       const ctx = el.getContext('2d'); if (ctx) dibujarHoja(ctx, d, r, { dpi: 8, conSangrado: false });
     });
-  }, [id]);
+  }, [id, l.producto, l.largo_cm]);
   return falta ? <div class="mini mini--falta" aria-label="Diseño no encontrado en este navegador" /> : <canvas ref={c} class="mini" aria-hidden="true" />;
 }
 
@@ -60,9 +62,10 @@ export default function Carrito() {
   useEffect(() => {
     const s = almacen();
     const base = location.origin + import.meta.env.BASE_URL.replace(/\/$/, '');
-    Promise.all([...new Set(lista.map((l) => l.disenoId))].map(async (id) => {
-      const d = leerDiseno(s, id);
-      return [id, d ? await enlaceDiseno(base, d) : ''] as const;
+    // El enlace lleva el largo de la línea: si cambió el producto en el carrito, el taller abre lo que se pidió
+    Promise.all(lista.map(async (l) => {
+      const d = leerDiseno(s, l.disenoId);
+      return [l.disenoId, d ? await enlaceDiseno(base, disenoDeLinea(d, l)) : ''] as const;
     })).then((pares) => setEnlaces(Object.fromEntries(pares.filter(([, u]) => u))));
   }, [lista]);
 
@@ -97,7 +100,7 @@ export default function Carrito() {
           const k = claveLinea(l);
           return (
             <li key={k} class="linea">
-              <Miniatura id={l.disenoId} />
+              <Miniatura l={l} />
               <div class="linea-info">
                 <b>{l.nombreDiseno}</b>
                 <span class="muted">{nombreProducto(l)} · {TRAMO[l.tramo]}{l.tubo ? ' · con tubo' : ''}</span>

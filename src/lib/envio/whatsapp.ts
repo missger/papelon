@@ -5,8 +5,8 @@ import { REGIONES, tarifaDespacho } from '../../data/despacho.ts';
 import { precioUnitario, subtotal, total, tieneFisicos, type Linea } from '../carrito.ts';
 import { nombreLargo } from '../diseno/medidas.ts';
 import type { Entrega } from '../entrega.ts';
+import { NOMBRE_TRAMO as TRAMO } from '../diseno/tramo.ts';
 
-const TRAMO = { blanco: 'fondo blanco', pastel: 'fondo pastel', color: 'full color' } as const;
 
 export function mensajePedido(lista: Linea[], datos: { nombre: string; entrega: Entrega; destino?: string; nota?: string }, enlaces: Record<string, string>): string {
   const fisico = tieneFisicos(lista);

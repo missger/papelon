@@ -54,3 +54,11 @@ test('rechaza JSON manipulado', () => {
   assert.equal(validarDiseno(null), null);
   assert.equal(validarDiseno('{}'), null);
 });
+
+test('rechaza patrones patológicos (paso < 2 cm: decenas de miles de copias congelan la pestaña y el PDF)', () => {
+  const d: any = structuredClone(completo());
+  d.formato = 150; d.motivo.ancho_cm = 2; d.motivo.alto_cm = 2; d.patron.escala = 0.2; d.patron.espaciado_cm = 0;
+  assert.equal(validarDiseno(d), null);
+  d.patron.escala = 1; // paso 2 cm: el mínimo permitido
+  assert.ok(validarDiseno(d));
+});

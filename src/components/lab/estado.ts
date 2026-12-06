@@ -6,6 +6,7 @@ import { decodificarDiseno } from '../../lib/diseno/enlace.ts';
 import { guardarBorrador, leerBorrador } from '../../lib/diseno/almacen.ts';
 import { plantillaPorId } from '../../data/plantillas/index.ts';
 import type { Tramo } from '../../lib/diseno/tramo.ts';
+import { huboFallas } from '../../lib/almacen-seguro.ts';
 
 type Almacen = Pick<Storage, 'getItem' | 'setItem'>;
 export type Panel = 'texto' | 'foto' | 'sticker' | 'fondo' | 'patron' | 'hoja' | null;
@@ -32,7 +33,7 @@ function marcar() { puedeDeshacer.value = atras.length > 0; puedeRehacer.value =
 
 function autoguardar() {
   clearTimeout(reloj);
-  reloj = setTimeout(() => { if (almacen && !guardarBorrador(almacen, diseno.value)) avisoGuardado.value = true; }, 500);
+  reloj = setTimeout(() => { if (almacen && (!guardarBorrador(almacen, diseno.value) || huboFallas())) avisoGuardado.value = true; }, 500);
 }
 
 export function aplicar(cambio: (d: Diseno) => Diseno): void {
@@ -86,5 +87,7 @@ export async function cargarInicial(url: URL, storage: Almacen): Promise<{ disen
 
   diseno.value = r.diseno;
   seleccion.value = null;
+  // Lo que vino por URL pasa a ser el borrador: el laboratorio limpia la URL y una recarga no lo pisa
+  if (r.origen === 'enlace' || r.origen === 'plantilla') guardarBorrador(storage, r.diseno);
   return error ? { ...r, error } : r;
 }

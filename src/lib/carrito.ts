@@ -64,3 +64,8 @@ export function leerCarrito(storage: Pick<Storage, 'getItem'>): Linea[] {
 export function guardarCarrito(storage: Pick<Storage, 'setItem'>, lista: readonly Linea[]): boolean {
   try { storage.setItem(CLAVE, JSON.stringify(lista)); return true; } catch { return false; }
 }
+
+/** El diseño tal como se pide en una línea: en productos físicos, con el largo de la línea (puede haber cambiado en el carrito). */
+export function disenoDeLinea<D extends { formato: number }>(d: D, l: Pick<Linea, 'producto' | 'largo_cm'>): D {
+  return PRODUCTOS[l.producto].fisico && l.producto !== 'kit' ? { ...d, formato: l.largo_cm } : l.producto === 'kit' ? { ...d, formato: 70 } : d;
+}

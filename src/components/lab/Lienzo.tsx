@@ -47,7 +47,8 @@ export default function Lienzo() {
     return () => { vivo = false; const s = k.current?.stage as any; s?._ro?.disconnect(); s?.destroy(); k.current = null; };
   }, []);
 
-  // Dibujo: se reconstruye en cada cambio del diseño (≤ 12 capas, barato)
+  // Dibujo: se reconstruye en cada cambio del diseño (≤ 12 capas, barato). La selección NO reconstruye:
+  // si lo hiciera, el primer toque (que selecciona) destruiría la forma que se está arrastrando.
   useEffect(() => {
     const kk = k.current;
     if (!kk || !medidor.current) return;
@@ -73,7 +74,6 @@ export default function Lienzo() {
     fondo.draw();
 
     capas.find('.capa').forEach((n) => n.destroy());
-    let elegido: any = null;
     for (const capa of d.motivo.capas) {
       const { w, h } = medirCapa(medidor.current, capa, recursos, ppc);
       const forma = new Konva.Shape({
@@ -91,26 +91,37 @@ export default function Lienzo() {
       forma.on('pointerdown', () => { seleccion.value = capa.id; });
       forma.on('dragend transformend', guardar);
       capas.add(forma);
-      if (capa.id === sel) elegido = forma;
     }
-    tr.nodes(elegido ? [elegido] : []);
-    tr.moveToTop();
+    marcarSeleccion();
     capas.draw();
 
     // Pinch con dos dedos sobre el lienzo: escala la capa seleccionada (la página nunca hace zoom: touch-action none)
     let base = 0, escala0 = 1;
     stage.off('touchmove.pinch touchend.pinch');
+    let elegido: any = null;
     stage.on('touchmove.pinch', (e: any) => {
       const t = e.evt.touches;
-      if (t.length !== 2 || !elegido) return;
+      if (t.length !== 2) return;
+      elegido ??= seleccion.value ? capas.findOne('#' + seleccion.value) : null;
+      if (!elegido) return;
       e.evt.preventDefault();
       const dist = Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
       if (!base) { base = dist; escala0 = elegido.scaleX(); elegido.stopDrag?.(); return; }
       const s = lim(escala0 * (dist / base), 0.1, 5);
       elegido.scale({ x: s, y: s }); capas.batchDraw();
     });
-    stage.on('touchend.pinch', () => { if (base && elegido) elegido.fire('transformend'); base = 0; });
-  }, [d, sel, ver]);
+    stage.on('touchend.pinch', () => { if (base && elegido) elegido.fire('transformend'); base = 0; elegido = null; });
+  }, [d, ver]);
+
+  function marcarSeleccion() {
+    const kk = k.current;
+    if (!kk) return;
+    const n = seleccion.value ? kk.capas.findOne('#' + seleccion.value) : null;
+    kk.tr.nodes(n ? [n] : []);
+    kk.tr.moveToTop();
+    kk.capas.batchDraw();
+  }
+  useEffect(marcarSeleccion, [sel]);
 
   return <div class="lienzo" ref={caja} aria-label="Lienzo del motivo: toca una capa para moverla, girarla o agrandarla" role="application" />;
 }

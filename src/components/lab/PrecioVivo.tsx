@@ -4,13 +4,12 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { aplicar, diseno, tramoActual } from './estado.ts';
 import { recursos, versionRecursos } from './recursos.ts';
 import { dibujarHoja } from '../../lib/diseno/render.ts';
-import { tramoDiseno, ahorroFondoBlanco, tramoFondo, type Tramo } from '../../lib/diseno/tramo.ts';
+import { tramoDiseno, ahorroFondoBlanco, tramoFondo, NOMBRE_TRAMO, type Tramo } from '../../lib/diseno/tramo.ts';
 import { precio, productoPorLargo, PRODUCTOS } from '../../data/precios.ts';
 import { formatoPrecio } from '../../lib/precio.ts';
 import { nombreLargo, pxPliego } from '../../lib/diseno/medidas.ts';
 import type { Diseno } from '../../lib/diseno/esquema.ts';
 
-const NOMBRE_TRAMO: Record<Tramo, string> = { blanco: 'fondo blanco', pastel: 'fondo pastel', color: 'full color' };
 const FRASES = [
   'El color sale caro: la tinta no crece en los árboles.',
   'Nuestra impresora acaba de suspirar.',
@@ -68,7 +67,9 @@ export default function PrecioVivo({ onPedir }: { onPedir: () => void }) {
       </div>
       {tramo !== 'blanco' ? (
         <>
-          <p class="precio-comparacion">Con fondo blanco: {formatoPrecio(blanco)} · Con este {NOMBRE_TRAMO[tramo]}: {formatoPrecio(valor)} (+{formatoPrecio(valor - blanco)})</p>
+          {ahorro > 0
+            ? <p class="precio-comparacion">Con fondo blanco: {formatoPrecio(valor - ahorro)} · Con este fondo: {formatoPrecio(valor)} (+{formatoPrecio(ahorro)})</p>
+            : <p class="precio-comparacion">Tu diseño cubre harto papel con tinta: {formatoPrecio(valor)} en vez de {formatoPrecio(blanco)}.</p>}
           {chiste && rebote > 0 && (
             <p class="precio-chiste">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3.5h10V9" /><rect x="3.5" y="9" width="17" height="8" rx="1.5" /><path d="M7 14.5h10V21H7z" /></svg>
@@ -82,7 +83,7 @@ export default function PrecioVivo({ onPedir }: { onPedir: () => void }) {
           )}
         </>
       ) : (
-        <p class="precio-comparacion">Fondo blanco: el precio más bajo.</p>
+        <p class="precio-comparacion">Tinta baja: el precio más bajo.</p>
       )}
     </div>
   );

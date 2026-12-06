@@ -79,6 +79,9 @@ async function corrida(b, [w, h], bloqueado) {
   await esperar(800);
   await revisarPantalla(p, `${nombre} carrito`);
 
+  // Cambiar a XL en el carrito: el enlace del taller debe abrir 61×100 (no el 61×70 guardado)
+  await p.select('.linea-info select', 'pliego_xl'); await esperar(800);
+
   // Datos y enlace
   await p.type('.datos input[type=text]', 'Ana Pérez');
   for (const c of await p.$$('.check input')) await c.evaluate((e) => e.click());
@@ -88,7 +91,7 @@ async function corrida(b, [w, h], bloqueado) {
   const u = new URL(href), msg = u.searchParams.get('text') ?? '';
   exigir(u.origin + u.pathname === 'https://wa.me/56962543173', `${nombre}: número de WhatsApp incorrecto (${u.pathname})`);
   exigir(msg.includes(`Total referencial: ${totalPantalla}`), `${nombre}: el total del mensaje no calza con la pantalla (${totalPantalla})`);
-  exigir(/1 × Kit/.test(msg), `${nombre}: el mensaje no trae el kit`);
+  exigir(/1 × Pliego XL 61×100/.test(msg), `${nombre}: el mensaje no trae el XL`);
   const enlace = msg.match(/Diseño: (\S+#d=[\w-]+)/)?.[1];
   exigir(!!enlace, `${nombre}: el mensaje no trae enlace #d=`);
 
@@ -99,7 +102,7 @@ async function corrida(b, [w, h], bloqueado) {
     await q.goto(enlace.replace('/laboratorio/#', '/laboratorio/?debug#'), { waitUntil: 'networkidle0' });
     await q.waitForFunction(() => window.__papelonDebug); await esperar(300);
     const abierto = await q.evaluate(() => window.__papelonDebug.diseno());
-    exigir(JSON.stringify(abierto) === JSON.stringify(guardado), `${nombre}: el enlace #d= no reconstruye el mismo diseño`);
+    exigir(JSON.stringify(abierto) === JSON.stringify({ ...guardado, formato: 100 }), `${nombre}: el enlace #d= no reconstruye el diseño pedido (61×100); abre ${abierto?.formato}`);
     exigir(!(await q.$('#guia-titulo')), `${nombre}: el enlace abrió la guía en vez del diseño`);
     await c2.close();
   }

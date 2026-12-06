@@ -33,6 +33,12 @@ export default function Laboratorio() {
     const s = almacenSeguro();
     if (s === enMemoria) avisoGuardado.value = true;
     cargarInicial(new URL(location.href), s).then((r) => {
+      // Lo abierto por ?plantilla= o #d= ya es el borrador: se limpia la URL para que recargar o volver atrás no lo pise
+      const u = new URL(location.href);
+      if (u.searchParams.has('plantilla') || u.hash) {
+        u.searchParams.delete('plantilla'); u.hash = '';
+        history.replaceState(history.state, '', u.pathname + u.search);
+      }
       setError(r.error);
       if (r.origen === 'nuevo') setGuia(true);
       setListo(true);

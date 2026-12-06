@@ -6,6 +6,12 @@ export const DPI_MINIMO = 120;
 
 export class ErrorFoto extends Error {}
 
+export const MAX_BYTES = 25 * 1024 * 1024;
+/** Antes de decodificar: una foto de 48 MP ocupa ~200 MB en memoria y puede cerrar la pestaña sin error. */
+export function revisarArchivo(f: { size: number }): void {
+  if (f.size > MAX_BYTES) throw new ErrorFoto('Esa foto es demasiado pesada (más de 25 MB). Prueba con otra o con una captura de pantalla.');
+}
+
 export function calcularReduccion(w: number, h: number, max = LADO_MAX): { w: number; h: number } {
   const f = Math.min(1, max / Math.max(w, h));
   return { w: Math.round(w * f), h: Math.round(h * f) };
@@ -14,6 +20,7 @@ export function calcularReduccion(w: number, h: number, max = LADO_MAX): { w: nu
 export const nivelDpi = (dpi: number): 'ok' | 'advertencia' => (dpi < DPI_MINIMO ? 'advertencia' : 'ok');
 
 export async function prepararFoto(file: File): Promise<{ blob: Blob; w: number; h: number }> {
+  revisarArchivo(file);
   let bmp: ImageBitmap;
   try {
     bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });

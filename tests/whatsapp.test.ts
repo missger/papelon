@@ -10,7 +10,7 @@ test('mensaje con líneas, enlace, despacho y total', () => {
   const m = mensajePedido(agregar([], l), { nombre: 'Ñuño', entrega: 'despacho', destino: 'Providencia' }, enlaces);
   assert.match(m, /^Hola Papelón/);
   assert.match(m, /Pliego 61×70/);
-  assert.match(m, /fondo blanco/);
+  assert.match(m, /tinta baja/);
   assert.match(m, /\$ 5\.990/);
   assert.match(m, /#d=XYZ/);
   assert.match(m, /Providencia.*\$ 3\.990/);

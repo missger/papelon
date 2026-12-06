@@ -12,3 +12,9 @@ test('nivel de dpi: bajo 120 es advertencia', () => {
   assert.equal(nivelDpi(119), 'advertencia');
   assert.equal(nivelDpi(120), 'ok');
 });
+
+test('fotos de más de 25 MB se rechazan antes de decodificar (48 MP mataría la pestaña)', async () => {
+  const { revisarArchivo, ErrorFoto } = await import('../src/lib/foto.ts');
+  assert.throws(() => revisarArchivo({ size: 26 * 1024 * 1024 }), ErrorFoto);
+  assert.doesNotThrow(() => revisarArchivo({ size: 8 * 1024 * 1024 }));
+});

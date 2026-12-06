@@ -62,3 +62,11 @@ test('guardarCarrito con cuota llena devuelve false', () => {
   assert.equal(guardarCarrito(ok, agregar([], base)), true);
   assert.equal(leerCarrito(ok).length, 1);
 });
+
+test('disenoDeLinea: el enlace del taller usa el largo de la línea (si cambió el producto en el carrito)', async () => {
+  const { disenoDeLinea } = await import('../src/lib/carrito.ts');
+  const d = { formato: 70, otra: 1 };
+  assert.deepEqual(disenoDeLinea(d, { producto: 'pliego_xl', largo_cm: 100 }), { formato: 100, otra: 1 });
+  assert.deepEqual(disenoDeLinea(d, { producto: 'digital', largo_cm: 70 }), d);
+});
+

@@ -5,6 +5,8 @@ import { precio, type ProductoId } from '../../data/precios.ts';
 export type Tramo = 'blanco' | 'pastel' | 'color';
 const ORDEN: Tramo[] = ['blanco', 'pastel', 'color'];
 export const UMBRAL_PASTEL = 0.75;
+/** Nombre del tramo para el cliente: es la tinta que usa el diseño (fondo + motivo), no solo el fondo. */
+export const NOMBRE_TRAMO: Record<Tramo, string> = { blanco: 'tinta baja', pastel: 'tinta media', color: 'full color' };
 
 const lineal = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
 const lumRGB = (r: number, g: number, b: number) => 0.2126 * lineal(r / 255) + 0.7152 * lineal(g / 255) + 0.0722 * lineal(b / 255);

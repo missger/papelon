@@ -15,6 +15,7 @@ test('cargarInicial: prioridad enlace → plantilla → borrador → nuevo', asy
   const enlace = await codificarDiseno(nuevoDiseno(100));
   assert.equal((await cargarInicial(U(`?plantilla=${p.id}#d=${enlace}`), s)).origen, 'enlace');
   assert.equal((await cargarInicial(U(`?plantilla=${p.id}`), s)).diseno.motivo.capas.length, p.diseno.motivo.capas.length);
+  guardarBorrador(s, nuevoDiseno(120)); // abrir por enlace/plantilla lo reemplaza: se restaura para el caso borrador
   const b = await cargarInicial(U(''), s);
   assert.deepEqual([b.origen, b.diseno.formato], ['borrador', 120]);
   assert.equal((await cargarInicial(U(''), memoria())).origen, 'nuevo');
@@ -37,4 +38,14 @@ test('aplicar ignora cambios inválidos; deshacer y rehacer', async () => {
   assert.equal(diseno.value.formato, 100);
   deshacer(); assert.equal(diseno.value.formato, 70);
   rehacer(); assert.equal(diseno.value.formato, 100);
+});
+
+test('cargarInicial guarda como borrador lo abierto desde plantilla o enlace (para poder limpiar la URL sin perderlo al recargar)', async () => {
+  const { leerBorrador } = await import('../src/lib/diseno/almacen.ts');
+  const s = memoria();
+  await cargarInicial(U(`?plantilla=${p.id}`), s);
+  assert.deepEqual(leerBorrador(s), p.diseno);
+  const s2 = memoria(), d = nuevoDiseno(130);
+  await cargarInicial(U(`#d=${await codificarDiseno(d)}`), s2);
+  assert.deepEqual(leerBorrador(s2), d);
 });
