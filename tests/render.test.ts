@@ -1,21 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync, writeFileSync, readdirSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { createCanvas, loadImage, GlobalFonts } from '@napi-rs/canvas';
+import { readFileSync, existsSync, writeFileSync } from 'node:fs';
+import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { dibujarHoja, dibujarCapa, type Ctx2D, type Recursos } from '../src/lib/diseno/render.ts';
 import { validarDiseno, type CapaTexto } from '../src/lib/diseno/esquema.ts';
-import { FUENTES } from '../src/lib/diseno/fuentes.ts';
+import { registrarFuentes } from '../scripts/node-recursos.ts';
 
-for (const f of FUENTES) {
-  const dir = new URL(`../node_modules/${f.paquete}/files/`, import.meta.url);
-  const nombre = readdirLatin(dir);
-  GlobalFonts.registerFromPath(fileURLToPath(new URL(nombre, dir)), f.familia);
-}
-function readdirLatin(dir: URL): string {
-  const fs = readdirSync(dir).filter((n) => /-latin-(wght-normal|400-normal)\.woff2$/.test(n));
-  return fs[0];
-}
+registrarFuentes();
 
 const fixture = validarDiseno(JSON.parse(readFileSync(new URL('./fixtures/diseno-prueba.json', import.meta.url), 'utf8')))!;
 const SVG_CUADRO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect x="10" y="10" width="180" height="180" rx="30" fill="#006496"/></svg>';

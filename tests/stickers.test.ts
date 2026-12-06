@@ -29,3 +29,10 @@ test('frases propias cortas (caben en una capa de texto)', () => {
   assert.ok(FRASES.length >= 6);
   for (const f of FRASES) assert.ok(f.length <= 40, f);
 });
+
+test('todo SVG rasterizable declara width y height (sin eso Skia y los navegadores asumen 150 px)', () => {
+  for (const s of [...STICKERS.map((x) => x.archivo), 'lab/tu-foto.svg']) {
+    const svg = readFileSync(new URL(`../public/${s}`, import.meta.url), 'utf8');
+    assert.match(svg, /^<svg[^>]* width="200" height="200"/, s);
+  }
+});

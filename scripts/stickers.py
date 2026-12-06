@@ -7,7 +7,7 @@ CAFE, PIEL, NAR, CAFE2 = '#8A5A3B', '#F2B48A', '#FF8A1F', '#C98A5B'
 G = f'fill="none" stroke="{K}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"'
 
 def svg(cuerpo: str) -> str:
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><g stroke="{K}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">{cuerpo}</g></svg>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><g stroke="{K}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">{cuerpo}</g></svg>'
 
 ojos = lambda x1, x2, y, r=6: f'<circle cx="{x1}" cy="{y}" r="{r}" fill="{K}" stroke="none"/><circle cx="{x2}" cy="{y}" r="{r}" fill="{K}" stroke="none"/>'
 sonrisa = lambda x, y, w=14: f'<path d="M{x-w} {y} q{w} {w} {2*w} 0" fill="none"/>'
