@@ -1,80 +1,75 @@
 ---
 import Base from '../layouts/Base.astro';
 import { ruta } from '../lib/ruta';
-import Envoltorio from '../components/Envoltorio.astro';
+import DonPliego from '../components/DonPliego.astro';
 import Tamanos from '../components/Tamanos.astro';
 import Precio from '../components/Precio.astro';
-import { OCASIONES } from '../data/ocasiones';
-import { previewDe, PLANTILLAS } from '../data/plantillas/index';
+import { OCASIONES, GRUPOS } from '../data/ocasiones';
 import { desde } from '../data/precios';
 import { HORARIO, RETIRO } from '../data/negocio';
-const navidad = OCASIONES.find((o) => o.slug === 'navidad')!;
-// Provisorio hasta Task 4 (inicio nuevo): las tres ideas de Navidad v1
-const IDEAS = [{ slug: 'familia', nombre: 'Familia' }, { slug: 'pega', nombre: 'Oficina' }, { slug: 'ninos', nombre: 'Niños' }] as const;
-const portada = (para: string) => PLANTILLAS.find((p) => p.para === para)!;
+const PASOS = [
+  { pose: 'saluda', titulo: '¿Qué vamos a envolver?', texto: 'Elige la ocasión y el regalo. Don Pliego te dice qué tamaño de pliego necesitas.' },
+  { pose: 'lapiz', titulo: 'Elige un diseño base', texto: 'Parte de uno de los suyos o desde cero, como prefieras.' },
+  { pose: 'tijeras', titulo: 'Edítalo paso a paso', texto: 'Fondo, frase, stickers, foto y patrón: una cosa a la vez, con él al lado.' },
+  { pose: 'regalo', titulo: 'Transfiere y listo', texto: 'Antes de las 12:00 sale en 24 horas, o lo retiras hoy cerca del metro.' },
+] as const;
 ---
-<Base title="Papelón · Papel de regalo personalizado en Santiago" description="Diseña en tu celular papel de regalo con la cara, el nombre o el chiste del festejado. Mañana en tu casa o hoy en Inés de Suárez." actual="inicio">
+<Base title="Donpliego · Papel de regalo personalizado en Santiago" description="Diseña tu papel de regalo paso a paso con Don Pliego, el maestro envolvedor: nombre, foto, stickers y frases para cada ocasión." actual="inicio">
   <section class="hero">
     <div class="contenedor hero-grid">
       <div class="hero-texto">
         <p class="eyebrow">Papel de regalo personalizado</p>
-        <h1 class="titulo hero-titulo">Regala un <em>papelón.</em></h1>
-        <p class="bajada">Diseñas tú, en el celular y en minutos: la cara del festejado, su nombre, un chiste interno y stickers. Mañana en tu casa, o hoy mismo en Inés de Suárez.</p>
+        <h1 class="titulo hero-titulo">Tu papel de regalo, hecho en el <em>Taller de Don Pliego</em></h1>
+        <p class="bajada">Diseñas en el celular, paso a paso y con un maestro al lado. Nosotros lo imprimimos en Santiago.</p>
         <div class="acciones">
-          <a class="boton-primario" href={ruta('/laboratorio/')}>Diseña tu papel</a>
-          <a class="boton-secundario" href={ruta('/navidad/')}>Ver ideas de Navidad</a>
+          <a class="boton boton--primario" href={ruta('/taller/')}>Entra al Taller</a>
+          <a class="boton boton--secundario" href={ruta('/ocasiones/')}>Ver ocasiones</a>
         </div>
         <p class="desde">Pliego 61×70 <Precio valor={desde('pliego')} desde /> · sin mínimos</p>
       </div>
+      <figure class="hero-don">
+        <p class="globo globo--hero">¡Hola, mijo! Yo envuelvo, tú diseñas.</p>
+        <DonPliego pose="saluda" tam={280} titulo="Don Pliego, el maestro envolvedor, saluda con su gorro de pliego doblado" />
+      </figure>
     </div>
   </section>
 
-  <section class="seccion pasos-seccion" aria-labelledby="t-pasos">
+  <section class="seccion ocasiones" aria-labelledby="t-ocasiones">
     <div class="contenedor">
-      <h2 id="t-pasos" class="titulo" data-reveal>Así de fácil</h2>
+      <div>
+        <p class="eyebrow">Para cada ocasión</p>
+        <h2 id="t-ocasiones" class="titulo" data-reveal>¿Qué celebramos?</h2>
+      </div>
+      <div class="grupos">
+        {GRUPOS.map((g) => (
+          <div class="grupo tarjeta" data-reveal>
+            <h3>{g.nombre}</h3>
+            <ul role="list" class="chips-ocasion">
+              {OCASIONES.filter((o) => o.grupo === g.id).map((o) => (
+                <li>{o.estado === 'lista'
+                  ? <a class="chip chip--lista" href={ruta(`/ocasiones/${o.slug}/`)}>{o.nombre}</a>
+                  : <span class="chip chip--pronto">{o.nombre} <small>pronto</small></span>}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion diferida" aria-labelledby="t-pasos">
+    <div class="contenedor">
+      <h2 id="t-pasos" class="titulo" data-reveal>Así trabaja Don Pliego</h2>
       <ol class="pasos" role="list">
-        <li data-reveal><span class="num">1</span><b>Dinos qué vas a envolver</b><p>Polera, zapatos, la caja de la consola: te decimos qué tamaño necesitas.</p></li>
-        <li data-reveal><span class="num">2</span><b>Arma tu papel</b><p>Sube una foto, escribe el nombre, tira stickers y elige cómo se repite.</p></li>
-        <li data-reveal><span class="num">3</span><b>Lo imprimimos</b><p>Pide antes de las 12:00 y sale mañana. O retíralo hoy cerca del metro.</p></li>
+        {PASOS.map((p, i) => (
+          <li class="tarjeta" data-reveal>
+            <DonPliego pose={p.pose} tam={110} titulo="" />
+            <span class="num">{i + 1}</span>
+            <b>{p.titulo}</b>
+            <p>{p.texto}</p>
+          </li>
+        ))}
       </ol>
-    </div>
-  </section>
-
-  <section class="seccion diferida" aria-labelledby="t-ideas">
-    <div class="contenedor">
-      <div>
-        <p class="eyebrow">{navidad.nombre}</p>
-        <h2 id="t-ideas" class="titulo" data-reveal>Ideas para partir</h2>
-      </div>
-      <ul role="list" class="ideas">
-        {IDEAS.map((s) => {
-          const img = previewDe(portada(s.slug).id);
-          return (
-            <li data-reveal>
-              <a href={ruta(`/laboratorio/?plantilla=${portada(s.slug).id}`)} class="idea">
-                <span class="hoja marcas-corte">
-                  <picture>
-                    <source srcset={ruta(img.avif)} type="image/avif" />
-                    <img src={ruta(img.webp)} width={img.w} height={img.h} alt={`Papel de regalo de Navidad: ${s.nombre}`} loading="lazy" decoding="async" />
-                  </picture>
-                </span>
-                <b>{s.nombre}</b>
-                <span class="muted">{portada(s.slug).nombre}</span>
-              </a>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  </section>
-
-  <section class="seccion diferida envoltorio-seccion" aria-labelledby="t-envoltorio">
-    <div class="contenedor dos">
-      <div>
-        <h2 id="t-envoltorio" class="titulo" data-reveal>Lo ves envuelto <em>antes</em> de pedirlo</h2>
-        <p class="bajada" data-reveal>El laboratorio te muestra el regalo ya envuelto, con la forma de lo que vas a regalar. Lo que ves es lo que imprimimos: el mismo dibujo, a 150 puntos por pulgada.</p>
-      </div>
-      <Envoltorio />
     </div>
   </section>
 
@@ -89,17 +84,18 @@ const portada = (para: string) => PLANTILLAS.find((p) => p.para === para)!;
     <div class="contenedor">
       <h2 id="t-entrega" class="titulo" data-reveal>Mañana en tu casa. <em>Hoy</em> en Inés de Suárez.</h2>
       <ul role="list" class="promesas">
-        <li data-reveal><b data-promesa="despacho">Pide antes de las 12:00 y sale a despacho al día hábil siguiente</b><span class="muted">{HORARIO.despacho}</span></li>
-        <li data-reveal><b data-promesa="retiro">Pide antes de las 12:00 y retíralo el mismo día en la oficina</b><span class="muted">{RETIRO}.</span></li>
-        <li data-reveal><b>El laboratorio no cierra</b><span class="muted">{HORARIO.laboratorio} Diseña a las 3 de la mañana si quieres.</span></li>
+        <li class="tarjeta" data-reveal><b data-promesa="despacho">Si transfieres antes de las 12:00, sale a despacho al día hábil siguiente</b><span>{HORARIO.despacho}</span></li>
+        <li class="tarjeta" data-reveal><b data-promesa="retiro">Si transfieres antes de las 12:00, lo retiras el mismo día</b><span>{RETIRO}.</span></li>
+        <li class="tarjeta" data-reveal><b>El Taller no cierra</b><span>{HORARIO.laboratorio} Diseña a las 3 de la mañana si quieres.</span></li>
       </ul>
     </div>
   </section>
 
   <section class="seccion diferida final">
     <div class="contenedor final-caja">
-      <h2 class="titulo" data-reveal>¿Listo para el papelón?</h2>
-      <a class="boton-primario" href={ruta('/laboratorio/')} data-reveal>Diseña tu papel</a>
+      <DonPliego pose="regalo" expresion="feliz" tam={170} titulo="Don Pliego feliz con un regalo envuelto" />
+      <h2 class="titulo" data-reveal>¿Partimos, mijo?</h2>
+      <a class="boton boton--primario" href={ruta('/taller/')} data-reveal>Entra al Taller</a>
     </div>
   </section>
 </Base>
@@ -110,57 +106,55 @@ const portada = (para: string) => PLANTILLAS.find((p) => p.para === para)!;
     for (const el of document.querySelectorAll<HTMLElement>('[data-promesa]')) {
       const e = el.dataset.promesa as 'retiro' | 'despacho';
       const t = promesa(new Date(), e).texto;
-      el.textContent = 'Si pides ahora: ' + t[0].toLowerCase() + t.slice(1);
+      el.textContent = 'Si transfieres ahora: ' + t[0].toLowerCase() + t.slice(1);
     }
   }
   document.addEventListener('astro:page-load', pintar);
 </script>
 
 <style>
-  .hero { padding-block: var(--space-8) var(--space-9); background:
-    radial-gradient(circle at 104% -2%, color-mix(in srgb, var(--tinta-amarilla) 55%, transparent) 0 90px, transparent 91px),
-    radial-gradient(circle at -6% 104%, color-mix(in srgb, var(--tinta-cian) 30%, transparent) 0 60px, transparent 61px); }
+  .hero { padding-block: var(--space-7) var(--space-9); background:
+    radial-gradient(circle at 100% 0%, var(--dp-amarillo) 0 120px, transparent 121px),
+    radial-gradient(circle at 0% 100%, color-mix(in srgb, var(--dp-celeste) 55%, transparent) 0 70px, transparent 71px); }
+  .hero-grid { display: grid; gap: var(--space-6); align-items: center; }
   .hero-texto { display: grid; gap: var(--space-5); justify-items: start; }
-  .hero-titulo { font-size: clamp(2.75rem, 1.6rem + 6vw, 4rem); } /* 44 → 64 (D-002) */
-  .acciones { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-  .boton-primario, .boton-secundario {
-    display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap-cta); padding-inline: var(--space-6);
-    border-radius: var(--radius-pill); font-weight: 700; font-size: 1.125rem; text-decoration: none;
-    transition: transform var(--dur-fast) var(--ease-spring);
+  .hero-titulo { font-size: clamp(2.5rem, 1.6rem + 5vw, 3.75rem); }
+  .acciones { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  .desde :global(.precio) { font-weight: 700; }
+  .hero-don { margin: 0; display: grid; justify-items: center; gap: var(--space-3); }
+  .globo--hero { font-size: 1.125rem; transform: rotate(-2deg); }
+  .globo--hero::after {
+    content: ''; position: absolute; left: 50%; bottom: -14px; width: 22px; height: 22px; background: var(--dp-blanco);
+    border-right: var(--dp-borde); border-bottom: var(--dp-borde); transform: translateX(-50%) rotate(45deg);
   }
-  .boton-primario { background: var(--ss-primary); color: var(--ss-primary-foreground); box-shadow: 0 4px 0 var(--ss-primary-800); }
-  .boton-secundario { box-shadow: inset 0 0 0 2px var(--ss-foreground); color: var(--ss-foreground); }
-  .boton-primario:active, .boton-secundario:active { transform: translateY(2px); }
-  .desde { color: var(--ss-muted-foreground); }
-  .desde :global(.precio) { color: var(--ss-foreground); font-weight: 700; }
 
-  .pasos { display: grid; gap: var(--space-5); counter-reset: paso; }
-  .pasos li { display: grid; gap: var(--space-2); padding: var(--space-5); border-radius: var(--radius-card); background: var(--ss-surface); box-shadow: inset 0 0 0 1px var(--ss-border); }
+  .ocasiones { background: var(--dp-morado); color: var(--dp-blanco); border-block: var(--dp-borde); }
+  .ocasiones .eyebrow { color: var(--dp-amarillo); }
+  .grupos { display: grid; gap: var(--space-5); }
+  .grupo { color: var(--dp-tinta); padding: var(--space-5); display: grid; gap: var(--space-4); align-content: start; }
+  .grupo h3 { font-size: 1.25rem; }
+  .chips-ocasion { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin: 0; }
+  .chip--lista { background: var(--dp-amarillo); text-decoration: none; box-shadow: var(--dp-sombra-chica); }
+  .chip--pronto { cursor: default; opacity: .75; border-style: dashed; }
+  .chip--pronto small { font-size: .75rem; font-weight: 700; color: var(--dp-morado); text-transform: uppercase; margin-left: 6px; }
+
+  .pasos { display: grid; gap: var(--space-5); }
+  .pasos li { display: grid; gap: var(--space-2); padding: var(--space-5); justify-items: start; position: relative; }
   .pasos b { font-size: 1.25rem; }
-  .pasos p { color: var(--ss-muted-foreground); }
-  .num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ss-foreground); color: var(--ss-surface); font-weight: 800; font-size: 1.25rem; }
-
-  .ideas { display: grid; gap: var(--space-6); }
-  .idea { display: grid; gap: var(--space-2); text-decoration: none; color: inherit; }
-  .idea b { font-size: 1.25rem; padding-inline: 10px; }
-  .idea .muted { padding-inline: 10px; color: var(--ss-muted-foreground); }
-  .hoja { display: block; margin: 10px; }
-  .hoja img { width: 100%; height: auto; border-radius: 4px; box-shadow: var(--sombra-papel); }
-
-  .envoltorio-seccion { background: var(--ss-chrome); }
-  .dos { align-items: center; }
+  .num { position: absolute; top: var(--space-4); right: var(--space-4); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--dp-amarillo); border: var(--dp-borde); font-weight: 700; font-size: 1.25rem; }
 
   .promesas { display: grid; gap: var(--space-4); }
-  .promesas li { display: grid; gap: var(--space-1); padding-left: var(--space-5); border-left: 4px solid var(--ss-primary); }
+  .promesas li { display: grid; gap: var(--space-1); padding: var(--space-5); }
   .promesas b { font-size: 1.125rem; }
-  .promesas .muted { color: var(--ss-muted-foreground); }
 
   .final-caja { justify-items: center; text-align: center; }
 
   @media (min-width: 760px) {
-    .pasos { grid-template-columns: repeat(3, 1fr); }
-    .ideas { grid-template-columns: repeat(3, 1fr); }
-    .dos { grid-template-columns: 1fr 1fr; }
+    .hero-grid { grid-template-columns: 1.2fr 1fr; }
+    .grupos { grid-template-columns: repeat(2, 1fr); }
+    .pasos { grid-template-columns: repeat(2, 1fr); }
     .promesas { grid-template-columns: repeat(3, 1fr); }
   }
+  @media (min-width: 1100px) { .pasos { grid-template-columns: repeat(4, 1fr); } }
 </style>

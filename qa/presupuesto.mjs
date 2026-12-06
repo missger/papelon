@@ -6,7 +6,7 @@ import { join, relative, dirname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
-const LIMITE = { '/laboratorio/': 250, otro: 100 };
+const LIMITE = { '/taller/': 250, otro: 100 };
 
 const html = (dir) => readdirSync(dir).flatMap((n) => { const p = join(dir, n); return statSync(p).isDirectory() ? html(p) : n.endsWith('.html') ? [p] : []; });
 // "/papelon/_astro/x.js" → dist/_astro/x.js (la base se descarta: dist es la raíz publicada)

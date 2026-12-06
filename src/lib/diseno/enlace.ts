@@ -31,5 +31,5 @@ export async function decodificarDiseno(s: string): Promise<Diseno | null> {
 }
 
 export async function enlaceDiseno(base: string, d: Diseno): Promise<string> {
-  return `${base.replace(/\/$/, '')}/laboratorio/#d=${await codificarDiseno(d)}`;
+  return `${base.replace(/\/$/, '')}/taller/#d=${await codificarDiseno(d)}`;
 }

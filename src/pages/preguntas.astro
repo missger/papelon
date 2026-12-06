@@ -7,8 +7,8 @@ import { ZONAS } from '../data/despacho';
 import { formatoPrecio } from '../lib/precio';
 const rmA = ZONAS.find((z) => z.id === 'rm-a')!.tarifa, rmB = ZONAS.find((z) => z.id === 'rm-b')!.tarifa;
 const preguntas = [
-  { p: '¿Qué tamaño necesito?', r: `En el laboratorio te preguntamos qué vas a envolver y te recomendamos el tamaño. El pliego 61×70 alcanza para joyas, tazas, libros, botellas y poleras; el XL 61×100 para zapatos y juguetes; y a medida llegamos hasta 61×150.` },
-  { p: '¿Cuánto cuesta?', r: `Depende del tamaño y de cuánta tinta usa tu diseño: el pliego 61×70 parte en ${formatoPrecio(desde('pliego'))} con fondo blanco. El laboratorio te muestra el precio exacto mientras diseñas, y te avisa si un fondo blanco te sale más barato.` },
+  { p: '¿Qué tamaño necesito?', r: `En el Taller, Don Pliego te pregunta qué vas a envolver y te recomienda el tamaño. El pliego 61×70 alcanza para joyas, tazas, libros, botellas y poleras; el XL 61×100 para zapatos y juguetes; y a medida llegamos hasta 61×150.` },
+  { p: '¿Cuánto cuesta?', r: `Depende del tamaño y de cuánta tinta usa tu diseño: el pliego 61×70 parte en ${formatoPrecio(desde('pliego'))} con fondo blanco. El Taller te muestra el precio exacto mientras diseñas, y te avisa si un fondo blanco te sale más barato.` },
   { p: '¿Cuándo llega?', r: `${HORARIO.despacho} ${HORARIO.retiro} Días hábiles de lunes a viernes.` },
   { p: '¿Dónde retiro?', r: `${RETIRO}. Te avisamos por WhatsApp cuando esté listo.` },
   { p: '¿Cuánto cuesta el despacho?', r: `Lo cobramos a costo, sin ganancia: RM zona A ${formatoPrecio(rmA)}, RM zona B ${formatoPrecio(rmB)} y regiones según destino. Las tarifas todavía son referenciales.` },

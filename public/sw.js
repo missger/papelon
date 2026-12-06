@@ -1,9 +1,9 @@
 /* Service worker Donpliego — shell precacheado, HTML network-first, assets stale-while-revalidate. */
-const VERSION = 'ppl-v1';
+const VERSION = 'dp-v1';
 // Ruta base donde vive el sitio ("" en la raíz, "/toulouse-cafe-bistro" en GitHub Pages)
 const BASE = new URL(self.registration.scope).pathname.replace(/\/$/, '');
-// /laboratorio y /carrito no se precachean: red primero (sin conexión caen a la portada si nunca se visitaron)
-const PAGINAS = [BASE + '/', BASE + '/navidad', BASE + '/preguntas'];
+// /taller y /carrito no se precachean: red primero (sin conexión caen a la portada si nunca se visitaron)
+const PAGINAS = [BASE + '/', BASE + '/ocasiones', BASE + '/preguntas'];
 const SHELL = [...PAGINAS, ...['/manifest.webmanifest', '/favicon.svg', '/icons/icon-192.png', '/icons/icon-512.png'].map((p) => BASE + p)];
 
 // Las respuestas redirigidas no se pueden usar para navegación: se copian limpias.

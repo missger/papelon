@@ -1,9 +1,16 @@
 ---
-import Base from '../layouts/Base.astro';
-import Laboratorio from '../components/lab/Laboratorio.tsx';
+// /laboratorio/ (v1) → /taller/, conservando ?plantilla= y #d= (enlaces de diseño ya enviados por WhatsApp).
+import { ruta } from '../lib/ruta';
+const destino = ruta('/taller/');
 ---
-<Base title="Laboratorio · Diseña tu papel · Papelón" description="Diseña tu papel de regalo: foto, nombre, stickers y patrón." actual="laboratorio" app noindex>
-  <Laboratorio client:only="preact">
-    <div slot="fallback" class="lab-esqueleto" aria-busy="true" style="height: calc(100dvh - 61px - env(safe-area-inset-top)); background: var(--ss-chrome);"></div>
-  </Laboratorio>
-</Base>
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex" />
+  <meta http-equiv="refresh" content={`0; url=${destino}`} />
+  <title>El Taller de Don Pliego · Donpliego</title>
+  <script is:inline define:vars={{ destino }}>location.replace(destino + location.search + location.hash);</script>
+</head>
+<body><a href={destino}>Ir al Taller de Don Pliego</a></body>
+</html>

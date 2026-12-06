@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ruta } from '../../lib/ruta';
+import DonPliego from '../../components/DonPliego.astro';
+import Precio from '../../components/Precio.astro';
+import { OCASIONES, GRUPOS } from '../../data/ocasiones';
+import { plantillasDe, previewDe } from '../../data/plantillas/index';
+import { desde } from '../../data/precios';
+---
+<Base title="Ocasiones · Donpliego" description="Papel de regalo personalizado para cumpleaños, fechas del año, hitos de vida, agradecimientos y empresas." actual="ocasiones">
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="cabeza">
+        <DonPliego pose="regalo" tam={120} titulo="" />
+        <div>
+          <p class="eyebrow">Ocasiones</p>
+          <h1 class="titulo">¿Qué celebramos, mijo?</h1>
+          <p class="bajada">Cada ocasión trae sus propias frases, stickers y diseños base. Las que dicen "pronto" las está terminando Don Pliego.</p>
+        </div>
+      </div>
+      {GRUPOS.map((g) => (
+        <section class="grupo" aria-labelledby={`g-${g.id}`}>
+          <h2 id={`g-${g.id}`} class="h2">{g.nombre}</h2>
+          <ul role="list" class="lista">
+            {OCASIONES.filter((o) => o.grupo === g.id).map((o) => {
+              const p = o.estado === 'lista' ? plantillasDe(o.slug)[0] : undefined;
+              const img = p && previewDe(p.id);
+              return o.estado === 'lista' ? (
+                <li><a class="ocasion tarjeta" href={ruta(`/ocasiones/${o.slug}/`)}>
+                  {img && <picture><source srcset={ruta(img.avif)} type="image/avif" /><img src={ruta(img.webp)} width={img.w} height={img.h} alt="" loading="lazy" decoding="async" /></picture>}
+                  <b>{o.nombre}</b><span>{o.bajada}</span><span class="precio-desde"><Precio valor={desde('pliego')} desde /></span>
+                </a></li>
+              ) : (
+                <li><div class="ocasion ocasion--pronto tarjeta" aria-label={`${o.nombre}: pronto`}>
+                  <b>{o.nombre}</b><span>{o.bajada}</span><span class="pronto">Pronto</span>
+                </div></li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cabeza { display: flex; gap: var(--space-4); align-items: center; }
+  .grupo { display: grid; gap: var(--space-4); }
+  .h2 { font-size: 1.5rem; }
+  .lista { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+  .ocasion { display: grid; gap: var(--space-2); padding: var(--space-4); text-decoration: none; color: inherit; height: 100%; align-content: start; }
+  .ocasion img { width: 100%; height: auto; border-radius: 10px; border: var(--dp-borde); }
+  .ocasion b { font-size: 1.125rem; }
+  .ocasion--pronto { background: color-mix(in srgb, var(--dp-blanco) 60%, transparent); box-shadow: none; border-style: dashed; }
+  .pronto { justify-self: start; padding: 2px 10px; border: var(--dp-borde); border-radius: 999px; background: var(--dp-amarillo); font-weight: 700; font-size: .875rem; }
+  .precio-desde { font-weight: 700; }
+  a.ocasion:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--dp-tinta); }
+</style>

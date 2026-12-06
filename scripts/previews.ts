@@ -1,5 +1,5 @@
 // Previews del catálogo dibujadas con render.ts en Node (mismo camino que el PDF del servidor).
-// Salida versionada en public/previews/: <id>.avif y <id>.webp (61×40 cm a 24 dpi) + envoltorio.avif (textura de la portada).
+// Salida versionada en public/previews/: <id>.avif y <id>.webp (61×40 cm a 24 dpi).
 import { createCanvas } from '@napi-rs/canvas';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { PLANTILLAS } from '../src/data/plantillas/index.ts';
@@ -25,5 +25,3 @@ async function exportar(nombre: string, d: (typeof PLANTILLAS)[number]['diseno']
 }
 
 for (const p of PLANTILLAS) console.log(p.id, await exportar(p.id, p.diseno));
-const tex = PLANTILLAS.find((p) => p.id === 'familia-arbolitos')!;
-console.log('envoltorio', await exportar('envoltorio', { ...tex.diseno, formato: 70 }, { w: 576, h: 576 }));

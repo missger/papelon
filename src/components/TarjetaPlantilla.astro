@@ -7,36 +7,25 @@ interface Props { plantilla: Plantilla; prioridad?: boolean }
 const { plantilla: p, prioridad = false } = Astro.props;
 const img = previewDe(p.id);
 ---
-<article class="tarjeta" data-reveal>
-  <a href={ruta('/laboratorio/') + '?plantilla=' + p.id} class="enlace">
-    <span class="hoja marcas-corte">
-      <picture>
-        <source srcset={ruta(img.avif)} type="image/avif" />
-        <img src={ruta(img.webp)} width={img.w} height={img.h} alt={`Papel de regalo "${p.nombre}"`}
-          loading={prioridad ? 'eager' : 'lazy'} fetchpriority={prioridad ? 'high' : 'auto'} decoding="async" />
-      </picture>
-    </span>
+<article class="plantilla" data-reveal>
+  <a href={ruta('/taller/') + '?plantilla=' + p.id} class="enlace tarjeta">
+    <picture>
+      <source srcset={ruta(img.avif)} type="image/avif" />
+      <img src={ruta(img.webp)} width={img.w} height={img.h} alt={`Papel de regalo "${p.nombre}"`}
+        loading={prioridad ? 'eager' : 'lazy'} fetchpriority={prioridad ? 'high' : 'auto'} decoding="async" />
+    </picture>
     <span class="pie-tarjeta">
       <b>{p.nombre}</b>
       <Precio valor={desde('pliego')} desde />
     </span>
-    <span class="usar">Usar esta plantilla <span aria-hidden="true">→</span></span>
+    <span class="usar boton boton--primario">Usar este diseño <span aria-hidden="true">→</span></span>
   </a>
 </article>
 
 <style>
-  .tarjeta { display: block; }
-  .enlace { display: grid; gap: var(--space-3); text-decoration: none; color: inherit; }
-  .hoja { display: block; margin: 10px; }
-  .hoja img { width: 100%; height: auto; border-radius: 4px; box-shadow: var(--sombra-papel); transition: transform var(--dur) var(--ease-spring); }
-  .pie-tarjeta { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); padding-inline: 10px; font-size: 1.125rem; }
-  .pie-tarjeta :global(.precio) { color: var(--ss-muted-foreground); font-size: 1rem; }
-  .usar {
-    display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); margin-inline: 10px;
-    border-radius: var(--radius-pill); box-shadow: inset 0 0 0 2px var(--ss-foreground); font-weight: 700;
-  }
-  @media (hover: hover) {
-    .enlace:hover img { transform: rotate(-1.2deg) translateY(-4px); }
-    .enlace:hover .usar { background: var(--ss-foreground); color: var(--ss-surface); }
-  }
+  .enlace { display: grid; gap: var(--space-3); padding: var(--space-3); text-decoration: none; color: inherit; height: 100%; }
+  .enlace img { width: 100%; height: auto; border-radius: 10px; border: var(--dp-borde); }
+  .pie-tarjeta { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); font-size: 1.125rem; }
+  .pie-tarjeta :global(.precio) { font-size: 1rem; font-weight: 700; }
+  .usar { box-shadow: var(--dp-sombra-chica); }
 </style>

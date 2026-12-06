@@ -22,7 +22,7 @@ test('basura, truncado o manipulado → null (nunca lanza)', async () => {
   assert.equal(await decodificarDiseno(forjado), null);
 });
 
-test('enlaceDiseno arma la ruta del laboratorio', async () => {
+test('enlaceDiseno apunta a /taller/', async () => {
   const u = await enlaceDiseno('https://missger.github.io/papelon', mayor);
-  assert.match(u, /^https:\/\/missger\.github\.io\/papelon\/laboratorio\/#d=[A-Za-z0-9_-]+$/);
+  assert.match(u, /^https:\/\/missger\.github\.io\/papelon\/taller\/#d=[A-Za-z0-9_-]+$/);
 });

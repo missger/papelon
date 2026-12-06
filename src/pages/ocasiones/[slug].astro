@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ruta } from '../../lib/ruta';
+import DonPliego from '../../components/DonPliego.astro';
+import TarjetaPlantilla from '../../components/TarjetaPlantilla.astro';
+import { OCASIONES, type Ocasion } from '../../data/ocasiones';
+import { plantillasDe } from '../../data/plantillas/index';
+export function getStaticPaths() {
+  return OCASIONES.filter((o) => o.estado === 'lista').map((o) => ({ params: { slug: o.slug }, props: { o } }));
+}
+interface Props { o: Ocasion }
+const { o } = Astro.props;
+const lista = plantillasDe(o.slug);
+---
+<Base title={`${o.nombre} · Papel de regalo personalizado · Donpliego`} description={`${o.bajada} Diseña tu papel de regalo de ${o.nombre.toLowerCase()} con Don Pliego.`} actual="ocasiones">
+  <section class="seccion">
+    <div class="contenedor">
+      <a class="volver" href={ruta('/ocasiones/')}>← Todas las ocasiones</a>
+      <div class="cabeza">
+        <div>
+          <p class="eyebrow">Ocasión</p>
+          <h1 class="titulo">{o.nombre}</h1>
+          <p class="bajada">{o.bajada}</p>
+          <a class="boton boton--primario" href={ruta(`/taller/?ocasion=${o.slug}`)}>Diseñar desde cero</a>
+        </div>
+        <figure class="don"><p class="globo">Estos los tengo listos, mijo. Elige uno y lo cambiamos a tu pinta.</p><DonPliego pose="lapiz" tam={150} titulo="" /></figure>
+      </div>
+      <ul role="list" class="grilla">
+        {lista.map((p, i) => <li><TarjetaPlantilla plantilla={p} prioridad={i === 0} /></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .volver { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; }
+  .cabeza { display: grid; gap: var(--space-5); align-items: end; }
+  .cabeza > div { display: grid; gap: var(--space-4); justify-items: start; }
+  .don { margin: 0; display: grid; justify-items: center; gap: var(--space-2); }
+  .grilla { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+  @media (min-width: 760px) { .cabeza { grid-template-columns: 1.4fr 1fr; } }
+</style>
