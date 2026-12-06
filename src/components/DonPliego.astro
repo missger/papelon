@@ -1,0 +1,12 @@
+---
+// Don Pliego inline (sin pedir archivos: es LCP en el inicio). Pose = herramienta; expresión = cara.
+import { cuerpo, cara, type Pose, type Expresion } from '../lib/donpliego/arte';
+interface Props { pose?: Pose; expresion?: Expresion; tam?: number; soloCara?: boolean; titulo?: string; class?: string }
+const { pose = 'saluda', expresion = 'explica', tam = 160, soloCara = false, titulo = 'Don Pliego', class: clase } = Astro.props;
+const svg = (soloCara ? cara(expresion) : cuerpo(pose, expresion)).replace('<title>Don Pliego</title>', `<title>${titulo}</title>`);
+---
+<span class:list={['don-pliego', clase]} role="img" aria-label={titulo} style={`--tam:${tam}px`} set:html={svg} />
+<style>
+  .don-pliego { display: inline-block; inline-size: var(--tam); line-height: 0; }
+  .don-pliego :global(svg) { inline-size: 100%; block-size: auto; }
+</style>
