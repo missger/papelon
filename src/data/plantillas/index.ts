@@ -1,8 +1,9 @@
 import { NAVIDAD } from './navidad.ts';
+import { CUMPLEANOS_INFANTIL } from './cumpleanos-infantil.ts';
 import type { Plantilla } from './ayudas.ts';
 import type { OcasionSlug } from '../ocasiones.ts';
 export type { Plantilla } from './ayudas.ts';
-export const PLANTILLAS: Plantilla[] = [...NAVIDAD];
+export const PLANTILLAS: Plantilla[] = [...CUMPLEANOS_INFANTIL, ...NAVIDAD];
 export const plantillaPorId = (id: string) => PLANTILLAS.find((p) => p.id === id);
 export const plantillasDe = (slug: OcasionSlug) => PLANTILLAS.filter((p) => p.ocasion === slug);
 

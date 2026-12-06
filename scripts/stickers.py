@@ -1,5 +1,5 @@
-# Genera los stickers propios de Navidad (SVG, viewBox 200×200, trazo de tinta). Licencia: propia (Papelón).
-# Uso: python scripts/stickers.py  → public/stickers/navidad/*.svg
+# Genera los stickers propios (SVG, viewBox 200×200, trazo de tinta). Licencia: propia (Donpliego).
+# Uso: python scripts/stickers.py  → public/stickers/navidad/*.svg (set v1) y public/stickers/cumple-infantil/*.svg (estilo v4)
 from pathlib import Path
 
 K, W, V, R, A, M, C = '#0E0A07', '#FFFCF9', '#1F9D55', '#E4252B', '#FFE100', '#E6007E', '#00A0E3'
@@ -68,6 +68,67 @@ S = {
         f'<circle cx="148" cy="58" r="10" fill="{CAFE2}" stroke="none"/><circle cx="100" cy="112" r="68" fill="{CAFE}"/><ellipse cx="100" cy="138" rx="30" ry="24" fill="{CAFE2}"/>'
         f'{ojos(76, 124, 104, 7)}<ellipse cx="100" cy="128" rx="11" ry="8" fill="{K}" stroke="none"/>{sonrisa(100, 146, 10)}',
 }
+
+# ── Cumpleaños infantil · estilo v4 de Don Pliego: trazo parejo #1d1230, color plano de la paleta del Taller ──
+T, MO, NA, VE, CE, RO, AM, CR, BL = '#1d1230', '#7A3FD1', '#FF7A1A', '#9BE000', '#3EC6E0', '#FF3D7F', '#FFE14D', '#FFF4D6', '#FFFFFF'
+def svg4(cuerpo: str) -> str:
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><g stroke="{T}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">{cuerpo}</g></svg>'
+ojos4 = lambda x1, x2, y, r=6: f'<circle cx="{x1}" cy="{y}" r="{r}" fill="{T}" stroke="none"/><circle cx="{x2}" cy="{y}" r="{r}" fill="{T}" stroke="none"/>'
+mejillas = lambda x1, x2, y: f'<circle cx="{x1}" cy="{y}" r="7" fill="{RO}" stroke="none"/><circle cx="{x2}" cy="{y}" r="7" fill="{RO}" stroke="none"/>'
+destello = lambda x, y, c, r=12: f'<path d="M{x} {y-r}q2 {r-2} {r} {r}q{-r+2} 2 {-r} {r}q-2 {-r+2} {-r} {-r}q{r-2} -2 {r} {-r}Z" fill="{c}" stroke-width="4"/>'
+STAR = 'M100 16l24 52 56 6-42 38 12 56-50-28-50 28 12-56-42-38 56-6Z'
+
+C4 = {
+ 'torta': f'<ellipse cx="100" cy="178" rx="84" ry="12" fill="{CE}"/><rect x="28" y="112" width="144" height="64" rx="12" fill="{RO}"/>'
+          f'<path d="M28 126q0-14 14-14h116q14 0 14 14v6q-12 14-24 0-12 14-24 0-12 14-24 0-12 14-24 0-12 14-24 0-12 14-24 0-12 14-24 0Z" fill="{BL}"/>'
+          f'<rect x="52" y="74" width="96" height="42" rx="10" fill="{CR}"/><path d="M60 98h80" fill="none" stroke="{MO}" stroke-width="6" stroke-dasharray="2 14"/>'
+          f'<rect x="66" y="40" width="12" height="34" rx="4" fill="{AM}"/><rect x="94" y="34" width="12" height="40" rx="4" fill="{CE}"/><rect x="122" y="40" width="12" height="34" rx="4" fill="{VE}"/>'
+          f'<path d="M72 34c-8-8-2-18 0-24 2 6 8 16 0 24Z M100 28c-8-8-2-18 0-24 2 6 8 16 0 24Z M128 34c-8-8-2-18 0-24 2 6 8 16 0 24Z" fill="{NA}" stroke-width="5"/>',
+ 'globo': f'<path d="M100 150q-14 18 4 30t-6 18" fill="none" stroke-width="5"/><ellipse cx="100" cy="80" rx="56" ry="66" fill="{RO}"/>'
+          f'<path d="M100 146l-10 12h20Z" fill="{RO}" stroke-width="6"/><path d="M70 48q10-14 26-16" fill="none" stroke="{BL}" stroke-width="9"/><circle cx="64" cy="66" r="5" fill="{BL}" stroke="none"/>',
+ 'gorro-fiesta': f'<path d="M100 22L152 168Q100 186 48 168Z" fill="{MO}"/>'
+                 f'<circle cx="92" cy="74" r="9" fill="{AM}" stroke-width="5"/><circle cx="114" cy="110" r="9" fill="{VE}" stroke-width="5"/><circle cx="80" cy="132" r="9" fill="{AM}" stroke-width="5"/>'
+                 f'<circle cx="124" cy="150" r="8" fill="{CE}" stroke-width="5"/><circle cx="98" cy="160" r="7" fill="{RO}" stroke-width="5"/>'
+                 f'<path d="M40 170q60 24 120 0" fill="none" stroke="{T}" stroke-width="20"/><path d="M40 170q60 24 120 0" fill="none" stroke="{NA}" stroke-width="10"/>'
+                 f'<circle cx="100" cy="20" r="16" fill="{NA}"/><path d="M86 8l-6-6M114 8l6-6M100 2v-4" fill="none" stroke-width="5"/>',
+ 'regalo-cumple': f'<rect x="38" y="90" width="124" height="92" rx="8" fill="{CE}"/><rect x="28" y="64" width="144" height="32" rx="8" fill="{CE}"/>'
+                  f'<rect x="88" y="64" width="24" height="118" fill="{RO}"/><path d="M100 64c-34-42-66-16-46 0 10 8 46 0 46 0Zm0 0c34-42 66-16 46 0-10 8-46 0-46 0Z" fill="{RO}"/>'
+                  f'<circle cx="60" cy="130" r="7" fill="{AM}" stroke-width="4"/><circle cx="140" cy="150" r="7" fill="{AM}" stroke-width="4"/><circle cx="138" cy="116" r="5" fill="{BL}" stroke-width="4"/><circle cx="62" cy="162" r="5" fill="{BL}" stroke-width="4"/>',
+ 'dinosaurio-bebe': f'<path d="M52 136Q14 140 18 112Q30 124 60 116Z" fill="{VE}"/>'
+                    f'<rect x="64" y="150" width="26" height="34" rx="12" fill="{VE}"/><rect x="112" y="150" width="26" height="34" rx="12" fill="{VE}"/>'
+                    f'<ellipse cx="100" cy="128" rx="54" ry="44" fill="{VE}"/><ellipse cx="104" cy="138" rx="30" ry="26" fill="{CR}"/>'
+                    f'<circle cx="132" cy="74" r="40" fill="{VE}"/>'
+                    f'<circle cx="62" cy="112" r="8" fill="{CE}" stroke-width="4"/><circle cx="78" cy="96" r="6" fill="{CE}" stroke-width="4"/><circle cx="114" cy="48" r="6" fill="{AM}" stroke-width="4"/><circle cx="150" cy="44" r="5" fill="{AM}" stroke-width="4"/>'
+                    f'{ojos4(122, 148, 70, 6)}<circle cx="124" cy="68" r="2" fill="{BL}" stroke="none"/><circle cx="150" cy="68" r="2" fill="{BL}" stroke="none"/>'
+                    f'<path d="M126 90q10 8 20 0" fill="none" stroke-width="5"/>{mejillas(112, 160, 86)}'
+                    f'<path d="M140 128q12-6 14-18" fill="none" stroke-width="7"/>',
+ 'cohete': f'<g transform="rotate(35 100 100)"><path d="M86 150q14 40 14 44q0-4 14-44Z" fill="{NA}"/><path d="M92 150q8 24 8 26q0-2 8-26Z" fill="{AM}" stroke-width="5"/>'
+           f'<path d="M70 120L46 156L74 148Z M130 120L154 156L126 148Z" fill="{RO}"/>'
+           f'<path d="M100 8Q140 44 134 112L128 152H72L66 112Q60 44 100 8Z" fill="{BL}"/><path d="M100 8Q122 26 128 50H72Q78 26 100 8Z" fill="{RO}"/>'
+           f'<circle cx="100" cy="90" r="18" fill="{CE}"/><path d="M92 84q4-6 10-6" fill="none" stroke="{BL}" stroke-width="5"/></g>'
+           f'{destello(34, 40, AM)}{destello(168, 168, AM, 10)}',
+ 'unicornio': f'<path d="M62 70L54 30L86 54Z M138 70L146 30L114 54Z" fill="{BL}"/>'
+              f'<path d="M58 70q-30 10-22 46q-16 20 4 40q22-4 26-30Z" fill="{MO}"/><path d="M60 84q-18 8-14 30q8 10 18 4Z" fill="{RO}" stroke-width="6"/>'
+              f'<ellipse cx="100" cy="106" rx="50" ry="56" fill="{BL}"/><ellipse cx="100" cy="146" rx="38" ry="26" fill="{CR}"/>'
+              f'<path d="M100 8L86 58H114Z" fill="{AM}"/><path d="M90 44l18-6M93 30l12-4" fill="none" stroke-width="4"/>'
+              f'<path d="M66 54q20-20 46-10q-14 6-14 18q-16-10-32-8Z" fill="{RO}"/>'
+              f'<path d="M72 106q8-10 16 0M112 106q8-10 16 0" fill="none" stroke-width="6"/>{mejillas(70, 130, 124)}'
+              f'<circle cx="88" cy="146" r="4" fill="{T}" stroke="none"/><circle cx="112" cy="146" r="4" fill="{T}" stroke="none"/><path d="M90 160q10 6 20 0" fill="none" stroke-width="5"/>',
+ 'pelota': f'<circle cx="100" cy="100" r="74" fill="{BL}"/><path d="M100 26Q24 100 100 174Q62 100 100 26Z" fill="{RO}" stroke-width="6"/>'
+           f'<path d="M100 26Q176 100 100 174Q138 100 100 26Z" fill="{CE}" stroke-width="6"/><path d="M100 26Q84 100 100 174Q116 100 100 26Z" fill="{AM}" stroke-width="6"/>'
+           f'<circle cx="100" cy="100" r="74" fill="none"/><circle cx="100" cy="30" r="10" fill="{NA}" stroke-width="5"/><path d="M48 70q8-18 24-26" fill="none" stroke="{BL}" stroke-width="7"/>',
+ 'serpentina': ''.join(f'<path d="{d}" fill="none" stroke="{T}" stroke-width="22"/><path d="{d}" fill="none" stroke="{c}" stroke-width="10"/>' for d, c in [
+                    ('M24 40q30-20 40 6t36 4q22-18 30 8t40 6', MO), ('M20 100q26-24 44 0t44 0q20-22 40 2t36-6', NA), ('M30 160q24-28 44-4t40-2q20-24 38 0t30 0', VE)])
+               + f'<circle cx="170" cy="44" r="7" fill="{AM}" stroke-width="4"/><circle cx="36" cy="130" r="6" fill="{RO}" stroke-width="4"/><circle cx="160" cy="130" r="6" fill="{CE}" stroke-width="4"/>',
+ 'numero-estrella': f'<path d="{STAR}" fill="{AM}"/>'
+                    f'{ojos4(86, 114, 104, 6)}<path d="M86 122q14 14 28 0" fill="{T}" stroke-width="5"/>{mejillas(72, 128, 118)}'
+                    f'{destello(30, 30, CE)}{destello(172, 34, RO, 10)}{destello(176, 168, VE, 10)}{destello(24, 168, MO, 9)}',
+}
+dest4 = Path(__file__).resolve().parent.parent / 'public' / 'stickers' / 'cumple-infantil'
+dest4.mkdir(parents=True, exist_ok=True)
+for nombre, cuerpo in C4.items():
+    (dest4 / f'{nombre}.svg').write_text(svg4(cuerpo), encoding='utf-8')
+print(len(C4), 'stickers en', dest4)
 
 dest = Path(__file__).resolve().parent.parent / 'public' / 'stickers' / 'navidad'
 dest.mkdir(parents=True, exist_ok=True)

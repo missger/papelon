@@ -53,3 +53,19 @@ test('medirCapa: caja en px de cada tipo de capa (hit del lienzo y Transformer)'
   assert.equal(Math.round(t.h), 25); // 72 pt = 2,54 cm → 25,4 px
   assert.ok(t.w > 30 && t.w < 120, `ancho ${t.w}`);
 });
+
+test('las 6 bases de Cumpleaños infantil se dibujan a 6 dpi con sus stickers reales', async () => {
+  const { plantillasDe } = await import('../src/data/plantillas/index.ts');
+  const { stickerPorId } = await import('../src/data/stickers.ts');
+  const bases = plantillasDe('cumpleanos-infantil');
+  assert.equal(bases.length, 6);
+  for (const p of bases) {
+    const r: Recursos = { fotos: new Map(), stickers: new Map() };
+    for (const capa of p.diseno.motivo.capas) if (capa.tipo === 'sticker' && !r.stickers.has(capa.stickerId))
+      r.stickers.set(capa.stickerId, await loadImage(readFileSync(new URL(`../public/${stickerPorId(capa.stickerId)!.archivo}`, import.meta.url))));
+    const tam = dibujarHoja(createCanvas(1, 1).getContext('2d') as unknown as Ctx2D, p.diseno, r, { dpi: 6, conSangrado: false });
+    const c = createCanvas(tam.w, tam.h);
+    dibujarHoja(c.getContext('2d') as unknown as Ctx2D, p.diseno, r, { dpi: 6, conSangrado: false });
+    assert.ok(tam.w > 100 && tam.h > 100, p.id);
+  }
+});

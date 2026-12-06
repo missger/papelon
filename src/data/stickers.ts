@@ -9,7 +9,21 @@ export type Sticker = { id: string; nombre: string; archivo: string; ocasiones: 
 const nav = (id: string, nombre: string, publico: Publico = 'todos'): Sticker =>
   ({ id, nombre, archivo: `stickers/navidad/${id}.svg`, ocasiones: publico === 'empresa' ? ['navidad', 'amigo-secreto'] : ['navidad'], publico, licencia: 'propia' });
 
+// Cumpleaños infantil (estilo v4 de Don Pliego). Torta, globo, regalo y serpentina sirven para cualquier público.
+const cumple = (id: string, nombre: string, publico: Publico = 'ninos'): Sticker =>
+  ({ id, nombre, archivo: `stickers/cumple-infantil/${id}.svg`, ocasiones: ['cumpleanos-infantil'], publico, licencia: 'propia' });
+
 export const STICKERS: Sticker[] = [
+  cumple('torta', 'Torta', 'todos'),
+  cumple('globo', 'Globo', 'todos'),
+  cumple('gorro-fiesta', 'Gorro de fiesta'),
+  cumple('regalo-cumple', 'Regalo de cumpleaños', 'todos'),
+  cumple('dinosaurio-bebe', 'Dinosaurio bebé'),
+  cumple('cohete', 'Cohete'),
+  cumple('unicornio', 'Unicornio'),
+  cumple('pelota', 'Pelota'),
+  cumple('serpentina', 'Serpentina', 'todos'),
+  cumple('numero-estrella', 'Estrella con brillos'),
   nav('arbol', 'Árbol'),
   nav('regalo', 'Regalo'),
   nav('esfera', 'Esfera'),

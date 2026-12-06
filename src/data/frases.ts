@@ -5,6 +5,18 @@ import { ocasionPorSlug, type OcasionSlug } from './ocasiones.ts';
 export type Frase = { texto: string; campo?: string; rubro?: string };
 
 export const FRASES: Partial<Record<OcasionSlug, Frase[]>> = {
+  'cumpleanos-infantil': [
+    { texto: '¡Feliz cumple, ___!', campo: 'Nombre' },
+    { texto: '¡___ cumple ___ años!', campo: 'Nombre y edad' },
+    { texto: 'Para el más regalón' },
+    { texto: 'Para la más regalona' },
+    { texto: '¡Hoy se celebra en grande!' },
+    { texto: 'Abrir con cuidado: contiene alegría' },
+    { texto: 'Un año más de travesuras' },
+    { texto: '¡Que se apaguen las velas!' },
+    { texto: 'Pide un deseo' },
+    { texto: 'Hecho con cariño para ti' },
+  ],
   navidad: [
     { texto: 'Me porté (más o menos) bien' },
     { texto: 'Cero estrés, mucho pan de pascua' },

@@ -43,7 +43,7 @@ export type OcasionSlug = (typeof LISTA)[number]['slug'];
 export type Ocasion = { slug: OcasionSlug; nombre: string; grupo: Grupo; audiencia: Audiencia; estado: 'lista' | 'pronto'; bajada: string; rubros?: Rubro[] };
 
 /** Ocasiones con contenido completo (stickers, frases y 6 bases). El resto se muestra como "pronto". */
-const LISTAS: OcasionSlug[] = [];
+const LISTAS: OcasionSlug[] = ['cumpleanos-infantil'];
 
 export const OCASIONES: Ocasion[] = LISTA.map((x) => ({ ...x, estado: LISTAS.includes(x.slug) ? 'lista' : 'pronto' })) as Ocasion[];
 export const OCASION_SLUGS = OCASIONES.map((x) => x.slug) as [OcasionSlug, ...OcasionSlug[]];
