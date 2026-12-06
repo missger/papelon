@@ -18,7 +18,7 @@ test('siguiente recorre paso 1 → 2 → fondo→frase→stickers→foto→patro
 });
 
 test('anterior desde fondo vuelve al paso 2; desde el paso 4 vuelve a envuelto', () => {
-  assert.equal(anterior({ ...base, paso: 3, sub: 'fondo' }).paso, 2);
+  assert.equal(anterior({ ...base, ocasion: 'cumpleanos-infantil', paso: 3, sub: 'fondo' }).paso, 2);
   assert.deepEqual([anterior({ ...base, paso: 4 }).paso, anterior({ ...base, paso: 4 }).sub], [3, 'envuelto']);
   assert.equal(anterior(base).paso, 1);
 });
@@ -78,4 +78,9 @@ test('leerEstado con JSON corrupto, forma inválida o storage que lanza → null
   const mala = { getItem: () => { throw new Error('x'); }, setItem: () => { throw new Error('x'); } };
   assert.equal(leerEstado(mala), null);
   assert.doesNotThrow(() => guardarEstado(mala, base));
+});
+
+test('anterior desde fondo sin ocasión (enlace v1) va al paso 1, no a un paso 2 vacío', () => {
+  const { ocasion: _, ...sin } = { ...base, paso: 3 as const, sub: 'fondo' as const };
+  assert.equal(anterior(sin).paso, 1);
 });

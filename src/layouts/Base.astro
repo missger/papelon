@@ -37,6 +37,8 @@ const { title, description, actual, noindex = false, pie = true, app = false } =
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="es_CL" />
+    <!-- Atrás dentro del Taller: se registra antes que el router de Astro (que recargaría la página) y le pasa el paso al Taller -->
+    <script is:inline>addEventListener('popstate', function (e) { if (e.state && e.state.taller && document.querySelector('.taller')) { e.stopImmediatePropagation(); dispatchEvent(new CustomEvent('taller:atras', { detail: e.state.taller })); } }, true);</script>
     <ClientRouter />
   </head>
   <body>

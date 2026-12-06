@@ -24,7 +24,9 @@ export function anterior(e: EstadoTaller): EstadoTaller {
   if (e.paso === 4) return { ...e, paso: 3, sub: 'envuelto' };
   if (e.paso === 3) {
     const i = SUBPASOS.indexOf(e.sub);
-    return i > 0 ? { ...e, sub: SUBPASOS[i - 1] } : { ...e, paso: 2, sub: 'fondo' };
+    if (i > 0) return { ...e, sub: SUBPASOS[i - 1] };
+    // Sin ocasión (enlace v1) no hay bases que mostrar en el paso 2: se vuelve a elegir la ocasión
+    return e.ocasion ? { ...e, paso: 2, sub: 'fondo' } : { ...e, paso: 1, sub: 'fondo' };
   }
   if (e.paso === 2) return { ...e, paso: 1 };
   return e;

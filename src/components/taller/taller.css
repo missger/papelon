@@ -1,5 +1,6 @@
 /* El Taller de Don Pliego — estilo v4: borde de tinta grueso, sombra dura, crema de fondo. Mobile-first desde 360 px. */
-.taller { height: calc(100dvh - var(--alto-encabezado, 63px)); background: var(--dp-crema); color: var(--dp-tinta); }
+/* --alto-visible = visualViewport.height: iOS Safari no achica dvh con el teclado abierto (ignora interactive-widget) */
+.taller { height: calc(var(--alto-visible, 100dvh) - var(--alto-encabezado, 63px)); background: var(--dp-crema); color: var(--dp-tinta); }
 .t-cargando { background: var(--dp-crema); }
 .t-cuerpo { display: flex; flex-direction: column; height: 100%; max-width: 1200px; margin-inline: auto; }
 

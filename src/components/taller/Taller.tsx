@@ -49,30 +49,50 @@ export default function Taller() {
       // Lo abierto por ?plantilla=, ?ocasion= o #d= ya quedó en el estado: se limpia la URL para que recargar no lo pise
       const u = new URL(location.href);
       ['plantilla', 'ocasion'].forEach((k) => u.searchParams.delete(k)); u.hash = '';
-      history.replaceState({ taller: ent.estado }, '', u.pathname + u.search);
+      history.replaceState({ ...history.state, taller: ent.estado }, '', u.pathname + u.search);
       guardarEstado(sesion(), ent.estado);
       if (ent.estado.objeto) objetoLab.value = ent.estado.objeto;
       setAviso(ent.aviso ?? r.error);
       setOrden(!!ent.abrirOrden);
       setE(ent.estado);
     });
-    // El botón Atrás del navegador retrocede un paso del Taller (Review Focus 4)
-    const volver = (ev: PopStateEvent) => { const t = ev.state?.taller as EstadoTaller | undefined; if (t) { setE(t); guardarEstado(sesion(), t); setOrden(false); } };
-    addEventListener('popstate', volver);
+    // El botón Atrás del navegador retrocede un paso del Taller (Review Focus 4). El popstate lo atrapa antes que
+    // el router de Astro un script de Base.astro (si no, Astro recarga la página) y lo reenvía como 'taller:atras'.
+    const volver = (ev: Event) => {
+      const t = (ev as CustomEvent<EstadoTaller>).detail;
+      if (!t) return;
+      // la ayuda de gestos ya vista no vuelve a salir por retroceder a una entrada anterior
+      const n = { ...t, ayudaVista: t.ayudaVista || !!actual.current?.ayudaVista };
+      setE(n); guardarEstado(sesion(), n); setOrden(false);
+    };
+    addEventListener('taller:atras', volver);
     // Alto real del encabezado: el Taller ocupa exactamente el resto de la pantalla
     const enc = document.querySelector<HTMLElement>('.encabezado');
     if (enc) document.documentElement.style.setProperty('--alto-encabezado', `${enc.offsetHeight}px`);
+    // Con el teclado abierto en iOS el área visible se achica pero 100dvh no: la botonera quedaría bajo el teclado
+    const vv = window.visualViewport;
+    const altoVisible = () => { if (vv) document.documentElement.style.setProperty('--alto-visible', `${vv.height}px`); };
+    altoVisible(); vv?.addEventListener('resize', altoVisible);
     import('konva/lib/Core').catch(() => {});
-    if (new URLSearchParams(location.search).has('debug')) (window as any).__papelonDebug = { colocaciones, validarDiseno, diseno: () => diseno.value, taller: () => e };
-    return () => removeEventListener('popstate', volver);
+    if (new URLSearchParams(location.search).has('debug')) (window as any).__papelonDebug = { colocaciones, validarDiseno, diseno: () => diseno.value, taller: () => actual.current };
+    return () => { removeEventListener('taller:atras', volver); vv?.removeEventListener('resize', altoVisible); document.documentElement.style.removeProperty('--alto-visible'); };
   }, []);
 
   if (!e) return <div class="taller t-cargando" aria-busy="true" />;
 
+  // Cada entrada del historial guarda de qué paso se llegó (`desde`): volver a ese paso es history.back(),
+  // así el Atrás de la app no apila entradas y el Atrás del teléfono no vuelve hacia adelante.
+  const clave = (x: EstadoTaller) => `${x.paso}:${x.sub}`;
   const ir = (n: EstadoTaller) => {
+    if (n.paso === e.paso && n.sub === e.sub) { setE(n); guardarEstado(sesion(), n); history.replaceState({ ...history.state, taller: n }, ''); return; }
+    if (history.state?.desde === clave(n)) { history.back(); scrollTo({ top: 0 }); return; }
     setE(n); guardarEstado(sesion(), n);
-    if (n.paso !== e.paso || n.sub !== e.sub) { history.pushState({ taller: n }, ''); scrollTo({ top: 0 }); }
-    else history.replaceState({ taller: n }, '');
+    history.pushState({ ...history.state, taller: n, desde: clave(e) }, ''); scrollTo({ top: 0 });
+  };
+  // Un diseño sin ocasión (enlace v1) toma la que se elige en el paso 1, para seguir con él en el paso 2
+  const cambioPaso1 = (n: EstadoTaller) => {
+    if (n.ocasion && !diseno.value.ocasion) aplicar((d) => ({ ...d, ocasion: n.ocasion }));
+    ir(n);
   };
   const caja = cajaMedidas ?? OBJETOS.find((o) => o.id === e.objeto)?.caja ?? null;
   const ocasion = e.ocasion ? ocasionPorSlug(e.ocasion) : undefined;
@@ -121,7 +141,7 @@ export default function Taller() {
         {avisoGuardado.value && <p class="t-aviso" role="status">Tu navegador no deja guardar: no cierres la pestaña hasta pedir.</p>}
 
         <div class={`t-contenido t-contenido--${e.paso}`}>
-          {e.paso === 1 && <Paso1Ocasion e={e} caja={caja} onCambio={(n) => ir(n)} onCaja={setCajaMedidas} onDespues={() => ir(siguiente({ ...e, objeto: 'despues' }))} />}
+          {e.paso === 1 && <Paso1Ocasion e={e} caja={caja} onCambio={cambioPaso1} onCaja={setCajaMedidas} onDespues={() => ir(siguiente({ ...e, objeto: 'despues' }))} />}
           {e.paso === 2 && e.ocasion && (
             <Paso2Base ocasion={e.ocasion}
               onBase={(p) => empezar(structuredClone(p.diseno), p.nombre)}
@@ -129,7 +149,7 @@ export default function Taller() {
           )}
           {e.paso === 3 && (
             <Paso3Edicion e={e} onOrden={() => setOrden(true)} onPedir={() => ir({ ...e, paso: 4 })}
-              onAyudaVista={() => { const a = actual.current; if (!a) return; const n = { ...a, ayudaVista: true }; setE(n); guardarEstado(sesion(), n); history.replaceState({ taller: n }, ''); }} onGuia={() => ir({ ...e, paso: 1 })} />
+              onAyudaVista={() => { const a = actual.current; if (!a) return; const n = { ...a, ayudaVista: true }; setE(n); guardarEstado(sesion(), n); history.replaceState({ ...history.state, taller: n }, ''); }} onGuia={() => ir({ ...e, paso: 1 })} />
           )}
           {e.paso === 4 && <div class="t-pedido tarjeta"><AgregarCarrito onCerrar={() => ir(anterior(e))} /></div>}
         </div>
