@@ -15,4 +15,6 @@ export const guardarBorrador = (s: Pick<Storage, 'setItem'>, d: Diseno) => escri
 export const leerBorrador = (s: Pick<Storage, 'getItem'>) => leer(s, BORRADOR);
 export const guardarDiseno = (s: Pick<Storage, 'setItem'>, id: string, d: Diseno) => escribir(s, clave(id), d);
 export const leerDiseno = (s: Pick<Storage, 'getItem'>, id: string) => leer(s, clave(id));
-export const nuevoId = () => crypto.randomUUID().replace(/-/g, '').slice(0, 8);
+// getRandomValues y no randomUUID: randomUUID solo existe en contexto seguro (https/localhost) y en http de la red
+// local los stickers, fotos y el carrito fallaban sin aviso
+export const nuevoId = () => [...crypto.getRandomValues(new Uint8Array(4))].map((b) => b.toString(16).padStart(2, '0')).join('');

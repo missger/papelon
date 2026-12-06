@@ -1,5 +1,6 @@
 // Elegir producto y agregar al carrito. El carrito guarda producto + largo + tramo + id del diseño; nunca el precio.
 import { useState } from 'preact/hooks';
+import { estallido } from '../../lib/challa.ts';
 import { aplicar, diseno, nombreDiseno, tramoActual } from './estado.ts';
 import { precio, PRECIO_TUBO, PRODUCTOS, productoPorLargo, type ProductoId } from '../../data/precios.ts';
 import { agregar, guardarCarrito, leerCarrito } from '../../lib/carrito.ts';
@@ -39,6 +40,7 @@ export default function AgregarCarrito({ onCerrar }: { onCerrar: () => void }) {
       dispatchEvent(new Event('papelon:carrito'));
     } catch { ok = false; }
     setListo(ok ? 'ok' : 'error');
+    if (ok) estallido();
   }
 
   if (listo === 'ok') return (
@@ -66,7 +68,7 @@ export default function AgregarCarrito({ onCerrar }: { onCerrar: () => void }) {
         })}
       </fieldset>
       {PRODUCTOS[producto].fisico && (
-        <label class="lab-interruptor"><input type="checkbox" checked={tubo} onChange={(e) => setTubo((e.target as HTMLInputElement).checked)} /> Tubo personalizado +{formatoPrecio(PRECIO_TUBO)}</label>
+        <label class="lab-interruptor"><input type="checkbox" checked={tubo} onChange={(e) => setTubo((e.target as HTMLInputElement).checked)} /> <span>Tubo personalizado +{formatoPrecio(PRECIO_TUBO)}<small class="lab-ayuda">El papel llega enrollado en un tubo de cartón. Con esto, el tubo también lleva tu diseño.</small></span></label>
       )}
       <label class="lab-campo"><span>Nombre del diseño</span>
         <input type="text" maxLength={60} value={nombre} onInput={(e) => setNombre((e.target as HTMLInputElement).value)} />

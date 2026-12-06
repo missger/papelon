@@ -9,7 +9,7 @@
 .t-pasos li { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 0.8125rem; font-weight: 600; opacity: .6; }
 .t-pasos li.ahora, .t-pasos li.hecho { opacity: 1; }
 .t-paso-num { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border: 2.5px solid var(--dp-tinta); border-radius: 50%; background: var(--dp-blanco); font-weight: 700; font-size: .8125rem; }
-.t-pasos li.ahora .t-paso-num { background: var(--dp-naranja); }
+.t-pasos li.ahora .t-paso-num { background: var(--dp-turquesa); }
 .t-pasos li.hecho .t-paso-num { background: var(--dp-verde); }
 .t-paso-nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -101,14 +101,14 @@
 .t-orden-num { display: grid; place-items: center; width: 30px; height: 30px; border: 2.5px solid var(--dp-tinta); border-radius: 50%; font-weight: 700; }
 .t-orden-item--hecho .t-orden-num { background: var(--dp-verde); }
 .t-orden-item--ahora { background: var(--dp-amarillo); box-shadow: var(--dp-sombra-chica); }
-.t-orden-item--ahora .t-orden-num { background: var(--dp-naranja); }
+.t-orden-item--ahora .t-orden-num { background: var(--dp-turquesa); }
 
 /* Piezas del editor v1 dentro del Taller, en estilo v4 */
 .taller .chip { min-height: var(--tap); padding: 0 var(--space-4); border: 2.5px solid var(--dp-tinta); border-radius: var(--radius-pill); background: var(--dp-blanco); box-shadow: none; color: var(--dp-tinta); font: 600 .9375rem/1.15 var(--font-sans); }
 .taller .chip[aria-pressed='true'] { background: var(--dp-morado); color: var(--dp-blanco); }
 .taller .chip:disabled { opacity: .55; border-style: dashed; }
 .taller .lab-boton { border: var(--dp-borde); border-radius: var(--radius-control); box-shadow: var(--dp-sombra-chica); background: var(--dp-blanco); color: var(--dp-tinta); }
-.taller .lab-boton--primario { background: var(--dp-naranja); color: var(--dp-tinta); }
+.taller .lab-boton--primario { background: var(--dp-turquesa); color: var(--dp-tinta); }
 .taller .lab-boton--peligro { color: #B3123F; }
 .taller .lab-boton--ahorro { background: var(--dp-verde); color: var(--dp-tinta); }
 .taller .precio-vivo { border: var(--dp-borde); border-radius: var(--radius-control); background: var(--dp-blanco); box-shadow: none; padding: var(--space-2) var(--space-3); }

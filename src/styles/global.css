@@ -101,7 +101,7 @@ html { scroll-padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
   text-decoration: none; white-space: nowrap; cursor: pointer;
   transition: transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-spring);
 }
-.boton--primario { background: var(--dp-naranja); }
+.boton--primario { background: var(--dp-turquesa); }
 .boton--secundario { background: var(--dp-blanco); }
 .boton:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--dp-tinta); }
 .boton:disabled, .boton[aria-disabled='true'] { opacity: .55; cursor: not-allowed; box-shadow: none; }

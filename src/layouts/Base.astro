@@ -7,6 +7,7 @@ import '../styles/motion.css';
 import Encabezado from '../components/Encabezado.astro';
 import Pie from '../components/Pie.astro';
 import KitDonpliego from '../components/kit/KitDonpliego.astro';
+import Challa from '../components/Challa.astro';
 
 interface Props {
   title: string;
@@ -42,6 +43,7 @@ const { title, description, actual, noindex = false, pie = true, app = false } =
     <ClientRouter />
   </head>
   <body>
+    {(actual === 'inicio' || actual === 'ocasiones') && <Challa />}
     <a class="salto" href="#contenido">Saltar al contenido</a>
     <Encabezado actual={actual} />
     <main id="contenido"><slot /></main>

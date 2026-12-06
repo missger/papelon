@@ -46,7 +46,7 @@
    Texto siempre en --dp-tinta (o blanco sobre morado). El amarillo, verde y celeste son fondos, nunca texto. */
 :root {
   --dp-morado: #7A3FD1;
-  --dp-naranja: #FF7A1A;
+  --dp-turquesa: #1CC4B0; /* acción principal (botones, paso actual); reemplaza al naranjo, 2026-12-06 */
   --dp-verde: #9BE000;
   --dp-celeste: #3EC6E0;
   --dp-rosado: #FF3D7F;

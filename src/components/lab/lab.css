@@ -47,6 +47,7 @@
 }
 .lab-boton--primario { background: var(--ss-primary); color: var(--ss-primary-foreground); box-shadow: none; }
 .lab-ayuda { font-size: 0.875rem; color: var(--ss-muted-foreground); }
+.lab-interruptor .lab-ayuda { display: block; font-weight: 400; }
 
 .guia-objetos { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-2); }
 .guia-objeto {

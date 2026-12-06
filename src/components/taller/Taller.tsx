@@ -13,6 +13,7 @@ import Paso1Ocasion, { textoPaso1 } from './Paso1Ocasion.tsx';
 import Paso2Base from './Paso2Base.tsx';
 import Paso3Edicion from './Paso3Edicion.tsx';
 import OrdenTaller from './OrdenTaller.tsx';
+import { estallido } from '../../lib/challa.ts';
 import type { Pose, Expresion } from '../../lib/donpliego/arte.ts';
 import '../lab/lab.css';
 import './taller.css';
@@ -88,6 +89,7 @@ export default function Taller() {
     if (history.state?.desde === clave(n)) { history.back(); scrollTo({ top: 0 }); return; }
     setE(n); guardarEstado(sesion(), n);
     history.pushState({ ...history.state, taller: n, desde: clave(e) }, ''); scrollTo({ top: 0 });
+    if (n.paso === 3 && n.sub === 'envuelto') estallido(); // ¡Míralo envuelto!: se celebra al llegar avanzando
   };
   // Un diseño sin ocasión (enlace v1) toma la que se elige en el paso 1, para seguir con él en el paso 2
   const cambioPaso1 = (n: EstadoTaller) => {

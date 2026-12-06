@@ -1,0 +1,44 @@
+---
+// Challa de fondo (papel picado, puntos y serpentinas) para las páginas públicas. Solo CSS: cero JS, anima transform.
+// Va detrás del contenido (z-index -1): se ve sobre el crema y se esconde bajo tarjetas y franjas de color.
+const COLORES = ['--dp-morado', '--dp-turquesa', '--dp-rosado', '--dp-amarillo', '--dp-verde', '--dp-celeste'];
+const FORMAS = ['papel', 'punto', 'papel', 'serpentina'];
+let s = 7;
+const azar = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+const piezas = Array.from({ length: 16 }, (_, i) => ({
+  forma: FORMAS[i % FORMAS.length],
+  estilo: [
+    `left:${(i * 5.6 + azar() * 4).toFixed(1)}%`,
+    `--c:var(${COLORES[i % COLORES.length]})`,
+    `--dur:${(11 + azar() * 8).toFixed(1)}s`,
+    `--ret:-${(azar() * 19).toFixed(1)}s`,
+    `--dx:${Math.round(azar() * 60 - 30)}px`,
+    `--giro:${Math.round(360 + azar() * 540)}deg`,
+    `--y:${Math.round(azar() * 90)}vh`,
+  ].join(';'),
+}));
+---
+<div class="challa" aria-hidden="true">
+  {piezas.map((p) => p.forma === 'serpentina'
+    ? <svg class="challa-pieza challa-serpentina" style={p.estilo} viewBox="0 0 36 12" width="36" height="12"><path d="M2 6c4-6 7 6 11 0s7 6 11 0 7 6 10 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg>
+    : <i class={`challa-pieza challa-${p.forma}`} style={p.estilo} />)}
+</div>
+
+<style>
+  .challa { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+  .challa-pieza {
+    position: absolute; top: 0; display: block; color: var(--c); background: var(--c);
+    animation: challa-cae var(--dur) linear var(--ret) infinite; will-change: transform;
+  }
+  .challa-papel { width: 9px; height: 14px; border-radius: 2px; }
+  .challa-punto { width: 9px; height: 9px; border-radius: 50%; }
+  .challa-serpentina { background: none; }
+  @keyframes challa-cae {
+    from { transform: translate3d(0, -8vh, 0) rotate(0deg); }
+    to { transform: translate3d(var(--dx), 108vh, 0) rotate(var(--giro)); }
+  }
+  /* Sin movimiento: la challa queda quieta, repartida por la pantalla */
+  @media (prefers-reduced-motion: reduce) {
+    .challa-pieza { animation: none; transform: translate3d(0, var(--y), 0) rotate(25deg); }
+  }
+</style>
