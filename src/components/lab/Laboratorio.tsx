@@ -1,6 +1,6 @@
 // Isla del laboratorio (client:only). Solo esta ruta carga Preact + signals + Konva.
 import { useEffect, useState } from 'preact/hooks';
-import { cargarInicial, deshacer, rehacer, puedeDeshacer, puedeRehacer, panel, avisoGuardado } from './estado.ts';
+import { cargarInicial, deshacer, rehacer, puedeDeshacer, puedeRehacer, panel, avisoGuardado, diseno } from './estado.ts';
 import VistaHoja from './VistaHoja.tsx';
 import Mockup from './Mockup.tsx';
 import AgregarCarrito from './AgregarCarrito.tsx';
@@ -14,13 +14,13 @@ import PrecioVivo from './PrecioVivo.tsx';
 import GuiaTamano from './GuiaTamano.tsx';
 import BarraHerramientas from './BarraHerramientas.tsx';
 import PanelFoto from './PanelFoto.tsx';
+import { colocaciones } from '../../lib/diseno/patron.ts';
+import { validarDiseno } from '../../lib/diseno/esquema.ts';
+import { almacenSeguro, enMemoria } from '../../lib/almacen-seguro.ts';
 import './lab.css';
 
 const TITULOS = { foto: 'Foto', texto: 'Texto', sticker: 'Stickers', fondo: 'Fondo', patron: 'Patrón', hoja: 'Tamaño' } as const;
 
-function almacenSeguro(): Pick<Storage, 'getItem' | 'setItem'> {
-  try { localStorage.getItem('x'); return localStorage; } catch { const m = new Map<string, string>(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v) }; }
-}
 
 export default function Laboratorio() {
   const [listo, setListo] = useState(false);
@@ -30,12 +30,16 @@ export default function Laboratorio() {
   const [pedir, setPedir] = useState(false);
 
   useEffect(() => {
-    cargarInicial(new URL(location.href), almacenSeguro()).then((r) => {
+    const s = almacenSeguro();
+    if (s === enMemoria) avisoGuardado.value = true;
+    cargarInicial(new URL(location.href), s).then((r) => {
       setError(r.error);
       if (r.origen === 'nuevo') setGuia(true);
       setListo(true);
     });
     import('konva/lib/Core').catch(() => {}); // precarga para el lienzo editable
+    // QA (qa/patron-navegador.mjs): el mismo patron.ts en el navegador debe dar las colocaciones de referencia
+    if (new URLSearchParams(location.search).has('debug')) (window as any).__papelonDebug = { colocaciones, validarDiseno, diseno: () => diseno.value };
   }, []);
 
   if (!listo) return <div class="lab lab-cargando" aria-busy="true" />;

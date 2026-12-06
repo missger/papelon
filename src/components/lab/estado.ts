@@ -32,7 +32,7 @@ function marcar() { puedeDeshacer.value = atras.length > 0; puedeRehacer.value =
 
 function autoguardar() {
   clearTimeout(reloj);
-  reloj = setTimeout(() => { if (almacen) avisoGuardado.value = !guardarBorrador(almacen, diseno.value); }, 500);
+  reloj = setTimeout(() => { if (almacen && !guardarBorrador(almacen, diseno.value)) avisoGuardado.value = true; }, 500);
 }
 
 export function aplicar(cambio: (d: Diseno) => Diseno): void {

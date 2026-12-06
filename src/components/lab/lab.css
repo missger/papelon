@@ -5,7 +5,7 @@
 }
 .lab-cargando, .lab-esqueleto { background: linear-gradient(var(--ss-chrome), var(--ss-chrome)); }
 .lab-barra-superior { display: flex; align-items: center; gap: var(--space-1); padding: var(--space-2) var(--space-3); }
-.lab-icono { display: grid; place-items: center; width: var(--tap); height: var(--tap); border: 0; border-radius: 50%; background: transparent; color: var(--ss-foreground); }
+.lab-icono { flex: none; display: grid; place-items: center; width: var(--tap); height: var(--tap); border: 0; border-radius: 50%; background: transparent; color: var(--ss-foreground); }
 .lab-icono:disabled { opacity: 0.35; }
 .lab-chip {
   margin-left: var(--space-2); min-height: var(--tap); padding-inline: var(--space-4); border: 0; border-radius: var(--radius-pill);
@@ -87,8 +87,8 @@
 
 .lienzo { grid-row: 3; min-height: 0; min-width: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
 .lab-info { grid-row: 2; padding: 0 var(--space-3) var(--space-2); }
-.lab-vistas { display: flex; margin-left: auto; padding: 3px; border-radius: var(--radius-pill); background: var(--ss-surface); box-shadow: inset 0 0 0 1px var(--ss-border); }
-.lab-vistas button { min-height: 38px; min-width: 44px; padding-inline: var(--space-3); white-space: nowrap; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--ss-foreground); font: inherit; font-size: 0.875rem; font-weight: 700; }
+.lab-vistas { flex: none; display: flex; margin-left: auto; padding: 0; border-radius: var(--radius-pill); background: var(--ss-surface); box-shadow: inset 0 0 0 1px var(--ss-border); }
+.lab-vistas button { min-height: var(--tap); min-width: 44px; padding-inline: var(--space-3); white-space: nowrap; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--ss-foreground); font: inherit; font-size: 0.875rem; font-weight: 700; }
 .lab-vistas button[aria-pressed='true'] { background: var(--ss-foreground); color: var(--ss-surface); }
 
 .precio-vivo { display: grid; gap: var(--space-1); padding: var(--space-2) var(--space-3); border-radius: var(--radius-control); background: var(--ss-surface); box-shadow: inset 0 0 0 1px var(--ss-border); }
@@ -132,7 +132,9 @@
 .modo { display: grid; justify-items: center; gap: var(--space-1); min-height: 80px; padding: var(--space-2); border: 0; border-radius: var(--radius-control); background: var(--ss-background); box-shadow: inset 0 0 0 1px var(--ss-border); color: var(--ss-foreground); font: inherit; font-weight: 600; font-size: 0.875rem; }
 .modo[aria-pressed='true'] { background: var(--ss-foreground); color: var(--ss-surface); box-shadow: none; }
 
-.lab-chip { white-space: nowrap; font-size: 0.875rem; padding-inline: var(--space-3); }
+.lab-chip { flex: none; white-space: nowrap; font-size: 0.875rem; padding-inline: var(--space-3); }
+/* Celular angosto: el tamaño ya está en la fila del precio y en la herramienta "Tamaño" */
+@media (max-width: 419px) { .lab-chip { display: none; } .lab-vistas button { padding-inline: var(--space-3); } }
 .precio-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .lab-boton--ahorro { padding-inline: var(--space-4); }
 @media (max-width: 360px) { .lab-barra-superior { padding-inline: var(--space-1); } .lab-vistas button { padding-inline: var(--space-2); } }

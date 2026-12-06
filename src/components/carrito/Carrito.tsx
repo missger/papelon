@@ -13,6 +13,7 @@ import { promesa, type Entrega } from '../../lib/entrega.ts';
 import { formatoPrecio } from '../../lib/precio.ts';
 import { ruta } from '../../lib/ruta.ts';
 import { WHATSAPP } from '../../data/negocio.ts';
+import { almacenSeguro } from '../../lib/almacen-seguro.ts';
 
 const COMUNAS = Object.keys(COMUNAS_RM).sort((a, b) => a.localeCompare(b, 'es'));
 const OPCIONES: { p: ProductoId; largo?: number; nombre: string }[] = [
@@ -22,13 +23,13 @@ const OPCIONES: { p: ProductoId; largo?: number; nombre: string }[] = [
 const nombreProducto = (l: Linea) => (l.producto === 'a_medida' ? `A medida ${nombreLargo(l.largo_cm)}` : PRODUCTOS[l.producto].nombre);
 const TRAMO = { blanco: 'fondo blanco', pastel: 'fondo pastel', color: 'full color' } as const;
 
-function almacen(): Storage | null { try { localStorage.getItem('x'); return localStorage; } catch { return null; } }
+const almacen = almacenSeguro;
 
 function Miniatura({ id }: { id: string }) {
   const c = useRef<HTMLCanvasElement>(null);
   const [falta, setFalta] = useState(false);
   useEffect(() => {
-    const s = almacen(), d = s && leerDiseno(s, id);
+    const d = leerDiseno(almacen(), id);
     if (!d || !c.current) { setFalta(true); return; }
     cargarRecursos(d).then((r) => {
       const el = c.current; if (!el) return;
@@ -52,12 +53,12 @@ export default function Carrito() {
   const [fotos, setFotos] = useState(false);
   const [intento, setIntento] = useState(false);
 
-  useEffect(() => { const s = almacen(); setLista(s ? leerCarrito(s) : []); setCargado(true); }, []);
-  const guardar = (l: Linea[]) => { setLista(l); const s = almacen(); if (s) guardarCarrito(s, l); dispatchEvent(new Event('papelon:carrito')); };
+  useEffect(() => { setLista(leerCarrito(almacen())); setCargado(true); }, []);
+  const guardar = (l: Linea[]) => { setLista(l); guardarCarrito(almacen(), l); dispatchEvent(new Event('papelon:carrito')); };
 
   // Un enlace #d= por diseño: el taller abre exactamente lo que el cliente diseñó
   useEffect(() => {
-    const s = almacen(); if (!s) return;
+    const s = almacen();
     const base = location.origin + import.meta.env.BASE_URL.replace(/\/$/, '');
     Promise.all([...new Set(lista.map((l) => l.disenoId))].map(async (id) => {
       const d = leerDiseno(s, id);

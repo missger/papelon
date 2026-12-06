@@ -11,7 +11,8 @@ const EMOJI = /\p{Extended_Pictographic}/u;
 
 export default function PanelTexto() {
   const sel = capaSeleccionada();
-  const capa = sel?.tipo === 'texto' ? sel : undefined;
+  // Sin selección: el primer texto editable de la plantilla (p. ej. "Nombre del festejado")
+  const capa = sel?.tipo === 'texto' ? sel : (diseno.value.motivo.capas.find((c) => c.tipo === 'texto' && c.editable && c.etiquetaCampo) as CapaTexto | undefined);
   // Carga las 6 fuentes para que los chips se vean con su propia letra
   useEffect(() => { asegurarRecursos({ ...diseno.value, motivo: { ...diseno.value.motivo, capas: FUENTES.map((f, i) => ({ tipo: 'texto', id: 'f' + i, x: 0, y: 0, rot: 0, escala: 1, editable: false, texto: 'a', fuente: f.id, tamano_pt: 10, color: '#000000' })) } }); }, []);
 
@@ -52,6 +53,7 @@ export default function PanelTexto() {
         <input type="range" min="12" max="160" step="2" value={capa.tamano_pt} onInput={(e) => cambiar((c) => ({ ...c, tamano_pt: +(e.target as HTMLInputElement).value }))} />
       </label>
       <button type="button" class="lab-boton lab-boton--peligro" onClick={() => quitarCapa(capa.id)}>Quitar este texto</button>
+      <button type="button" class="lab-boton" onClick={() => nuevo()} disabled={lleno()}>Agregar otro texto</button>
     </div>
   );
 }

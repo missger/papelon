@@ -7,6 +7,7 @@ import { guardarDiseno, nuevoId } from '../../lib/diseno/almacen.ts';
 import { formatoPrecio } from '../../lib/precio.ts';
 import { nombreLargo } from '../../lib/diseno/medidas.ts';
 import { ruta } from '../../lib/ruta.ts';
+import { almacenSeguro } from '../../lib/almacen-seguro.ts';
 
 const OPCIONES: ProductoId[] = ['pliego', 'pliego_xl', 'a_medida', 'kit', 'digital'];
 const LARGO: Partial<Record<ProductoId, number>> = { pliego: 70, pliego_xl: 100, kit: 70 };
@@ -29,11 +30,11 @@ export default function AgregarCarrito({ onCerrar }: { onCerrar: () => void }) {
   function agregarAlCarrito() {
     let ok = false;
     try {
-      const id = nuevoId();
-      ok = guardarDiseno(localStorage, id, diseno.value);
+      const s = almacenSeguro(), id = nuevoId();
+      ok = guardarDiseno(s, id, diseno.value);
       const largo_cm = largoDe(producto);
-      const lista = agregar(leerCarrito(localStorage), { producto, largo_cm, tramo, tubo, disenoId: id, nombreDiseno: nombre.trim().slice(0, 60) || 'Mi papel' });
-      ok = ok && guardarCarrito(localStorage, lista);
+      const lista = agregar(leerCarrito(s), { producto, largo_cm, tramo, tubo, disenoId: id, nombreDiseno: nombre.trim().slice(0, 60) || 'Mi papel' });
+      ok = ok && guardarCarrito(s, lista);
       nombreDiseno.value = nombre;
       dispatchEvent(new Event('papelon:carrito'));
     } catch { ok = false; }

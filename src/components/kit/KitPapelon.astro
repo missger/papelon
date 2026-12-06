@@ -20,12 +20,13 @@ const { actual } = Astro.props;
 
 <script>
   import { cantidad, leerCarrito } from '../../lib/carrito';
+  import { almacenSeguro } from '../../lib/almacen-seguro';
   // Insignia del carrito en la barra (lee el carrito validado; sin storage queda oculta)
   function pintar() {
     const a = document.querySelector<HTMLAnchorElement>('.barra-app a[href$="/carrito/"]');
     if (!a) return;
     let n = 0;
-    try { n = cantidad(leerCarrito(localStorage)); } catch {}
+    n = cantidad(leerCarrito(almacenSeguro()));
     let b = a.querySelector<HTMLElement>('.insignia-carrito');
     if (!b) { b = document.createElement('b'); b.className = 'insignia-carrito'; a.append(b); }
     b.textContent = String(n);
