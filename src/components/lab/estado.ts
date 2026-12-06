@@ -5,6 +5,7 @@ import { nuevoDiseno, validarDiseno, type Diseno } from '../../lib/diseno/esquem
 import { decodificarDiseno } from '../../lib/diseno/enlace.ts';
 import { guardarBorrador, leerBorrador } from '../../lib/diseno/almacen.ts';
 import { plantillaPorId } from '../../data/plantillas/index.ts';
+import type { Tramo } from '../../lib/diseno/tramo.ts';
 
 type Almacen = Pick<Storage, 'getItem' | 'setItem'>;
 export type Panel = 'texto' | 'foto' | 'sticker' | 'fondo' | 'patron' | 'hoja' | null;
@@ -16,6 +17,10 @@ export const objeto = signal<string | null>(null);
 export const avisoGuardado = signal(false);
 export const puedeDeshacer = signal(false);
 export const puedeRehacer = signal(false);
+/** Tramo de tinta calculado por PrecioVivo (solo para mostrar; el servidor lo recalcula). */
+export const tramoActual = signal<Tramo>('blanco');
+/** Nombre del diseño para el carrito (el de la plantilla, si partió de una). */
+export const nombreDiseno = signal('Mi papel');
 
 const LIMITE = 30;
 let atras: Diseno[] = [];
@@ -73,7 +78,7 @@ export async function cargarInicial(url: URL, storage: Almacen): Promise<{ disen
   const id = url.searchParams.get('plantilla');
   if (!r && id) {
     const p = plantillaPorId(id);
-    if (p) r = { diseno: structuredClone(p.diseno), origen: 'plantilla' };
+    if (p) { r = { diseno: structuredClone(p.diseno), origen: 'plantilla' }; nombreDiseno.value = p.nombre; }
     else error ??= 'No encontramos esa plantilla. Partimos de nuevo.';
   }
   if (!r) { const b = leerBorrador(storage); if (b) r = { diseno: b, origen: 'borrador' }; }

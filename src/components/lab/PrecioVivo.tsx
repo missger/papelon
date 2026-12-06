@@ -1,7 +1,7 @@
 // Precio en vivo según el tramo de tinta (spec precios-modelo.md). El tramo sale de un render a 6 dpi
 // con la misma render.ts; el servidor lo recalcula al pedir: esto es solo para mostrar.
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { aplicar, diseno } from './estado.ts';
+import { aplicar, diseno, tramoActual } from './estado.ts';
 import { recursos, versionRecursos } from './recursos.ts';
 import { dibujarHoja } from '../../lib/diseno/render.ts';
 import { tramoDiseno, ahorroFondoBlanco, tramoFondo, type Tramo } from '../../lib/diseno/tramo.ts';
@@ -30,7 +30,7 @@ function pixeles(d: Diseno): Uint8ClampedArray {
 
 const enReposo = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 600 }) : setTimeout(f, 1));
 
-export default function PrecioVivo() {
+export default function PrecioVivo({ onPedir }: { onPedir: () => void }) {
   const d = diseno.value, ver = versionRecursos.value;
   const [tramo, setTramo] = useState<Tramo>(tramoFondo(d.fondo));
   const [ahorro, setAhorro] = useState(0);
@@ -46,7 +46,7 @@ export default function PrecioVivo() {
       setAhorro(ahorroFondoBlanco(d, rgba, sinFondo, productoPorLargo(d.formato), d.formato));
       if (ORDEN.indexOf(nuevo) > ORDEN.indexOf(anterior.current)) { setRebote((n) => n + 1); setChiste(true); }
       anterior.current = nuevo;
-      setTramo(nuevo);
+      setTramo(nuevo); tramoActual.value = nuevo;
     }), 300);
     return () => clearTimeout(t);
   }, [d, ver]);
@@ -64,6 +64,7 @@ export default function PrecioVivo() {
       <div class="precio-fila">
         <span class="precio-producto">{nombre} · {NOMBRE_TRAMO[tramo]}</span>
         <b class="precio-valor" key={rebote} data-rebote={rebote > 0 || undefined}>{formatoPrecio(valor)}</b>
+        <button type="button" class="lab-boton lab-boton--primario lab-pedir" onClick={onPedir}>Pedir</button>
       </div>
       {tramo !== 'blanco' ? (
         <>

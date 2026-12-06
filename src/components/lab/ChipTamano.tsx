@@ -3,7 +3,8 @@ import { PRESETS, nombreLargo } from '../../lib/diseno/medidas.ts';
 
 /** Chip fijo arriba: muestra el tamaño y abre la guía. */
 export function ChipTamano({ onAbrir }: { onAbrir: () => void }) {
-  return <button type="button" class="lab-chip" onClick={onAbrir}>Tamaño: {nombreLargo(diseno.value.formato)}</button>;
+  const t = nombreLargo(diseno.value.formato);
+  return <button type="button" class="lab-chip" onClick={onAbrir} aria-label={`Tamaño: ${t} cm. Cambiar`}>{t}</button>;
 }
 
 /** Panel "Tamaño": los dos pliegos estándar o a medida (105–150 cm). */

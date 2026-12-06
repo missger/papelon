@@ -1,7 +1,9 @@
 // Isla del laboratorio (client:only). Solo esta ruta carga Preact + signals + Konva.
 import { useEffect, useState } from 'preact/hooks';
 import { cargarInicial, deshacer, rehacer, puedeDeshacer, puedeRehacer, panel, avisoGuardado } from './estado.ts';
-import Vista from './Vista.tsx';
+import VistaHoja from './VistaHoja.tsx';
+import Mockup from './Mockup.tsx';
+import AgregarCarrito from './AgregarCarrito.tsx';
 import Lienzo from './Lienzo.tsx';
 import PanelTexto from './PanelTexto.tsx';
 import PanelSticker from './PanelSticker.tsx';
@@ -24,7 +26,8 @@ export default function Laboratorio() {
   const [listo, setListo] = useState(false);
   const [guia, setGuia] = useState(false);
   const [error, setError] = useState<string | undefined>();
-  const [verPliego, setVerPliego] = useState(false);
+  const [vista, setVista] = useState<'motivo' | 'pliego' | 'envuelto'>('motivo');
+  const [pedir, setPedir] = useState(false);
 
   useEffect(() => {
     cargarInicial(new URL(location.href), almacenSeguro()).then((r) => {
@@ -48,17 +51,18 @@ export default function Laboratorio() {
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M15 7l4.5 4.5L15 16M19 11.5H9.5a5 5 0 0 0 0 10H12" /></svg>
         </button>
         <div class="lab-vistas" role="group" aria-label="Qué ver">
-          <button type="button" aria-pressed={!verPliego} onClick={() => setVerPliego(false)}>Motivo</button>
-          <button type="button" aria-pressed={verPliego} onClick={() => setVerPliego(true)}>Pliego</button>
+          {(['motivo', 'pliego', 'envuelto'] as const).map((v) => (
+            <button key={v} type="button" aria-pressed={vista === v} onClick={() => setVista(v)}>{v[0].toUpperCase() + v.slice(1)}</button>
+          ))}
         </div>
         <ChipTamano onAbrir={() => setGuia(true)} />
       </div>
       <div class="lab-info">
         {error && <p class="lab-aviso" role="alert">{error} <button type="button" class="lab-texto-boton" onClick={() => setError(undefined)}>Cerrar</button></p>}
         {avisoGuardado.value && <p class="lab-aviso" role="status">Tu navegador no deja guardar: no cierres la pestaña hasta pedir.</p>}
-        <PrecioVivo />
+        <PrecioVivo onPedir={() => setPedir(true)} />
       </div>
-      {verPliego ? <Vista /> : <Lienzo />}
+      {vista === 'motivo' ? <Lienzo /> : vista === 'pliego' ? <VistaHoja /> : <Mockup />}
       {p && (
         <section class="lab-panel" aria-labelledby="panel-titulo">
           <div class="lab-hoja-cabeza">
@@ -75,6 +79,15 @@ export default function Laboratorio() {
       )}
       <BarraHerramientas />
       {guia && <GuiaTamano onCerrar={() => setGuia(false)} />}
+      {pedir && (
+        <div class="lab-hoja-inferior" role="dialog" aria-modal="true" aria-labelledby="pedir-titulo">
+          <div class="lab-hoja-cabeza">
+            <h2 id="pedir-titulo">Agregar al carrito</h2>
+            <button type="button" class="lab-texto-boton" onClick={() => setPedir(false)}>Cerrar</button>
+          </div>
+          <AgregarCarrito onCerrar={() => setPedir(false)} />
+        </div>
+      )}
     </div>
   );
 }
