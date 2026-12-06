@@ -2,7 +2,7 @@
 // zod/mini (6 KB gz) en vez de zod completo (93 KB): misma librería, API funcional.
 import * as z from 'zod/mini';
 import { FUENTE_IDS } from './fuentes.ts';
-import type { Formato } from './medidas.ts';
+import { LARGO_MAX, LARGO_MIN } from './medidas.ts';
 
 const num = (min: number, max: number) => z.number().check(z.minimum(min), z.maximum(max));
 const color = z.string().check(z.regex(/^#[0-9A-Fa-f]{6}$/));
@@ -44,6 +44,7 @@ const CapaSticker = z.strictObject({
 const Capa = z.discriminatedUnion('tipo', [CapaTexto, CapaFoto, CapaSticker]);
 
 const Fondo = z.discriminatedUnion('tipo', [
+  z.strictObject({ tipo: z.literal('ninguno') }),
   z.strictObject({ tipo: z.literal('color'), color }),
   z.strictObject({ tipo: z.literal('degradado'), de: color, a: color, angulo: num(0, 360) }),
   z.strictObject({
@@ -58,7 +59,7 @@ const Texto120 = z.optional(z.strictObject({ texto: texto(0, 120) }));
 
 export const DisenoSchema = z.strictObject({
   v: z.literal(1),
-  formato: z.enum(['S', 'M', 'L']),
+  formato: z.int().check(z.minimum(LARGO_MIN), z.maximum(LARGO_MAX)),
   fondo: Fondo,
   motivo: z.strictObject({
     ancho_cm: num(2, 40),
@@ -85,11 +86,11 @@ export type CapaFoto = z.infer<typeof CapaFoto>;
 export type CapaSticker = z.infer<typeof CapaSticker>;
 export type Fondo = z.infer<typeof Fondo>;
 
-export function nuevoDiseno(formato: Formato = 'M'): Diseno {
+export function nuevoDiseno(formato = 70): Diseno {
   return {
     v: 1,
     formato,
-    fondo: { tipo: 'color', color: '#FFFCF9' },
+    fondo: { tipo: 'ninguno' },
     motivo: { ancho_cm: 12, alto_cm: 10, capas: [] },
     patron: { modo: 'diagonal', espaciado_cm: 2, escala: 1, rotacion: 0, rotacionAleatoria: 0, semilla: 1 },
   };

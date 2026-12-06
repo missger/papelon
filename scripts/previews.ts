@@ -26,4 +26,4 @@ async function exportar(nombre: string, d: (typeof PLANTILLAS)[number]['diseno']
 
 for (const p of PLANTILLAS) console.log(p.id, await exportar(p.id, p.diseno));
 const tex = PLANTILLAS.find((p) => p.id === 'familia-arbolitos')!;
-console.log('envoltorio', await exportar('envoltorio', { ...tex.diseno, formato: 'M' }, { w: 576, h: 576 }));
+console.log('envoltorio', await exportar('envoltorio', { ...tex.diseno, formato: 70 }, { w: 576, h: 576 }));

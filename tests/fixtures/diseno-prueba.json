@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "formato": "S",
+  "formato": 70,
   "fondo": { "tipo": "trama", "trama": "lunares", "color": "#FFFCF9", "color2": "#FFC5D7", "escala_cm": 2 },
   "motivo": {
     "ancho_cm": 14,

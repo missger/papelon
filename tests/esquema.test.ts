@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { nuevoDiseno, validarDiseno, type Diseno } from '../src/lib/diseno/esquema.ts';
 
 const completo = (): Diseno => ({
-  ...nuevoDiseno('M'),
+  ...nuevoDiseno(70),
   fondo: { tipo: 'trama', trama: 'lunares', color: '#C3006A', color2: '#FFFCF9', escala_cm: 2 },
   motivo: {
     ancho_cm: 12,
@@ -18,8 +18,10 @@ const completo = (): Diseno => ({
 });
 
 test('nuevoDiseno es válido', () => {
-  assert.ok(validarDiseno(nuevoDiseno('M')));
-  assert.equal(nuevoDiseno('L').formato, 'L');
+  assert.ok(validarDiseno(nuevoDiseno()));
+  assert.equal(nuevoDiseno().formato, 70);
+  assert.deepEqual(nuevoDiseno().fondo, { tipo: 'ninguno' });
+  assert.equal(nuevoDiseno(100).formato, 100);
 });
 
 test('acepta un diseño con las tres clases de capa y fondo de trama', () => {
@@ -39,6 +41,10 @@ test('rechaza JSON manipulado', () => {
     ['fuente inexistente', (d) => (d.motivo.capas[1].fuente = 'comic-sans')],
     ['semilla negativa', (d) => (d.patron.semilla = -1)],
     ['formato XL', (d) => (d.formato = 'XL')],
+    ['formato M viejo', (d) => (d.formato = 'M')],
+    ['largo 60', (d) => (d.formato = 60)],
+    ['largo 160', (d) => (d.formato = 160)],
+    ['largo decimal', (d) => (d.formato = 70.5)],
   ];
   for (const [nombre, mutar] of casos) {
     const d = structuredClone(completo());

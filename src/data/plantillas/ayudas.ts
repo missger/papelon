@@ -23,4 +23,4 @@ export const sticker = (s: string, o: Pos & { ancho?: number }): Capa => ({
   tipo: 'sticker', id: id('s'), ...pos(o), stickerId: s, ancho_cm: o.ancho ?? 4,
 });
 
-export const diseno = (p: Omit<Diseno, 'v' | 'formato'> & { formato?: Diseno['formato'] }): Diseno => ({ v: 1, formato: p.formato ?? 'M', ...p });
+export const diseno = (p: Omit<Diseno, 'v' | 'formato'> & { formato?: Diseno['formato'] }): Diseno => ({ v: 1, formato: p.formato ?? 70, ...p });

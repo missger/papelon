@@ -3,7 +3,7 @@
 // Regla: no usa document, window ni Image. Recibe el contexto y los recursos ya cargados.
 import type { Capa, CapaFoto, Diseno, Fondo } from './esquema.ts';
 import { familiaDe } from './fuentes.ts';
-import { FORMATOS, SANGRADO_CM, pxPliego } from './medidas.ts';
+import { ROLLO_CM, SANGRADO_CM, pxPliego } from './medidas.ts';
 import { colocaciones } from './patron.ts';
 import { crearPrng } from './prng.ts';
 
@@ -23,6 +23,7 @@ const rad = (g: number) => (g * Math.PI) / 180;
 const img = (x: Dibujable) => x as unknown as CanvasImageSource;
 
 export function dibujarFondo(ctx: Ctx2D, fondo: Fondo, w: number, h: number, pxPorCm: number): void {
+  if (fondo.tipo === 'ninguno') { ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h); return; } // el papel
   if (fondo.tipo === 'color') { ctx.fillStyle = fondo.color; ctx.fillRect(0, 0, w, h); return; }
   if (fondo.tipo === 'degradado') {
     const a = rad(fondo.angulo), r = Math.hypot(w, h) / 2, cx = w / 2, cy = h / 2;
@@ -162,7 +163,7 @@ export function dibujarMotivo(ctx: Ctx2D, d: Diseno, r: Recursos, pxPorCm: numbe
 export function dibujarHoja(ctx: Ctx2D, d: Diseno, r: Recursos, opts: { dpi: number; conSangrado: boolean }): { w: number; h: number } {
   const { w, h } = pxPliego(d.formato, opts.dpi, opts.conSangrado);
   const pxPorCm = opts.dpi / 2.54;
-  const area = { ancho_cm: FORMATOS[d.formato].ancho_cm, alto_cm: FORMATOS[d.formato].largo_cm + (opts.conSangrado ? 2 * SANGRADO_CM : 0) };
+  const area = { ancho_cm: ROLLO_CM, alto_cm: d.formato + (opts.conSangrado ? 2 * SANGRADO_CM : 0) };
   dibujarFondo(ctx, d.fondo, w, h, pxPorCm);
   for (const c of colocaciones(d, area)) {
     ctx.save();

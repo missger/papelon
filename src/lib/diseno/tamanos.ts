@@ -1,5 +1,5 @@
 // Guía "¿Qué vas a envolver?": qué pliego alcanza para una caja (cm).
-import { FORMATOS, type Formato } from './medidas.ts';
+import { LARGO_MAX, ROLLO_CM } from './medidas.ts';
 
 export type Caja = { largo: number; ancho: number; alto: number };
 
@@ -33,13 +33,17 @@ export function papelNecesario(c: Caja): { a: number; b: number } {
   return opciones(c).sort((x, y) => ladoMayor(x) - ladoMayor(y) || Math.min(x.a, x.b) - Math.min(y.a, y.b))[0];
 }
 
-function cabe(p: { a: number; b: number }, f: Formato): boolean {
-  const { ancho_cm, largo_cm } = FORMATOS[f];
-  return Math.max(p.a, p.b) <= Math.max(ancho_cm, largo_cm) && Math.min(p.a, p.b) <= Math.min(ancho_cm, largo_cm);
-}
+const cabe = (p: { a: number; b: number }, largo: number) =>
+  Math.max(p.a, p.b) <= Math.max(ROLLO_CM, largo) && Math.min(p.a, p.b) <= Math.min(ROLLO_CM, largo);
 
-export function recomendarFormato(c: Caja): Formato | 'kit' {
+export type Recomendacion = { producto: 'pliego' | 'pliego_xl' | 'a_medida'; largo_cm: number } | { producto: 'kit' };
+
+/** 61×70 si cabe; si no XL 61×100; si no el menor a medida (múltiplo de 5, 105–150); si no, kit de 2 pliegos. */
+export function recomendarLargo(c: Caja): Recomendacion {
   const ops = opciones(c);
-  for (const f of ['S', 'M', 'L'] as const) if (ops.some((p) => cabe(p, f))) return f;
-  return 'kit';
+  const entra = (l: number) => ops.some((p) => cabe(p, l));
+  if (entra(70)) return { producto: 'pliego', largo_cm: 70 };
+  if (entra(100)) return { producto: 'pliego_xl', largo_cm: 100 };
+  for (let l = 105; l <= LARGO_MAX; l += 5) if (entra(l)) return { producto: 'a_medida', largo_cm: l };
+  return { producto: 'kit' };
 }
