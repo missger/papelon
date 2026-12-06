@@ -1,0 +1,50 @@
+---
+import Icono, { type NombreIcono } from './Icono.astro';
+interface Props {
+  href: string;
+  variante?: 'primario' | 'secundario' | 'texto';
+  icono?: NombreIcono;
+  externo?: boolean;
+}
+const { href, variante = 'primario', icono, externo = false } = Astro.props;
+---
+<a
+  class:list={['boton', `boton--${variante}`]}
+  href={href}
+  {...(externo ? { target: '_blank', rel: 'noopener' } : {})}
+>
+  {icono && <Icono nombre={icono} />}
+  <span><slot /></span>
+  {externo && <span class="sr-only"> (se abre en otra pestaña)</span>}
+</a>
+
+<style>
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--tap);
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-control);
+    font-weight: 700;
+    font-size: 0.875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform var(--dur-fast) var(--ease-silk), opacity var(--dur-fast) var(--ease-silk);
+  }
+  .boton:active { transform: scale(0.97); }
+  .boton--primario { background: var(--ss-primary); color: var(--ss-primary-foreground); }
+  .boton--secundario {
+    color: var(--ss-foreground);
+    box-shadow: inset 0 0 0 1px var(--ss-border);
+    background: color-mix(in srgb, var(--ss-background) 55%, transparent);
+  }
+  .boton--texto { padding-inline: 0; color: var(--brand-sand); text-decoration: underline; text-underline-offset: 0.35em; }
+  @media (hover: hover) {
+    .boton--primario:hover { opacity: 0.9; }
+    .boton--secundario:hover { box-shadow: inset 0 0 0 1px var(--ss-primary); }
+  }
+</style>

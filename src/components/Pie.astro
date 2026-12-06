@@ -1,0 +1,38 @@
+---
+import { ruta } from '../lib/ruta';
+import Logo from './Logo.astro';
+import Icono from './Icono.astro';
+import { direccion, instagramUrl, instagram, mapsUrl } from '../data/negocio';
+---
+<footer class="pie">
+  <div class="contenedor interior">
+    <Logo class="pie-logo" />
+    <ul role="list" class="enlaces">
+      <li><a href={ruta("/carta")}><Icono nombre="carta" /> La carta</a></li>
+      <li><a href={instagramUrl} target="_blank" rel="noopener"><Icono nombre="instagram" /> {instagram}</a></li>
+      <li><a href={mapsUrl} target="_blank" rel="noopener"><Icono nombre="mapa" /> {direccion}</a></li>
+    </ul>
+    <p class="legal muted">© 2026 Toulouse Café Bistró · Providencia, Santiago</p>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    border-top: 1px solid var(--ss-border);
+    padding-block: var(--space-9) calc(var(--space-7) + env(safe-area-inset-bottom));
+  }
+  .interior { display: grid; gap: var(--space-6); }
+  .interior :global(.pie-logo) { width: 160px; }
+  .enlaces { display: grid; gap: var(--space-1); }
+  .enlaces a {
+    display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--tap);
+    text-decoration: none; color: var(--ss-foreground);
+  }
+  .enlaces :global(svg) { color: var(--brand-sand); flex: none; }
+  .legal { font-size: 0.8125rem; }
+  @media (min-width: 900px) {
+    .interior { grid-template-columns: auto 1fr; align-items: center; column-gap: var(--space-9); }
+    .enlaces { grid-auto-flow: column; justify-content: end; gap: var(--space-6); }
+    .legal { grid-column: 1 / -1; }
+  }
+</style>

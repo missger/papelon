@@ -1,0 +1,77 @@
+/* Tokens Papelón — StyleSeed (.styleseed/palette.css: #E6007E · light · vivid · contrast · warm). No editar la paleta a mano: re-resolver. */
+:root {
+  --ss-background: #FCF1E7;
+  --ss-surface: #FFFCF9;
+  --ss-chrome: #ECDFD2;
+  --ss-foreground: #0E0A07;
+  --ss-muted-foreground: #554E49;
+  --ss-chrome-foreground: #0E0A07;
+  --ss-border: #C6B8AA;
+  --ss-primary: #C3006A;
+  --ss-primary-foreground: #FFFBF7;
+  --ss-accent: #006496;
+  --ss-accent-foreground: #FFFBF7;
+  --ss-focus: #0060A6;
+  --ss-success: #006425;
+  --ss-success-foreground: #FFFBF7;
+  --ss-warning: #6E4B00;
+  --ss-warning-foreground: #FFFBF7;
+  --ss-danger: #902824;
+  --ss-danger-foreground: #FFFBF7;
+  --ss-primary-50: #FFF6F8;
+  --ss-primary-100: #FFE3EB;
+  --ss-primary-200: #FFC5D7;
+  --ss-primary-300: #FF9ABC;
+  --ss-primary-400: #FF569C;
+  --ss-primary-500: #E81581;
+  --ss-primary-600: #C3006A;
+  --ss-primary-700: #9C0054;
+  --ss-primary-800: #73003C;
+  --ss-primary-900: #4C0026;
+  --ss-primary-950: #280011;
+  --ss-accent-50: #F2FAFF;
+  --ss-accent-100: #D9EFFF;
+  --ss-accent-200: #B1DEFF;
+  --ss-accent-300: #77C7FF;
+  --ss-accent-400: #00A8F8;
+  --ss-accent-500: #008CCF;
+  --ss-accent-600: #0073AB;
+  --ss-accent-700: #005B89;
+  --ss-accent-800: #004164;
+  --ss-accent-900: #002942;
+  --ss-accent-950: #001322;
+}
+
+:root {
+  --tinta: var(--ss-foreground);       /* tinta casi negra de imprenta */
+  --tinta-amarilla: #FFE100;           /* decorativa: nunca texto */
+  --tinta-cian: #00A0E3;               /* decorativa: nunca texto */
+  --tinta-magenta: #E6007E;            /* decorativa: el magenta puro de proceso */
+  --papel: var(--ss-surface);
+
+  --font-display: 'Bricolage Grotesque Variable', 'Arial Black', system-ui, sans-serif;
+  --font-sans: 'Bricolage Grotesque Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-quote: var(--font-sans);
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
+  --space-7: 40px; --space-8: 48px; --space-9: 64px; --space-10: 80px; --space-11: 96px;
+
+  --radius-control: 10px;  /* D-003 */
+  --radius-card: 16px;     /* D-003 */
+  --radius-pill: 999px;    /* D-003 */
+  --tap: 44px;             /* D-001 */
+  --tap-cta: 48px;
+  --tap-accion: 56px;
+
+  --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+  --ease-silk: cubic-bezier(.22, .61, .36, 1);
+  --dur: 520ms;
+  --dur-fast: 180ms;
+
+  --sombra-papel: 0 1px 0 rgb(14 10 7 / .08), 0 6px 14px -6px rgb(14 10 7 / .25);
+
+  --page-inset: clamp(16px, 5vw, 64px);
+  --measure: 62ch;
+  --content-max: 1200px;
+  --brand-sand: var(--ss-foreground);
+}

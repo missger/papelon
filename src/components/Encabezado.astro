@@ -1,0 +1,43 @@
+---
+import { ruta } from '../lib/ruta';
+import Logo from './Logo.astro';
+import Icono from './Icono.astro';
+import { whatsappUrl } from '../data/negocio';
+interface Props { actual: 'inicio' | 'carta' }
+const { actual } = Astro.props;
+---
+<header class="encabezado">
+  <div class="contenedor fila">
+    <a href={ruta("/")} class="marca" aria-label="Toulouse Café Bistró, inicio" aria-current={actual === 'inicio' ? 'page' : undefined}>
+      <Logo />
+    </a>
+    <nav aria-label="Principal">
+      <a href={ruta("/carta")} class="enlace" aria-current={actual === 'carta' ? 'page' : undefined}>La carta</a>
+      <a href={whatsappUrl} class="enlace icono" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp (se abre en otra pestaña)">
+        <Icono nombre="mensaje" tamano={22} />
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .encabezado {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    padding-top: env(safe-area-inset-top);
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--ss-background) 80%, transparent), transparent);
+  }
+  .fila { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+  .marca { display: flex; align-items: center; min-height: var(--tap); width: 112px; }
+  nav { display: flex; align-items: center; gap: var(--space-2); }
+  .enlace {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: var(--tap); min-width: var(--tap);
+    padding-inline: var(--space-3);
+    font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    text-decoration: none; color: var(--ss-foreground);
+  }
+  .enlace.icono { padding-inline: 0; color: var(--brand-sand); }
+  .enlace[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--ss-primary); text-underline-offset: 0.5em; }
+</style>

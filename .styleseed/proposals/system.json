@@ -1,0 +1,369 @@
+{
+  "proposalVersion": 2,
+  "inputs": {
+    "mode": "legacy",
+    "artifact": null,
+    "page": "landing",
+    "pageRow": "all",
+    "surface": "touch",
+    "density": "comfortable",
+    "recipe": "expressive-brand",
+    "references": [],
+    "own": null
+  },
+  "pack": {
+    "run": "2026-11-12",
+    "lineages": 5,
+    "withScreens": 4,
+    "productSystems": 2,
+    "kits": 2,
+    "fragmentOnly": 1,
+    "screens": 23,
+    "viewports": [
+      1440,
+      390
+    ],
+    "touch": false,
+    "systems": [
+      {
+        "name": "AWS Cloudscape",
+        "kind": "product-system",
+        "screens": 8,
+        "fragments": 0
+      },
+      {
+        "name": "Ant Design Pro",
+        "kind": "kit",
+        "screens": 10,
+        "fragments": 0
+      },
+      {
+        "name": "shadcn/ui",
+        "kind": "kit",
+        "screens": 2,
+        "fragments": 0
+      },
+      {
+        "name": "GitHub Primer",
+        "kind": "product-system",
+        "screens": 3,
+        "fragments": 0
+      },
+      {
+        "name": "IBM Carbon",
+        "kind": "product-system",
+        "screens": 0,
+        "fragments": 1
+      }
+    ]
+  },
+  "rule": {
+    "minMeasured": 3,
+    "minLineages": 3,
+    "shareNum": 2,
+    "shareDen": 3,
+    "minProductSystems": 1
+  },
+  "ledger": {
+    "path": ".styleseed/decisions.json",
+    "entries": 0,
+    "nextId": "D-001"
+  },
+  "axes": [
+    {
+      "axis": "controlHeights",
+      "title": "Control height",
+      "status": "unmeasured",
+      "partial": false,
+      "recorded": null,
+      "scoped": [],
+      "own": null,
+      "corpus": {
+        "status": "not-applicable",
+        "reason": "touch",
+        "lines": [],
+        "notes": []
+      },
+      "floor": {
+        "px": 44,
+        "rule": "CRAFT-control-heights",
+        "clause": "Touch surfaces provide at least 44px targets"
+      },
+      "options": [
+        {
+          "basis": "engine-default",
+          "values": [
+            28,
+            32,
+            36,
+            40,
+            44,
+            52
+          ],
+          "from": "brand recipe expressive-brand: default controls 40px; the components of this StyleSeed version draw 28, 32, 36, 40, 44, 52px",
+          "source": "engine-default:recipe.expressive-brand (not measured)",
+          "underFloor": [
+            28,
+            32,
+            36,
+            40
+          ],
+          "entry": {
+            "kind": "decision",
+            "axis": "controlHeights",
+            "values": [
+              28,
+              32,
+              36,
+              40,
+              44,
+              52
+            ],
+            "statement": "Controls use these heights: 28, 32, 36, 40, 44, 52px. Basis: engine default, not measured (brand recipe expressive-brand: default controls 40px; the components of this StyleSeed version draw 28, 32, 36, 40, 44, 52px).",
+            "approvedBy": "",
+            "date": "",
+            "source": "engine-default:recipe.expressive-brand (not measured)"
+          }
+        }
+      ],
+      "proposed": null
+    },
+    {
+      "axis": "typeSizes",
+      "title": "Type sizes",
+      "status": "unmeasured",
+      "partial": false,
+      "recorded": null,
+      "scoped": [],
+      "own": null,
+      "corpus": {
+        "status": "not-applicable",
+        "reason": "touch",
+        "lines": [],
+        "notes": []
+      },
+      "floor": null,
+      "options": [
+        {
+          "basis": "engine-default",
+          "values": [
+            14,
+            16
+          ],
+          "from": "button md 14px, input 16px under 768 wide, table 14px",
+          "source": "engine-default:components (not measured)",
+          "entry": {
+            "kind": "decision",
+            "axis": "typeSizes",
+            "values": [
+              14,
+              16
+            ],
+            "statement": "Text uses these sizes: 14, 16px. Basis: engine default, not measured (button md 14px, input 16px under 768 wide, table 14px).",
+            "approvedBy": "",
+            "date": "",
+            "source": "engine-default:components (not measured)"
+          }
+        }
+      ],
+      "proposed": null
+    },
+    {
+      "axis": "radii",
+      "title": "Corner radius",
+      "status": "unmeasured",
+      "partial": false,
+      "recorded": null,
+      "scoped": [],
+      "own": null,
+      "corpus": {
+        "status": "not-applicable",
+        "reason": "touch",
+        "lines": [],
+        "notes": []
+      },
+      "floor": null,
+      "options": [
+        {
+          "basis": "engine-default",
+          "values": [
+            10,
+            16
+          ],
+          "from": "brand recipe expressive-brand: control 10px, inset 10px, surface 16px",
+          "source": "engine-default:recipe.expressive-brand (not measured)",
+          "entry": {
+            "kind": "decision",
+            "axis": "radii",
+            "values": [
+              10,
+              16
+            ],
+            "statement": "Corners use these radii: 10, 16px. Basis: engine default, not measured (brand recipe expressive-brand: control 10px, inset 10px, surface 16px).",
+            "approvedBy": "",
+            "date": "",
+            "source": "engine-default:recipe.expressive-brand (not measured)"
+          }
+        }
+      ],
+      "proposed": null
+    },
+    {
+      "axis": "tableRowHeights",
+      "title": "Table row height",
+      "status": "unmeasured",
+      "partial": false,
+      "recorded": null,
+      "scoped": [],
+      "own": null,
+      "corpus": {
+        "status": "not-applicable",
+        "reason": "touch",
+        "lines": [],
+        "notes": []
+      },
+      "floor": null,
+      "options": [
+        {
+          "basis": "engine-default",
+          "values": [
+            40
+          ],
+          "from": "table header cell 40px; body rows have no fixed height",
+          "source": "engine-default:components (not measured)",
+          "entry": {
+            "kind": "decision",
+            "axis": "tableRowHeights",
+            "values": [
+              40
+            ],
+            "statement": "Table rows are 40px tall. Basis: engine default, not measured (table header cell 40px; body rows have no fixed height).",
+            "approvedBy": "",
+            "date": "",
+            "source": "engine-default:components (not measured)"
+          }
+        }
+      ],
+      "proposed": null
+    },
+    {
+      "axis": "spacingBase",
+      "title": "Spacing unit",
+      "status": "unmeasured",
+      "partial": false,
+      "recorded": null,
+      "scoped": [],
+      "own": null,
+      "corpus": {
+        "status": "not-applicable",
+        "reason": "touch",
+        "lines": [],
+        "notes": []
+      },
+      "floor": null,
+      "options": [
+        {
+          "basis": "engine-default",
+          "values": [
+            4
+          ],
+          "from": "every step of the starting scale in rule CRAFT-spacing-scale is a multiple of 4",
+          "source": "engine-default:rule.CRAFT-spacing-scale (not measured)",
+          "entry": {
+            "kind": "decision",
+            "axis": "spacingBase",
+            "values": [
+              4
+            ],
+            "statement": "Spacing follows a 4px unit. Basis: engine default, not measured (every step of the starting scale in rule CRAFT-spacing-scale is a multiple of 4).",
+            "approvedBy": "",
+            "date": "",
+            "source": "engine-default:rule.CRAFT-spacing-scale (not measured)"
+          }
+        }
+      ],
+      "proposed": null
+    }
+  ],
+  "system": {
+    "look": {
+      "recipe": "expressive-brand",
+      "height": 40,
+      "values": [
+        28,
+        32,
+        36,
+        40,
+        44,
+        52
+      ]
+    },
+    "heightRow": "H0",
+    "recorded": null,
+    "corners": {
+      "controlRadius": null,
+      "fieldRadius": null
+    },
+    "intro": "What the shipped components draw with brand recipe `expressive-brand`, and what this project's ledger records. The brand recipe's values are engine defaults, not measured; counts over measured design systems are under \"Details and counts\".",
+    "rows": [
+      {
+        "key": "controlHeight",
+        "name": "Default height of controls (buttons, inputs, selects, tabs)",
+        "value": "40px; the other shipped sizes are 28, 32, 36, 44, 52px",
+        "from": "the brand recipe, not measured. Not recorded."
+      },
+      {
+        "key": "controlRadius",
+        "name": "Corner of buttons and the controls that share it",
+        "value": "10px",
+        "from": "the brand recipe, not measured"
+      },
+      {
+        "key": "fieldRadius",
+        "name": "Corner of inputs, selects, and textareas",
+        "value": "the skin's corner",
+        "from": "the skin, not measured; no brand recipe sets it"
+      },
+      {
+        "key": "insetRadius",
+        "name": "Corner of list rows",
+        "value": "10px",
+        "from": "the brand recipe, not measured"
+      },
+      {
+        "key": "surfaceRadius",
+        "name": "Corner of cards",
+        "value": "16px",
+        "from": "the brand recipe, not measured"
+      },
+      {
+        "key": "surfacePadding",
+        "name": "Padding inside a section card and the other pattern cards",
+        "value": "not a fixed value in this brand recipe",
+        "from": "the brand recipe, not measured"
+      },
+      {
+        "key": "sectionGap",
+        "name": "Gap between sections",
+        "value": "not a fixed value in this brand recipe",
+        "from": "the brand recipe, not measured"
+      },
+      {
+        "key": "pageGutter",
+        "name": "Side margin of the page",
+        "value": "not a fixed value in this brand recipe",
+        "from": "the brand recipe, not measured"
+      }
+    ],
+    "notes": [
+      "Floor: rule `CRAFT-control-heights` says \"Touch surfaces provide at least 44px targets\". The default height drawn here, 40px, is under it."
+    ],
+    "take": {
+      "kind": "floor",
+      "entry": null,
+      "id": null,
+      "height": 44,
+      "pinned": false
+    }
+  }
+}

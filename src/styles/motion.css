@@ -1,0 +1,60 @@
+/* "El vapor que guía" — un solo lenguaje de movimiento (Silk restrained).
+   Solo transform/opacity. Con prefers-reduced-motion: reduce no se anima nada y todo queda visible. */
+
+@keyframes vapor {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(-2.5px); opacity: 0.35; }
+}
+
+@keyframes revelar {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes acercar {
+  to { transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. Volutas del logo en la portada */
+  .hero-logo .vapor {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: vapor 3.2s var(--ease-silk) infinite;
+  }
+  .hero-logo .vapor-2 { animation-delay: 0.4s; }
+
+  /* 2a. Reveals ligados al scroll (sin JS) donde el navegador lo soporta */
+  @supports (animation-timeline: view()) {
+    [data-reveal] {
+      animation: revelar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+    .hero-media img {
+      animation: acercar linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+  }
+
+  /* 2b. Respaldo con IntersectionObserver: reveal.ts pone .reveal-on solo si va a observar; sin JS todo queda visible */
+  @supports not (animation-timeline: view()) {
+    .reveal-on [data-reveal] {
+      transition: opacity var(--dur) var(--ease-silk), transform var(--dur) var(--ease-silk);
+    }
+    .reveal-on [data-reveal]:not(.is-visible) { opacity: 0; transform: translateY(24px); }
+  }
+
+  /* 3. Transición entre páginas */
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 320ms; animation-timing-function: var(--ease-silk); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+  .boton:active, .tarjeta:hover img { transform: none !important; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}

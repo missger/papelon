@@ -1,0 +1,19 @@
+{
+  "name": "Toulouse Café Bistró",
+  "short_name": "Toulouse",
+  "description": "Un rincón de Francia en Santiago. Carta, horario y cómo llegar.",
+  "lang": "es-CL",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#060301",
+  "theme_color": "#060301",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "La carta", "url": "carta", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

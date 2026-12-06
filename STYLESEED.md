@@ -1,0 +1,28 @@
+# StyleSeed — Design Lock
+<!-- Selections persist here. This file cannot waive StyleSeed core invariants. -->
+- App domain: ecommerce
+- Surface: website
+- Surface adapter: product-ui
+- Page type: landing
+- Output grammar: commerce-conversion
+- Grammar path: built-in:engine/RULESETS.md
+- Grammar fallback: consumer-service
+- Reference confidence: n/a
+- Brand recipe: expressive-brand
+- Palette recipe: signal-coral
+- Key color: #E6007E
+- Palette character: vivid
+- Palette mode: light
+- Palette harmony: contrast
+- Surface temperature: warm
+- Aesthetic profile: none
+- Skin: custom
+- Primary action: #E6007E
+- Font: Bricolage Grotesque (títulos gruesos y cuerpo, una sola familia variable)
+- Radius: soft
+- Elevation: light=papel sobre mesa: sombra corta y nítida bajo pliegos y tarjetas; tonal en el resto
+- Density: comfortable
+- Motion: Spring standard
+- Imagery/data role: product-proof-first: los diseños y el regalo envuelto son la prueba; nada de fotos de personas
+- Signature move: "el envoltorio": una caja en CSS 3D se envuelve con el diseño al hacer scroll; marcas de corte y cruces de registro de imprenta como firma gráfica
+- Locked: 2026-12-06

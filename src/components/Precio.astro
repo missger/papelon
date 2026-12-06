@@ -1,0 +1,15 @@
+---
+import { formatoPrecio } from '../lib/precio';
+interface Props { valor: number; desde?: boolean }
+const { valor, desde = false } = Astro.props;
+---
+<span class="precio">{desde && 'desde '}{formatoPrecio(valor)}</span>
+
+<style>
+  .precio {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    color: var(--brand-sand);
+  }
+</style>

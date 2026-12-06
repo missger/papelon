@@ -1,0 +1,47 @@
+---
+import { ruta } from '../lib/ruta';
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import '../styles/motion.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** false cuando la página usa la barra del kit app (ya lleva la franja) */
+  franja?: boolean;
+}
+const { title, description, franja = true } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#FCF1E7" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href={ruta("/favicon.svg")} />
+    <link rel="apple-touch-icon" href={ruta("/icons/apple-180.png")} />
+    <link rel="manifest" href={ruta("/manifest.webmanifest")} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="es_CL" />
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="salto" href="#contenido">Saltar al contenido</a>
+    <slot />
+    <script>
+      import '../scripts/reveal';
+    </script>
+    {import.meta.env.PROD && (
+      <script is:inline define:vars={{ swUrl: ruta('/sw.js') }}>
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', () => navigator.serviceWorker.register(swUrl));
+        }
+      </script>
+    )}
+  </body>
+</html>

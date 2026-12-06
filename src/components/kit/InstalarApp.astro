@@ -1,0 +1,52 @@
+---
+/* Kit app · aviso "Instálala en tu celular". Android/Chrome: botón real (beforeinstallprompt). iPhone: instrucción. Se descarta y se recuerda. */
+interface Props { nombre: string }
+const { nombre } = Astro.props;
+---
+<aside class="instalar" data-instalar hidden aria-label="Instalar la app">
+  <p><b>Lleva {nombre} en tu celular</b><span data-instalar-ios hidden> · toca <i>Compartir</i> y luego <i>Agregar a inicio</i></span></p>
+  <div class="botones">
+    <button type="button" class="si" data-instalar-si hidden>Instalar</button>
+    <button type="button" class="no" data-instalar-no aria-label="Cerrar aviso">Ahora no</button>
+  </div>
+</aside>
+
+<script>
+  let diferido: (Event & { prompt: () => Promise<void> }) | null = null;
+  const CLAVE = 'instalar:descartado';
+  const descartado = () => { try { return localStorage.getItem(CLAVE) === '1'; } catch { return true; } };
+  const instalada = () => matchMedia('(display-mode: standalone)').matches || (navigator as unknown as { standalone?: boolean }).standalone === true;
+  function mostrar(ios: boolean) {
+    const el = document.querySelector<HTMLElement>('[data-instalar]');
+    if (!el || descartado() || instalada()) return;
+    el.querySelector<HTMLElement>('[data-instalar-ios]')!.hidden = !ios;
+    el.querySelector<HTMLElement>('[data-instalar-si]')!.hidden = ios;
+    el.hidden = false;
+  }
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); diferido = e as typeof diferido; setTimeout(() => mostrar(false), 6000); });
+  document.addEventListener('astro:page-load', () => {
+    if (/iphone|ipad|ipod/i.test(navigator.userAgent)) setTimeout(() => mostrar(true), 8000);
+  });
+  document.addEventListener('click', async (e) => {
+    const t = e.target as HTMLElement;
+    const el = document.querySelector<HTMLElement>('[data-instalar]');
+    if (t.closest('[data-instalar-no]')) { try { localStorage.setItem(CLAVE, '1'); } catch { /* */ } if (el) el.hidden = true; }
+    if (t.closest('[data-instalar-si]') && diferido) { await diferido.prompt(); diferido = null; if (el) el.hidden = true; }
+  });
+</script>
+
+<style>
+  .instalar {
+    position: fixed; left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); z-index: 61;
+    bottom: calc(108px + env(safe-area-inset-bottom)); max-width: 520px; margin-inline: auto;
+    display: flex; gap: var(--space-3, 12px); align-items: center; justify-content: space-between; flex-wrap: wrap;
+    padding: 12px 14px; border-radius: 14px; background: var(--kit-fg, var(--ss-foreground)); color: var(--kit-bg, var(--ss-surface));
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.3); font-size: 0.875rem;
+  }
+  .instalar[hidden] { display: none; }
+  .instalar p { margin: 0; flex: 1 1 200px; }
+  .botones { display: flex; gap: 8px; }
+  button { min-height: 44px; padding: 0 14px; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; border: 0; }
+  .si { background: var(--kit-accent, var(--ss-primary)); color: var(--kit-accent-fg, var(--ss-primary-foreground)); }
+  .no { background: transparent; color: inherit; text-decoration: underline; }
+</style>

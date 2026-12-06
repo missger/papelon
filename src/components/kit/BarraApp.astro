@@ -1,0 +1,87 @@
+---
+/*
+ * Kit app · barra inferior tipo app. Lleva arriba la franja "Propuesta de diseño – demo · por GerLabs"
+ * (reemplaza a Franja.astro en las páginas que usan la barra).
+ * Colores por variables con respaldo a los tokens de StyleSeed: --kit-bg, --kit-fg, --kit-muted, --kit-accent, --kit-accent-fg.
+ */
+import Icono, { type NombreIcono } from '../Icono.astro';
+type Item = { href: string; label: string; icono: NombreIcono; id: string };
+type Accion = { label: string; icono: NombreIcono } & ({ tipo: 'pedido' } | { tipo: 'link'; href: string; externo?: boolean });
+interface Props { items: Item[]; accion: Accion; actual?: string; franja?: boolean }
+const { items, accion, actual, franja = true } = Astro.props;
+const mitad = Math.ceil(items.length / 2);
+---
+<nav class="barra-app" aria-label="Navegación de la app">
+  <ul role="list">
+    {items.slice(0, mitad).map((i) => (
+      <li><a href={i.href} aria-current={actual === i.id ? 'page' : undefined}><Icono nombre={i.icono} tamano={22} /><span>{i.label}</span></a></li>
+    ))}
+    <li class="centro">
+      {accion.tipo === 'pedido'
+        ? <button type="button" class="accion" data-abrir-pedido aria-haspopup="dialog"><Icono nombre={accion.icono} tamano={24} /><span>{accion.label}</span><b class="insignia" data-pedido-cant hidden>0</b></button>
+        : <a class="accion" href={accion.href} {...(accion.externo ? { target: '_blank', rel: 'noopener' } : {})}><Icono nombre={accion.icono} tamano={24} /><span>{accion.label}</span>{accion.externo && <span class="sr-only"> (se abre en otra pestaña)</span>}</a>}
+    </li>
+    {items.slice(mitad).map((i) => (
+      <li><a href={i.href} aria-current={actual === i.id ? 'page' : undefined}><Icono nombre={i.icono} tamano={22} /><span>{i.label}</span></a></li>
+    ))}
+  </ul>
+  {franja && <p class="franja-kit">Propuesta de diseño – demo · por GerLabs</p>}
+</nav>
+
+<script>
+  // Las secciones .diferida usan content-visibility:auto (alto estimado): el salto a #ancla cae corrido.
+  // Se reajusta cuando la sección ya se pintó.
+  function ajustarAncla() {
+    const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!el) return;
+    const ir = () => el.scrollIntoView({ block: 'start' });
+    requestAnimationFrame(() => requestAnimationFrame(ir));
+    setTimeout(ir, 350);
+  }
+  document.addEventListener('astro:page-load', ajustarAncla);
+  window.addEventListener('hashchange', ajustarAncla);
+</script>
+
+<style>
+  .barra-app {
+    --_bg: var(--kit-bg, var(--ss-surface));
+    --_fg: var(--kit-fg, var(--ss-foreground));
+    --_muted: var(--kit-muted, var(--ss-muted-foreground));
+    --_ac: var(--kit-accent, var(--ss-primary));
+    --_acfg: var(--kit-accent-fg, var(--ss-primary-foreground));
+    position: fixed; inset: auto 0 0 0; z-index: 60;
+    background: var(--_bg); color: var(--_fg);
+    border-top: 1px solid color-mix(in srgb, var(--_fg) 14%, transparent);
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -8px 24px rgb(0 0 0 / 0.18);
+  }
+  .franja-kit {
+    margin: 0; padding: 3px max(var(--space-4, 16px), env(safe-area-inset-left));
+    font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.06em; text-align: center;
+    background: var(--_fg); color: var(--_bg);
+  }
+  ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; max-width: 560px; margin: 0 auto; padding: 0 max(4px, env(safe-area-inset-left)); list-style: none; }
+  li { display: flex; justify-content: center; }
+  a, .accion { font: inherit; }
+  li > a:not(.accion) {
+    display: grid; justify-items: center; gap: 2px; min-height: 56px; min-width: 44px; width: 100%; padding: 8px 2px 6px;
+    text-decoration: none; color: var(--_muted); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.02em;
+  }
+  li > a[aria-current='page'] { color: var(--_fg); }
+  li > a[aria-current='page'] span { text-decoration: underline; text-decoration-color: var(--_ac); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .accion {
+    position: relative; display: grid; justify-items: center; align-content: center; gap: 2px;
+    width: 64px; height: 64px; margin-top: -22px; border: 0; border-radius: 50%; cursor: pointer;
+    background: var(--_ac); color: var(--_acfg); text-decoration: none;
+    font-size: 0.625rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+    box-shadow: 0 0 0 4px var(--_bg), 0 6px 16px rgb(0 0 0 / 0.3);
+  }
+  .accion:active { transform: scale(0.96); }
+  .insignia {
+    position: absolute; top: 2px; right: 2px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
+    background: var(--_fg); color: var(--_bg); font-size: 0.6875rem; line-height: 20px; text-align: center;
+  }
+  .insignia[hidden] { display: none; }
+  :global(body) { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  @media (prefers-reduced-motion: no-preference) { .accion { transition: transform 150ms ease; } }
+</style>
