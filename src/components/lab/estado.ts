@@ -61,7 +61,7 @@ export function rehacer(): void {
   marcar(); autoguardar();
 }
 
-type Origen = 'enlace' | 'plantilla' | 'borrador' | 'nuevo';
+export type Origen = 'enlace' | 'plantilla' | 'borrador' | 'nuevo';
 
 /** Prioridad: #d= → ?plantilla= → borrador → nuevo. Lo que falla deja un error legible y cae al siguiente. */
 export async function cargarInicial(url: URL, storage: Almacen): Promise<{ diseno: Diseno; origen: Origen; error?: string }> {

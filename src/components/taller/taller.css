@@ -1,0 +1,143 @@
+/* El Taller de Don Pliego — estilo v4: borde de tinta grueso, sombra dura, crema de fondo. Mobile-first desde 360 px. */
+.taller { height: calc(100dvh - var(--alto-encabezado, 63px)); background: var(--dp-crema); color: var(--dp-tinta); }
+.t-cargando { background: var(--dp-crema); }
+.t-cuerpo { display: flex; flex-direction: column; height: 100%; max-width: 1200px; margin-inline: auto; }
+
+/* Barra de pasos 1–4 */
+.t-pasos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-1); margin: 0; padding: var(--space-2) var(--space-3) 0; list-style: none; }
+.t-pasos li { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 0.8125rem; font-weight: 600; opacity: .6; }
+.t-pasos li.ahora, .t-pasos li.hecho { opacity: 1; }
+.t-paso-num { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border: 2.5px solid var(--dp-tinta); border-radius: 50%; background: var(--dp-blanco); font-weight: 700; font-size: .8125rem; }
+.t-pasos li.ahora .t-paso-num { background: var(--dp-naranja); }
+.t-pasos li.hecho .t-paso-num { background: var(--dp-verde); }
+.t-paso-nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Don Pliego y su globo */
+.t-cabeza { display: flex; align-items: flex-end; gap: var(--space-2); padding: var(--space-2) var(--space-3) var(--space-1); }
+.t-globo { flex: 1; display: flex; align-items: flex-end; gap: var(--space-2); min-width: 0; }
+.t-globo .don-pliego { flex: none; }
+.t-globo-texto { flex: 1; margin-bottom: 14px; font-size: 0.9375rem; }
+.t-globo-texto::before {
+  content: ''; position: absolute; left: -9px; bottom: 14px; width: 14px; height: 14px; background: var(--dp-blanco);
+  border-left: 3px solid var(--dp-tinta); border-bottom: 3px solid var(--dp-tinta); transform: rotate(45deg);
+}
+.taller--p3 .t-globo .don-pliego { inline-size: 50px !important; }
+.taller--p3 .t-globo-texto { font-size: 0.875rem; padding: var(--space-2) var(--space-3); margin-bottom: 8px; }
+.t-historial { display: flex; gap: var(--space-1); flex: none; margin-bottom: 8px; }
+.t-icono { display: grid; place-items: center; width: var(--tap); height: var(--tap); border: var(--dp-borde); border-radius: 50%; background: var(--dp-blanco); color: var(--dp-tinta); box-shadow: var(--dp-sombra-chica); }
+.t-icono:disabled { opacity: .4; box-shadow: none; }
+.t-aviso { margin: var(--space-1) var(--space-3); padding: var(--space-2) var(--space-3); border: var(--dp-borde); border-radius: var(--radius-control); background: var(--dp-amarillo); font-weight: 600; font-size: .875rem; }
+.t-enlace { min-height: var(--tap); padding-inline: var(--space-2); border: 0; background: transparent; color: var(--dp-morado); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+
+/* Contenido del paso */
+.t-contenido { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-3); }
+.t-titulo { font-size: 1.25rem; font-weight: 700; margin-block: var(--space-2) var(--space-3); }
+.t-subtitulo { font-size: 1rem; font-weight: 700; margin-block: var(--space-4) var(--space-2); }
+.t-pestanas { display: flex; gap: var(--space-2); overflow-x: auto; padding-bottom: var(--space-3); scrollbar-width: none; }
+.t-pestanas .chip { flex: none; }
+.t-pronto { margin-left: 6px; font-size: .6875rem; font-weight: 700; text-transform: uppercase; color: var(--dp-morado); }
+.t-objetos { margin-top: var(--space-5); }
+.t-grilla-objetos { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-2); margin: 0 0 var(--space-3); padding: 0; list-style: none; }
+.t-objeto { width: 100%; justify-content: center; }
+.t-fila { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.t-chico { min-height: var(--tap); padding: var(--space-2) var(--space-4); font-size: .9375rem; box-shadow: var(--dp-sombra-chica); }
+.t-medidas { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
+.t-medidas label { display: grid; gap: 4px; font-weight: 600; font-size: .875rem; }
+.t-medidas input { min-height: var(--tap); width: 100%; padding-inline: var(--space-2); border: var(--dp-borde); border-radius: var(--radius-control); background: var(--dp-blanco); font: inherit; font-size: 1rem; }
+.t-medidas .boton { grid-column: span 3; }
+.t-recomendacion { display: flex; align-items: center; gap: var(--space-4); margin-top: var(--space-4); padding: var(--space-4); border: var(--dp-borde); border-radius: var(--radius-card); background: var(--dp-verde); box-shadow: var(--dp-sombra); font-weight: 600; }
+.t-recomendacion svg { flex: none; width: 72px; height: auto; }
+
+.t-paso2 { display: grid; gap: var(--space-4); }
+.t-cero { display: flex; align-items: center; gap: var(--space-4); width: 100%; padding: var(--space-4); text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.t-cero span { display: grid; gap: 2px; }
+.t-cero b { font-size: 1.125rem; }
+.t-vacio { font-weight: 600; }
+.t-bases { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.t-base { display: grid; gap: var(--space-2); width: 100%; padding: var(--space-2); font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.t-base img { width: 100%; height: auto; border-radius: 8px; border: 2.5px solid var(--dp-tinta); }
+.t-base b { font-size: .9375rem; padding-inline: 2px; }
+.t-cero:active, .t-base:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--dp-tinta); }
+
+/* Paso 3: lienzo arriba, panel abajo */
+.t-contenido--3 { display: flex; overflow: hidden; padding: 0 var(--space-3) var(--space-2); }
+.t-paso3 { flex: 1; display: flex; flex-direction: column; gap: var(--space-2); min-height: 0; min-width: 0; }
+.t-lienzo { position: relative; flex: 1; min-height: 150px; display: grid; border: var(--dp-borde); border-radius: var(--radius-card); background: var(--dp-blanco); overflow: hidden; }
+.t-lienzo > .lienzo, .t-lienzo > .vista, .t-lienzo > .mockup { grid-area: 1 / 1; grid-row: 1 !important; grid-column: 1 !important; min-height: 0; }
+.t-ayuda {
+  position: absolute; left: 50%; top: var(--space-3); transform: translateX(-50%); z-index: 2; display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: var(--tap); padding: 0 var(--space-4); border: var(--dp-borde); border-radius: var(--radius-pill); background: var(--dp-amarillo); box-shadow: var(--dp-sombra-chica);
+  font: 600 .875rem/1.2 var(--font-sans); color: var(--dp-tinta); white-space: nowrap; cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) { .t-ayuda { animation: t-asoma 420ms var(--ease-spring) both; } @keyframes t-asoma { from { opacity: 0; transform: translate(-50%, -10px); } } }
+.t-progreso { display: grid; gap: 6px; width: 100%; min-height: var(--tap); padding: var(--space-2) var(--space-3); border: var(--dp-borde); border-radius: var(--radius-control); background: var(--dp-blanco); font: inherit; font-size: .9375rem; color: inherit; text-align: left; cursor: pointer; }
+.t-progreso-barra { display: block; height: 8px; border: 2px solid var(--dp-tinta); border-radius: 999px; background: var(--dp-crema); overflow: hidden; }
+.t-progreso-barra i { display: block; height: 100%; background: var(--dp-morado); transition: width var(--dur) var(--ease-spring); }
+.t-panel { max-height: 34dvh; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-3); border: var(--dp-borde); border-radius: var(--radius-card); background: var(--dp-blanco); }
+.t-panel > * + * { margin-top: var(--space-4); }
+.t-pedido { padding: var(--space-4); max-width: 560px; margin-inline: auto; }
+
+/* Botonera fija abajo: sticky + safe-area; con el teclado abierto el viewport se achica (interactive-widget) y sigue visible */
+.t-botonera {
+  position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) calc(var(--space-2) + env(safe-area-inset-bottom)); border-top: var(--dp-borde); background: var(--dp-crema);
+}
+.t-botonera .boton { min-height: var(--tap-cta); }
+.t-botonera .boton--primario { margin-left: auto; }
+
+/* Orden del Taller (hoja inferior) */
+.t-velo { position: fixed; inset: 0; z-index: 60; background: rgb(29 18 48 / .45); }
+.t-hoja {
+  position: fixed; inset: auto 0 0 0; z-index: 61; display: grid; gap: var(--space-3); max-height: 85dvh; overflow-y: auto; margin-inline: auto; width: min(560px, 100%);
+  padding: var(--space-4) var(--space-4) calc(var(--space-5) + env(safe-area-inset-bottom)); border: var(--dp-borde); border-bottom: 0; border-radius: 24px 24px 0 0; background: var(--dp-crema);
+}
+@media (prefers-reduced-motion: no-preference) { .t-hoja { animation: subir 260ms var(--ease-spring) both; } }
+.t-hoja-cabeza { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.t-hoja-cabeza h2 { font-size: 1.25rem; font-weight: 700; outline-offset: 4px; }
+.t-orden { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.t-orden-item { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 52px; padding: var(--space-2) var(--space-3); border: var(--dp-borde); border-radius: var(--radius-control); background: var(--dp-blanco); font: inherit; font-weight: 600; color: inherit; text-align: left; cursor: pointer; }
+.t-orden-item small { margin-left: auto; font-size: .8125rem; }
+.t-orden-num { display: grid; place-items: center; width: 30px; height: 30px; border: 2.5px solid var(--dp-tinta); border-radius: 50%; font-weight: 700; }
+.t-orden-item--hecho .t-orden-num { background: var(--dp-verde); }
+.t-orden-item--ahora { background: var(--dp-amarillo); box-shadow: var(--dp-sombra-chica); }
+.t-orden-item--ahora .t-orden-num { background: var(--dp-naranja); }
+
+/* Piezas del editor v1 dentro del Taller, en estilo v4 */
+.taller .chip { min-height: var(--tap); padding: 0 var(--space-4); border: 2.5px solid var(--dp-tinta); border-radius: var(--radius-pill); background: var(--dp-blanco); box-shadow: none; color: var(--dp-tinta); font: 600 .9375rem/1.15 var(--font-sans); }
+.taller .chip[aria-pressed='true'] { background: var(--dp-morado); color: var(--dp-blanco); }
+.taller .chip:disabled { opacity: .55; border-style: dashed; }
+.taller .lab-boton { border: var(--dp-borde); border-radius: var(--radius-control); box-shadow: var(--dp-sombra-chica); background: var(--dp-blanco); color: var(--dp-tinta); }
+.taller .lab-boton--primario { background: var(--dp-naranja); color: var(--dp-tinta); }
+.taller .lab-boton--peligro { color: #B3123F; }
+.taller .lab-boton--ahorro { background: var(--dp-verde); color: var(--dp-tinta); }
+.taller .precio-vivo { border: var(--dp-borde); border-radius: var(--radius-control); background: var(--dp-blanco); box-shadow: none; padding: var(--space-2) var(--space-3); }
+.taller .precio-producto, .taller .precio-comparacion { color: color-mix(in srgb, var(--dp-tinta) 75%, transparent); }
+.taller .precio-chiste { color: var(--dp-morado); }
+.taller .sticker { border: 2.5px solid var(--dp-tinta); background: var(--dp-crema); box-shadow: none; }
+.taller .modo { border: 2.5px solid var(--dp-tinta); background: var(--dp-blanco); box-shadow: none; }
+.taller .modo[aria-pressed='true'] { background: var(--dp-morado); color: var(--dp-blanco); }
+.taller .lab-campo input { border: var(--dp-borde); background: var(--dp-blanco); }
+.taller .producto { border: 2.5px solid var(--dp-tinta); box-shadow: none; background: var(--dp-blanco); }
+.taller .producto:has(input:checked) { background: var(--dp-amarillo); }
+.taller .vista-hoja { box-shadow: var(--dp-sombra); }
+@media (max-width: 380px) { .t-paso-nombre { display: none; } .t-pasos { grid-template-columns: repeat(4, auto); justify-content: space-between; } }
+
+/* Escritorio: lienzo a la izquierda, panel a la derecha */
+@media (min-width: 900px) {
+  .t-paso3 { display: grid; grid-template-columns: minmax(0, 1fr) 400px; grid-template-rows: auto auto minmax(0, 1fr); gap: var(--space-3); }
+  .t-lienzo { grid-column: 1; grid-row: 1 / 4; }
+  .t-panel { max-height: none; min-height: 0; }
+  .t-contenido--1, .t-contenido--2 { padding-inline: var(--space-6); }
+  .t-bases { grid-template-columns: repeat(3, 1fr); }
+  .taller--p3 .t-globo .don-pliego { inline-size: 68px !important; }
+}
+
+/* Precio vivo compacto en el Taller: la comparación sobra en el celular; la sugerencia de fondo blanco solo en "Fondo" */
+@media (max-width: 899px) { .taller .precio-comparacion { display: none; } }
+.t-paso3:not([data-sub='fondo']) .lab-boton--ahorro { display: none; }
+.taller .lab-boton--ahorro { min-height: var(--tap); margin-top: var(--space-1); }
+@media (max-width: 899px) {
+  .t-panel { max-height: 27dvh; }
+  .taller .precio-producto { font-size: .8125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .t-lienzo { min-height: 190px; }
+}

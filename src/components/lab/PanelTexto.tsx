@@ -9,14 +9,14 @@ import type { CapaTexto } from '../../lib/diseno/esquema.ts';
 
 const EMOJI = /\p{Extended_Pictographic}/u;
 
-export default function PanelTexto() {
+export default function PanelTexto({ rubro }: { rubro?: string } = {}) {
   const sel = capaSeleccionada();
   // Sin selección: el primer texto editable de la plantilla (p. ej. "Nombre del festejado")
   const capa = sel?.tipo === 'texto' ? sel : (diseno.value.motivo.capas.find((c) => c.tipo === 'texto' && c.editable && c.etiquetaCampo) as CapaTexto | undefined);
   // Carga las 6 fuentes para que los chips se vean con su propia letra
   useEffect(() => { asegurarRecursos({ ...diseno.value, motivo: { ...diseno.value.motivo, capas: FUENTES.map((f, i) => ({ tipo: 'texto', id: 'f' + i, x: 0, y: 0, rot: 0, escala: 1, editable: false, texto: 'a', fuente: f.id, tamano_pt: 10, color: '#000000' })) } }); }, []);
 
-  const nuevo = (texto = 'Tu texto') => agregarCapa({ tipo: 'texto', texto, fuente: 'bricolage', tamano_pt: 48, color: '#0E0A07', contorno: { color: '#FFFFFF', ancho_pt: 3 } } as CapaTexto);
+  const nuevo = (texto = 'Tu texto', campo?: string) => agregarCapa({ tipo: 'texto', texto, fuente: 'fredoka', tamano_pt: 48, color: '#1d1230', contorno: { color: '#FFFFFF', ancho_pt: 3 }, ...(campo ? { etiquetaCampo: campo } : {}) } as CapaTexto);
   const cambiar = (f: (c: CapaTexto) => CapaTexto) => capa && cambiarCapa<CapaTexto>(capa.id, f);
 
   if (!capa) return (
@@ -24,7 +24,7 @@ export default function PanelTexto() {
       <button type="button" class="lab-boton lab-boton--primario" onClick={() => nuevo()} disabled={lleno()}>Agregar texto</button>
       {lleno() && <p class="lab-ayuda">Llegaste a 12 elementos: quita uno para agregar otro.</p>}
       <p class="lab-etiqueta">O parte con una frase</p>
-      <div class="chips">{frasesDe(diseno.value.ocasion).map((f) => <button key={f.texto} type="button" class="chip" onClick={() => nuevo(f.texto)} disabled={lleno()}>{f.texto}</button>)}</div>
+      <div class="chips">{frasesDe(diseno.value.ocasion, rubro).map((f) => <button key={f.texto} type="button" class="chip" onClick={() => nuevo(f.texto, f.campo)} disabled={lleno()}>{f.texto}</button>)}</div>
     </div>
   );
 
@@ -46,7 +46,7 @@ export default function PanelTexto() {
       <Muestras colores={TINTAS} valor={capa.color} etiqueta="Color del texto" onElegir={(color) => cambiar((c) => ({ ...c, color }))} />
       <label class="lab-interruptor">
         <input type="checkbox" checked={!!capa.contorno && capa.contorno.ancho_pt > 0}
-          onChange={(e) => cambiar((c) => ({ ...c, contorno: (e.target as HTMLInputElement).checked ? { color: c.color === '#FFFFFF' ? '#0E0A07' : '#FFFFFF', ancho_pt: 3 } : undefined }))} />
+          onChange={(e) => cambiar((c) => ({ ...c, contorno: (e.target as HTMLInputElement).checked ? { color: c.color === '#FFFFFF' ? '#1d1230' : '#FFFFFF', ancho_pt: 3 } : undefined }))} />
         Borde para que resalte
       </label>
       <label class="lab-deslizador">Tamaño

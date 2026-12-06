@@ -4,10 +4,10 @@ import { diseno } from './estado.ts';
 import { ruta } from '../../lib/ruta.ts';
 import type { CapaSticker } from '../../lib/diseno/esquema.ts';
 
-export default function PanelSticker() {
+export default function PanelSticker({ rubro }: { rubro?: string } = {}) {
   const sel = capaSeleccionada();
   // Solo los stickers de la ocasión del diseño: nunca se cruzan audiencias (tests/ocasiones.test.ts)
-  const lista = stickersDe(diseno.value.ocasion);
+  const lista = stickersDe(diseno.value.ocasion, rubro);
   return (
     <div class="panel-sticker">
       {lleno() && <p class="lab-ayuda">Llegaste a 12 elementos: quita uno para agregar otro.</p>}

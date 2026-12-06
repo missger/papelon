@@ -49,3 +49,15 @@ test('cargarInicial guarda como borrador lo abierto desde plantilla o enlace (pa
   await cargarInicial(U(`#d=${await codificarDiseno(d)}`), s2);
   assert.deepEqual(leerBorrador(s2), d);
 });
+
+test('cargarInicial con plantilla pone diseno.ocasion de la plantilla', async () => {
+  const r = await cargarInicial(U('?plantilla=cumple-dinos'), memoria());
+  assert.equal(r.origen, 'plantilla');
+  assert.equal(r.diseno.ocasion, 'cumpleanos-infantil');
+});
+
+test('enlace v1 sin ocasion carga igual (Review Focus 1)', async () => {
+  const v1 = nuevoDiseno(100); delete (v1 as { ocasion?: string }).ocasion;
+  const r = await cargarInicial(U(`#d=${await codificarDiseno(v1)}`), memoria());
+  assert.deepEqual([r.origen, r.diseno.formato, r.diseno.ocasion], ['enlace', 100, undefined]);
+});
