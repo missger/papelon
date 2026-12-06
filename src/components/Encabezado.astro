@@ -1,22 +1,22 @@
 ---
 import { ruta } from '../lib/ruta';
 import Logo from './Logo.astro';
-interface Props { actual?: 'inicio' | 'navidad' | 'preguntas' | 'carrito' | 'laboratorio' }
+interface Props { actual?: 'inicio' | 'ocasiones' | 'preguntas' | 'carrito' | 'taller' }
 const { actual } = Astro.props;
 const enlaces = [
-  { id: 'navidad', href: ruta('/navidad/'), label: 'Navidad' },
+  { id: 'ocasiones', href: ruta('/ocasiones/'), label: 'Ocasiones' },
   { id: 'preguntas', href: ruta('/preguntas/'), label: 'Preguntas' },
   { id: 'carrito', href: ruta('/carrito/'), label: 'Carrito' },
 ] as const;
 ---
 <header class="encabezado">
   <div class="contenedor fila">
-    <a href={ruta('/')} class="marca" aria-label="Papelón, inicio" aria-current={actual === 'inicio' ? 'page' : undefined} transition:name="logo">
+    <a href={ruta('/')} class="marca" aria-label="Donpliego, inicio" aria-current={actual === 'inicio' ? 'page' : undefined} transition:name="logo">
       <Logo />
     </a>
     <nav aria-label="Principal">
       {enlaces.map((e) => <a href={e.href} class="enlace" aria-current={actual === e.id ? 'page' : undefined}>{e.label}</a>)}
-      <a href={ruta('/laboratorio/')} class="cta" aria-current={actual === 'laboratorio' ? 'page' : undefined}>Diseña tu papel</a>
+      <a href={ruta('/taller/')} class="cta boton boton--primario" aria-current={actual === 'taller' ? 'page' : undefined}>Entra al Taller</a>
     </nav>
   </div>
 </header>
@@ -25,20 +25,17 @@ const enlaces = [
   .encabezado {
     position: sticky; top: 0; z-index: 50;
     padding-top: env(safe-area-inset-top);
-    background: var(--ss-background);
-    border-bottom: 1px solid color-mix(in srgb, var(--ss-border) 60%, transparent);
+    background: var(--dp-crema);
+    border-bottom: var(--dp-borde);
   }
   .fila { display: flex; align-items: center; justify-content: space-between; min-height: 60px; gap: var(--space-4); }
   .marca { display: flex; align-items: center; min-height: var(--tap); text-decoration: none; }
   nav { display: none; align-items: center; gap: var(--space-1); }
   .enlace {
     display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: var(--space-3);
-    font-weight: 600; text-decoration: none; color: var(--ss-foreground);
+    font-weight: 600; text-decoration: none; color: var(--dp-tinta);
   }
-  .enlace[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--ss-primary); text-underline-offset: 0.45em; }
-  .cta {
-    display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: var(--space-5); margin-left: var(--space-2);
-    border-radius: var(--radius-pill); background: var(--ss-primary); color: var(--ss-primary-foreground); font-weight: 700; text-decoration: none;
-  }
+  .enlace[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--dp-morado); text-underline-offset: 0.45em; }
+  .cta { margin-left: var(--space-3); min-height: var(--tap); padding-block: var(--space-2); }
   @media (min-width: 900px) { nav { display: flex; } }
 </style>

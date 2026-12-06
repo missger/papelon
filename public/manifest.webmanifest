@@ -1,20 +1,51 @@
 {
-  "name": "Papelón · Papel de regalo personalizado",
-  "short_name": "Papelón",
-  "description": "Diseña papel de regalo con la cara, el nombre o el chiste del festejado.",
+  "name": "Donpliego · Papel de regalo personalizado",
+  "short_name": "Donpliego",
+  "description": "Diseña tu papel de regalo con Don Pliego, paso a paso, desde el celular.",
   "lang": "es-CL",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#FCF1E7",
-  "theme_color": "#FCF1E7",
+  "background_color": "#FFF4D6",
+  "theme_color": "#7A3FD1",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "Diseñar", "url": "laboratorio/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Navidad", "url": "navidad/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    {
+      "name": "Diseñar",
+      "url": "laboratorio/",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Navidad",
+      "url": "navidad/",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }

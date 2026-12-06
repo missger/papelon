@@ -1,15 +1,17 @@
 ---
-/* Wordmark "Papelón" con cruz de registro de imprenta (firma gráfica). Texto real con la fuente de marca. */
-interface Props { class?: string }
-const { class: cls } = Astro.props;
+/* Wordmark "Donpliego" con la cara de Don Pliego (su gorro de pliego doblado es la firma de la marca). */
+import DonPliego from './DonPliego.astro';
+interface Props { class?: string; tam?: number }
+const { class: cls, tam = 40 } = Astro.props;
 ---
 <span class:list={['logo', cls]}>
-  <svg class="registro" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v21M1.5 12h21" stroke="currentColor" stroke-width="2"/></svg>
-  <span class="palabra">Papelón</span>
+  <DonPliego soloCara tam={tam} titulo="" />
+  <span class="palabra">Don<b>pliego</b></span>
 </span>
 
 <style>
-  .logo { display: inline-flex; align-items: center; gap: 0.3em; color: var(--ss-foreground); line-height: 1; }
-  .registro { width: 0.85em; height: 0.85em; color: var(--ss-primary); flex: none; }
-  .palabra { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em; font-size: 1.5rem; font-variation-settings: 'wdth' 90; }
+  .logo { display: inline-flex; align-items: center; gap: 0.35em; color: var(--dp-tinta); line-height: 1; }
+  .logo :global(.don-pliego) { margin-block: -4px; }
+  .palabra { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; letter-spacing: -0.01em; }
+  .palabra b { color: var(--dp-morado); font-weight: 700; }
 </style>

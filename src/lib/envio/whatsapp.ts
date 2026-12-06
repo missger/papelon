@@ -25,14 +25,14 @@ export function mensajePedido(lista: Linea[], datos: { nombre: string; entrega: 
     : tarifa === null ? `Entrega: despacho a ${destino || '(sin comuna)'} · por confirmar`
     : `Entrega: despacho a ${destino} · ${formatoPrecio(tarifa)}`;
   return [
-    'Hola Papelón, quiero pedir:',
+    'Hola Don Pliego, quiero pedir:',
     ...lineas,
     entrega,
     `Total referencial: ${formatoPrecio(total(lista, tarifa ?? 0))}${tarifa === null ? ' + despacho' : ''}`,
     `A nombre de: ${datos.nombre.trim()}`,
     ...(datos.nota?.trim() ? [`Nota: ${datos.nota.trim()}`] : []),
     ...(lista.length ? ['Si usé fotos, te las mando en este mismo chat.'] : []),
-    '(Pedido armado en el laboratorio de Papelón)',
+    '(Pedido armado en el Taller de Don Pliego · Donpliego)',
   ].join('\n');
 }
 

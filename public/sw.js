@@ -1,4 +1,4 @@
-/* Service worker Papelón — shell precacheado, HTML network-first, assets stale-while-revalidate. */
+/* Service worker Donpliego — shell precacheado, HTML network-first, assets stale-while-revalidate. */
 const VERSION = 'ppl-v1';
 // Ruta base donde vive el sitio ("" en la raíz, "/toulouse-cafe-bistro" en GitHub Pages)
 const BASE = new URL(self.registration.scope).pathname.replace(/\/$/, '');

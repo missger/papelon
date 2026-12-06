@@ -7,27 +7,27 @@
     "targetGamut": "sRGB"
   },
   "input": {
-    "keyColor": "#E6007E",
+    "keyColor": "#7A3FD1",
     "mode": "light",
     "character": "vivid",
     "harmony": "contrast",
     "temperature": "warm"
   },
   "normalizedKey": {
-    "hex": "#E6007E",
+    "hex": "#7A3FD1",
     "oklch": {
-      "l": 0.6004,
-      "c": 0.2441,
-      "h": 358.63
+      "l": 0.5217,
+      "c": 0.2113,
+      "h": 296.89
     }
   },
   "decisions": {
     "character": "Vivid character controls lightness/chroma before hue harmony.",
     "accent": {
-      "hue": 240.63,
+      "hue": 178.89,
       "offset": -118,
       "method": "contrast",
-      "avoidsStatusCollisionBy": 92.63
+      "avoidsStatusCollisionBy": 30.89
     },
     "primaryAdjustedForContrast": false,
     "accentAdjustedForContrast": false,
@@ -39,30 +39,30 @@
   },
   "ramps": {
     "primary": {
-      "50": "#FFF6F8",
-      "100": "#FFE3EB",
-      "200": "#FFC5D7",
-      "300": "#FF9ABC",
-      "400": "#FF569C",
-      "500": "#E81581",
-      "600": "#C3006A",
-      "700": "#9C0054",
-      "800": "#73003C",
-      "900": "#4C0026",
-      "950": "#280011"
+      "50": "#F9F7FF",
+      "100": "#EDE7FF",
+      "200": "#DBCFFF",
+      "300": "#C5AEFF",
+      "400": "#AB82FF",
+      "500": "#9656FA",
+      "600": "#7F37DF",
+      "700": "#671EBD",
+      "800": "#4D0094",
+      "900": "#310063",
+      "950": "#180036"
     },
     "accent": {
-      "50": "#F2FAFF",
-      "100": "#D9EFFF",
-      "200": "#B1DEFF",
-      "300": "#77C7FF",
-      "400": "#00A8F8",
-      "500": "#008CCF",
-      "600": "#0073AB",
-      "700": "#005B89",
-      "800": "#004164",
-      "900": "#002942",
-      "950": "#001322"
+      "50": "#E6FFF9",
+      "100": "#A9FFEC",
+      "200": "#00F9D9",
+      "300": "#00DCBF",
+      "400": "#00B8A0",
+      "500": "#009984",
+      "600": "#007E6D",
+      "700": "#006456",
+      "800": "#00483E",
+      "900": "#002E27",
+      "950": "#001612"
     }
   },
   "roles": {
@@ -73,9 +73,9 @@
     "mutedForeground": "#554E49",
     "chromeForeground": "#0E0A07",
     "border": "#C6B8AA",
-    "primary": "#C3006A",
+    "primary": "#8034E2",
     "primaryForeground": "#FFFBF7",
-    "accent": "#006496",
+    "accent": "#006D5E",
     "accentForeground": "#FFFBF7",
     "focus": "#0060A6",
     "success": "#006425",
@@ -117,14 +117,14 @@
     {
       "foreground": "primaryForeground",
       "background": "primary",
-      "ratio": 5.78,
+      "ratio": 5.81,
       "minimum": 4.5,
       "pass": true
     },
     {
       "foreground": "accentForeground",
       "background": "accent",
-      "ratio": 6.25,
+      "ratio": 6.09,
       "minimum": 4.5,
       "pass": true
     },
@@ -168,8 +168,8 @@
   "assetBrief": {
     "anchors": [
       "#FCF1E7",
-      "#C3006A",
-      "#006496"
+      "#8034E2",
+      "#006D5E"
     ],
     "hierarchy": "Assign background, primary, and accent emphasis to the approved image role and content; preserve readable relationships without a fixed area ratio",
     "avoid": [
@@ -185,5 +185,5 @@
     "Reference colors are mapped through semantic roles; components should never consume raw ramp values directly.",
     "Every text, action, status, and focus pair is checked after generation; failing fills are moved in lightness while preserving hue identity."
   ],
-  "css": ":root {\n  --ss-background: #FCF1E7;\n  --ss-surface: #FFFCF9;\n  --ss-chrome: #ECDFD2;\n  --ss-foreground: #0E0A07;\n  --ss-muted-foreground: #554E49;\n  --ss-chrome-foreground: #0E0A07;\n  --ss-border: #C6B8AA;\n  --ss-primary: #C3006A;\n  --ss-primary-foreground: #FFFBF7;\n  --ss-accent: #006496;\n  --ss-accent-foreground: #FFFBF7;\n  --ss-focus: #0060A6;\n  --ss-success: #006425;\n  --ss-success-foreground: #FFFBF7;\n  --ss-warning: #6E4B00;\n  --ss-warning-foreground: #FFFBF7;\n  --ss-danger: #902824;\n  --ss-danger-foreground: #FFFBF7;\n  --ss-primary-50: #FFF6F8;\n  --ss-primary-100: #FFE3EB;\n  --ss-primary-200: #FFC5D7;\n  --ss-primary-300: #FF9ABC;\n  --ss-primary-400: #FF569C;\n  --ss-primary-500: #E81581;\n  --ss-primary-600: #C3006A;\n  --ss-primary-700: #9C0054;\n  --ss-primary-800: #73003C;\n  --ss-primary-900: #4C0026;\n  --ss-primary-950: #280011;\n  --ss-accent-50: #F2FAFF;\n  --ss-accent-100: #D9EFFF;\n  --ss-accent-200: #B1DEFF;\n  --ss-accent-300: #77C7FF;\n  --ss-accent-400: #00A8F8;\n  --ss-accent-500: #008CCF;\n  --ss-accent-600: #0073AB;\n  --ss-accent-700: #005B89;\n  --ss-accent-800: #004164;\n  --ss-accent-900: #002942;\n  --ss-accent-950: #001322;\n}"
+  "css": ":root {\n  --ss-background: #FCF1E7;\n  --ss-surface: #FFFCF9;\n  --ss-chrome: #ECDFD2;\n  --ss-foreground: #0E0A07;\n  --ss-muted-foreground: #554E49;\n  --ss-chrome-foreground: #0E0A07;\n  --ss-border: #C6B8AA;\n  --ss-primary: #8034E2;\n  --ss-primary-foreground: #FFFBF7;\n  --ss-accent: #006D5E;\n  --ss-accent-foreground: #FFFBF7;\n  --ss-focus: #0060A6;\n  --ss-success: #006425;\n  --ss-success-foreground: #FFFBF7;\n  --ss-warning: #6E4B00;\n  --ss-warning-foreground: #FFFBF7;\n  --ss-danger: #902824;\n  --ss-danger-foreground: #FFFBF7;\n  --ss-primary-50: #F9F7FF;\n  --ss-primary-100: #EDE7FF;\n  --ss-primary-200: #DBCFFF;\n  --ss-primary-300: #C5AEFF;\n  --ss-primary-400: #AB82FF;\n  --ss-primary-500: #9656FA;\n  --ss-primary-600: #7F37DF;\n  --ss-primary-700: #671EBD;\n  --ss-primary-800: #4D0094;\n  --ss-primary-900: #310063;\n  --ss-primary-950: #180036;\n  --ss-accent-50: #E6FFF9;\n  --ss-accent-100: #A9FFEC;\n  --ss-accent-200: #00F9D9;\n  --ss-accent-300: #00DCBF;\n  --ss-accent-400: #00B8A0;\n  --ss-accent-500: #009984;\n  --ss-accent-600: #007E6D;\n  --ss-accent-700: #006456;\n  --ss-accent-800: #00483E;\n  --ss-accent-900: #002E27;\n  --ss-accent-950: #001612;\n}"
 }

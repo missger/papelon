@@ -8,7 +8,7 @@ const enlaces = { ab12cd34: 'https://missger.github.io/papelon/laboratorio/#d=XY
 
 test('mensaje con líneas, enlace, despacho y total', () => {
   const m = mensajePedido(agregar([], l), { nombre: 'Ñuño', entrega: 'despacho', destino: 'Providencia' }, enlaces);
-  assert.match(m, /^Hola Papelón/);
+  assert.match(m, /^Hola Don Pliego/);
   assert.match(m, /Pliego 61×70/);
   assert.match(m, /tinta baja/);
   assert.match(m, /\$ 5\.990/);

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "engineVersion": "5.0.0",
   "engineRevision": "sha256:40b9663dcb985e8a4d42ce4c10a5ef5fb881193960bdc536078c3dbbeb9bbdea",
-  "generatedAt": "2026-12-06T03:44:11.938Z",
+  "generatedAt": "2026-12-06T12:34:07.858Z",
   "selection": {
     "agent": "claude",
     "grammar": "commerce-conversion",
@@ -17,7 +17,7 @@
     "palette": "signal-coral",
     "paletteSelection": "signal-coral",
     "paletteGeneration": {
-      "keyColor": "#E6007E",
+      "keyColor": "#7A3FD1",
       "mode": "light",
       "character": "vivid",
       "harmony": "contrast",
@@ -29,26 +29,26 @@
   "bundle": {
     "kind": "bundle",
     "path": ".styleseed/effective-rules.md",
-    "sha256": "05b74a36f777c81dc7087d972803916aa5b382aa7213cc1fc4ba472a77f9baa4",
+    "sha256": "c8bca1495eaa7625b5bc6c3b0343209b9c800576a91c1922b4f51e67e9650d1b",
     "bytes": 31594
   },
   "outputs": [
     {
       "kind": "bundle",
       "path": ".styleseed/effective-rules.md",
-      "sha256": "05b74a36f777c81dc7087d972803916aa5b382aa7213cc1fc4ba472a77f9baa4",
+      "sha256": "c8bca1495eaa7625b5bc6c3b0343209b9c800576a91c1922b4f51e67e9650d1b",
       "bytes": 31594
     },
     {
       "kind": "palette-json",
       "path": ".styleseed/palette.json",
-      "sha256": "c11b18fdc8b8cab1ed52488db1e78102fc1741dc3d9335d0236e2edc07463d3b",
+      "sha256": "c2c40ebc6c93a12ecd4c3f38ad108459ce27005b53271efd50a3d159c055c6bf",
       "bytes": 6059
     },
     {
       "kind": "palette-css",
       "path": ".styleseed/palette.css",
-      "sha256": "a196e5aef52f4673bb6f3d4a98758aa611e1d57f6ebaf7de1082ae9ef9df104b",
+      "sha256": "8aa34712381137657e447e61e968f5fc23d50bf76a66f99ec91a1c1df194e4d0",
       "bytes": 1157
     },
     {
@@ -62,13 +62,13 @@
     "json": {
       "kind": "palette-json",
       "path": ".styleseed/palette.json",
-      "sha256": "c11b18fdc8b8cab1ed52488db1e78102fc1741dc3d9335d0236e2edc07463d3b",
+      "sha256": "c2c40ebc6c93a12ecd4c3f38ad108459ce27005b53271efd50a3d159c055c6bf",
       "bytes": 6059
     },
     "css": {
       "kind": "palette-css",
       "path": ".styleseed/palette.css",
-      "sha256": "a196e5aef52f4673bb6f3d4a98758aa611e1d57f6ebaf7de1082ae9ef9df104b",
+      "sha256": "8aa34712381137657e447e61e968f5fc23d50bf76a66f99ec91a1c1df194e4d0",
       "bytes": 1157
     }
   },
@@ -110,12 +110,12 @@
     },
     {
       "id": "palette",
-      "sha256": "328ab91b89ae2fabe627b5b8f10d595d0aa58465815ca748c461368581e18e94",
+      "sha256": "7405245582a48bdec3d4b25cbf8ec38a5030487ac9ef5adc784c4558b0f524cb",
       "bytes": 2223
     },
     {
       "id": "lock",
-      "sha256": "30fcea49a542cac178f432aec3c3fab4b06695ed9e7f7dff95d62c15a7f1c60a",
+      "sha256": "43e146acf08322abb6e1edf29e5219a0a144fc4f1b380470b52729c038ab622e",
       "bytes": 389
     },
     {

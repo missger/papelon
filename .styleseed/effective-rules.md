@@ -11,7 +11,7 @@
 - Page type: landing
 - Brand recipe: expressive-brand
 - Palette recipe: signal-coral
-- Generated palette: #E6007E · light · vivid · contrast
+- Generated palette: #7A3FD1 · light · vivid · contrast
 - Aesthetic profile: none
 
 Read this bundle before implementation. The agent execution contract is operational; method authority then runs core → grammar → adapter → domain/page → brand recipe → palette recipe → profile → lock → compact craft baseline, with the earlier method layer winning conflicts. Run the code gate and rendered visual gate.
@@ -308,13 +308,13 @@ Sizes, colors, component names, and motion seeds below are contextual starting p
 
 ## Generated semantic palette override
 
-- Key color: #E6007E
+- Key color: #7A3FD1
 - Mode: light
 - Character: vivid
 - Harmony: contrast
 - Surface temperature: warm
-- Semantic roles: background=#FCF1E7 · surface=#FFFCF9 · chrome=#ECDFD2 · foreground=#0E0A07 · mutedForeground=#554E49 · chromeForeground=#0E0A07 · border=#C6B8AA · primary=#C3006A · primaryForeground=#FFFBF7 · accent=#006496 · accentForeground=#FFFBF7 · focus=#0060A6 · success=#006425 · successForeground=#FFFBF7 · warning=#6E4B00 · warningForeground=#FFFBF7 · danger=#902824 · dangerForeground=#FFFBF7
-- Contrast gates: foreground/background=17.72:1 · mutedForeground/background=7.34:1 · foreground/surface=19.29:1 · chromeForeground/chrome=15.07:1 · primaryForeground/primary=5.78:1 · accentForeground/accent=6.25:1 · successForeground/success=7.16:1 · warningForeground/warning=7.64:1 · dangerForeground/danger=8.11:1 · focus/background=5.85:1 · focus/surface=6.37:1
+- Semantic roles: background=#FCF1E7 · surface=#FFFCF9 · chrome=#ECDFD2 · foreground=#0E0A07 · mutedForeground=#554E49 · chromeForeground=#0E0A07 · border=#C6B8AA · primary=#8034E2 · primaryForeground=#FFFBF7 · accent=#006D5E · accentForeground=#FFFBF7 · focus=#0060A6 · success=#006425 · successForeground=#FFFBF7 · warning=#6E4B00 · warningForeground=#FFFBF7 · danger=#902824 · dangerForeground=#FFFBF7
+- Contrast gates: foreground/background=17.72:1 · mutedForeground/background=7.34:1 · foreground/surface=19.29:1 · chromeForeground/chrome=15.07:1 · primaryForeground/primary=5.81:1 · accentForeground/accent=6.09:1 · successForeground/success=7.16:1 · warningForeground/warning=7.64:1 · dangerForeground/danger=8.11:1 · focus/background=5.85:1 · focus/surface=6.37:1
 - Allocation follows the task and approved color roles; there is no universal surface-area percentage for canvas, structure, or accent emphasis.
 - This override replaces the recipe hex values while preserving its product posture and semantic restrictions.
 - Components consume semantic roles. Raw ramp values remain reference tokens.
@@ -330,7 +330,7 @@ Sizes, colors, component names, and motion seeds below are contextual starting p
 - Grammar fallback: consumer-service
 - Brand recipe: expressive-brand
 - Palette recipe: signal-coral
-- Key color: #E6007E
+- Key color: #7A3FD1
 - Palette character: vivid
 - Palette mode: light
 - Palette harmony: contrast

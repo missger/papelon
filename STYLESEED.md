@@ -10,19 +10,19 @@
 - Reference confidence: n/a
 - Brand recipe: expressive-brand
 - Palette recipe: signal-coral
-- Key color: #E6007E
+- Key color: #7A3FD1
 - Palette character: vivid
 - Palette mode: light
 - Palette harmony: contrast
 - Surface temperature: warm
 - Aesthetic profile: none
 - Skin: custom
-- Primary action: #E6007E
-- Font: Bricolage Grotesque (títulos gruesos y cuerpo, una sola familia variable)
-- Radius: soft
-- Elevation: light=papel sobre mesa: sombra corta y nítida bajo pliegos y tarjetas; tonal en el resto
+- Primary action: #7A3FD1
+- Font: Fredoka (títulos 700, interfaz 600, cuerpo 400), redonda de caricatura
+- Radius: round (bordes gruesos 3 px tinta, esquinas 14–20 px)
+- Elevation: sombra negra dura sin desenfoque (4px 4px 0 tinta), estilo caricatura noventera
 - Density: comfortable
 - Motion: Spring standard
 - Imagery/data role: product-proof-first: los diseños y el regalo envuelto son la prueba; nada de fotos de personas
-- Signature move: "el envoltorio": una caja en CSS 3D se envuelve con el diseño al hacer scroll; marcas de corte y cruces de registro de imprenta como firma gráfica
-- Locked: 2026-12-06
+- Signature move: Don Pliego (mascota original, hoja v4) guía cada paso del Taller con su globo de diálogo; paleta multicolor aprobada del Taller (--dp-*) sobre los roles semánticos
+- Locked: 2026-12-06 (iteración 2 Donpliego, aprobada por GerLabs)

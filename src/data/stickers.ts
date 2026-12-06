@@ -1,4 +1,4 @@
-// Stickers del laboratorio. Licencia 'propia': dibujados para Papelón (scripts/stickers.py).
+// Stickers del Taller. Licencia 'propia': dibujados para Donpliego (scripts/stickers.py).
 // Cualquier sticker de terceros necesita licencia permisiva verificada + fuente_url + registro en ../licencias.md.
 import { ocasionPorSlug, type OcasionSlug } from './ocasiones.ts';
 

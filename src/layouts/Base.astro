@@ -1,20 +1,20 @@
 ---
 import { ruta } from '../lib/ruta';
 import { ClientRouter } from 'astro:transitions';
-import fuente from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import fuente from '@fontsource/fredoka/files/fredoka-latin-600-normal.woff2?url';
 import '../styles/global.css';
 import '../styles/motion.css';
 import Encabezado from '../components/Encabezado.astro';
 import Pie from '../components/Pie.astro';
-import KitPapelon from '../components/kit/KitPapelon.astro';
+import KitDonpliego from '../components/kit/KitDonpliego.astro';
 
 interface Props {
   title: string;
   description: string;
-  actual?: 'inicio' | 'navidad' | 'preguntas' | 'carrito' | 'laboratorio';
+  actual?: 'inicio' | 'ocasiones' | 'preguntas' | 'carrito' | 'taller';
   noindex?: boolean;
   pie?: boolean;
-  /** Pantalla de app (laboratorio): sin pie ni barra inferior del kit, que tapan las herramientas. */
+  /** Pantalla de app (el Taller): sin pie ni barra inferior del kit, que tapan las herramientas. */
   app?: boolean;
 }
 const { title, description, actual, noindex = false, pie = true, app = false } = Astro.props;
@@ -28,7 +28,7 @@ const { title, description, actual, noindex = false, pie = true, app = false } =
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#FCF1E7" />
+    <meta name="theme-color" content="#FFF4D6" />
     <meta name="color-scheme" content="light" />
     <link rel="preload" as="font" type="font/woff2" href={fuente} crossorigin />
     <link rel="icon" type="image/svg+xml" href={ruta('/favicon.svg')} />
@@ -44,7 +44,7 @@ const { title, description, actual, noindex = false, pie = true, app = false } =
     <Encabezado actual={actual} />
     <main id="contenido"><slot /></main>
     {pie && !app && <Pie />}
-    {!app && <KitPapelon actual={actual} />}
+    {!app && <KitDonpliego actual={actual} />}
     <script>
       import '../scripts/reveal';
     </script>

@@ -1,4 +1,4 @@
-/* Movimiento Papelón — Spring standard: entradas con un leve rebote, como un papel que cae sobre la mesa.
+/* Movimiento Donpliego — Spring standard: entradas con un leve rebote, como un papel que cae sobre la mesa.
    Solo transform/opacity. Con prefers-reduced-motion: reduce no se anima nada y todo queda visible. */
 
 @keyframes revelar {

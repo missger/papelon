@@ -1,12 +1,14 @@
 @import "../../.styleseed/system.css";
-@import "@fontsource-variable/bricolage-grotesque/wght.css";
+@import "@fontsource/fredoka/latin-400.css";
+@import "@fontsource/fredoka/latin-600.css";
+@import "@fontsource/fredoka/latin-700.css";
 @import "./tokens.css";
 
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  background: var(--ss-background);
-  color: var(--ss-foreground);
+  background: var(--dp-crema);
+  color: var(--dp-tinta);
   font-family: var(--font-sans);
   font-size: 100%;
   line-height: 1.6;
@@ -30,16 +32,16 @@ a { color: inherit; text-underline-offset: 0.2em; }
   border-radius: 4px;
 }
 
-/* Títulos Papelón: grotesca gruesa y apretada */
+/* Títulos Donpliego: redonda gruesa de caricatura */
 .titulo {
   font-family: var(--font-display);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 0.98;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.02;
   font-size: clamp(2rem, 1.4rem + 3vw, 2.75rem); /* 32 → 44 (D-002) */
   text-wrap: balance;
 }
-.titulo em { font-style: normal; color: var(--ss-primary); }
+.titulo em { font-style: normal; color: var(--dp-morado); }
 
 .eyebrow {
   display: inline-flex; align-items: center; gap: var(--space-2);
@@ -47,29 +49,13 @@ a { color: inherit; text-underline-offset: 0.2em; }
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ss-primary);
+  color: var(--dp-morado);
 }
 
-.bajada { font-size: 1.125rem; color: var(--ss-muted-foreground); max-width: 46ch; text-wrap: pretty; }
+.bajada { font-size: 1.125rem; color: color-mix(in srgb, var(--dp-tinta) 78%, transparent); max-width: 46ch; text-wrap: pretty; }
 
 .seccion { padding-block: var(--space-10); }
 .seccion > .contenedor { display: grid; gap: var(--space-6); }
-
-/* Marcas de corte de imprenta en las 4 esquinas (firma gráfica, decorativa) */
-.marcas-corte { position: relative; }
-.marcas-corte::before {
-  content: ""; position: absolute; inset: -10px; pointer-events: none;
-  --m: color-mix(in srgb, var(--ss-foreground) 55%, transparent);
-  background:
-    linear-gradient(var(--m), var(--m)) 0 9px / 14px 1.5px no-repeat,
-    linear-gradient(var(--m), var(--m)) 9px 0 / 1.5px 14px no-repeat,
-    linear-gradient(var(--m), var(--m)) 100% 9px / 14px 1.5px no-repeat,
-    linear-gradient(var(--m), var(--m)) calc(100% - 9px) 0 / 1.5px 14px no-repeat,
-    linear-gradient(var(--m), var(--m)) 0 calc(100% - 9px) / 14px 1.5px no-repeat,
-    linear-gradient(var(--m), var(--m)) 9px 100% / 1.5px 14px no-repeat,
-    linear-gradient(var(--m), var(--m)) 100% calc(100% - 9px) / 14px 1.5px no-repeat,
-    linear-gradient(var(--m), var(--m)) calc(100% - 9px) 100% / 1.5px 14px no-repeat;
-}
 
 /* Secciones bajo el pliegue: no compiten con el LCP */
 .diferida { content-visibility: auto; contain-intrinsic-size: auto 900px; }
@@ -100,3 +86,33 @@ a { color: inherit; text-underline-offset: 0.2em; }
 
 /* Kit app: la barra inferior no tapa el elemento enfocado ni el destino de un ancla */
 html { scroll-padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+
+/* ── Piezas de interfaz del Taller (estilo v4: borde grueso, sombra dura, esquinas redondas, sin temblor) ── */
+.tarjeta { background: var(--dp-blanco); border: var(--dp-borde); border-radius: var(--radius-card); box-shadow: var(--dp-sombra); }
+.globo {
+  position: relative; background: var(--dp-blanco); border: var(--dp-borde); border-radius: 18px;
+  box-shadow: var(--dp-sombra-chica); padding: var(--space-3) var(--space-4); font-weight: 600; line-height: 1.35;
+}
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--tap-cta); padding: var(--space-3) var(--space-5);
+  border: var(--dp-borde); border-radius: var(--radius-control); box-shadow: var(--dp-sombra);
+  font: 700 1.0625rem/1.1 var(--font-sans); color: var(--dp-tinta); background: var(--dp-blanco);
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-spring);
+}
+.boton--primario { background: var(--dp-naranja); }
+.boton--secundario { background: var(--dp-blanco); }
+.boton:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--dp-tinta); }
+.boton:disabled, .boton[aria-disabled='true'] { opacity: .55; cursor: not-allowed; box-shadow: none; }
+.chip {
+  display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-4);
+  border: var(--dp-borde); border-radius: var(--radius-pill); background: var(--dp-blanco);
+  font: 600 0.9375rem/1.1 var(--font-sans); color: var(--dp-tinta); cursor: pointer;
+}
+.chip[aria-pressed='true'] { background: var(--dp-morado); color: var(--dp-blanco); }
+.chip:disabled { opacity: .5; cursor: not-allowed; }
+@media (hover: hover) {
+  .boton:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--dp-tinta); }
+}
+@media (prefers-reduced-motion: reduce) { .boton, .boton:hover, .boton:active { transition: none; transform: none; } }
