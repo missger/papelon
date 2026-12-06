@@ -1,5 +1,6 @@
 // Tramo de tinta de un diseño (spec precios-modelo.md). Puro: lo usan el laboratorio y, después, el servidor.
 import type { Diseno, Fondo } from './esquema.ts';
+import { precio, type ProductoId } from '../../data/precios.ts';
 
 export type Tramo = 'blanco' | 'pastel' | 'color';
 const ORDEN: Tramo[] = ['blanco', 'pastel', 'color'];
@@ -37,3 +38,12 @@ export function cobertura(rgba: Uint8ClampedArray): number {
 export const tramoCobertura = (c: number): Tramo => (c <= 0.25 ? 'blanco' : c <= 0.5 ? 'pastel' : 'color');
 export const tramoFinal = (a: Tramo, b: Tramo): Tramo => ORDEN[Math.max(ORDEN.indexOf(a), ORDEN.indexOf(b))];
 export const tramoDiseno = (d: Diseno, rgba: Uint8ClampedArray): Tramo => tramoFinal(tramoFondo(d.fondo), tramoCobertura(cobertura(rgba)));
+
+/** Cuánto ahorra el cliente si deja el fondo en blanco ("ninguno").
+ *  `rgba` = render actual; `rgbaSinFondo` = el mismo diseño con fondo "ninguno". 0 si ya es blanco o no baja de tramo. */
+export function ahorroFondoBlanco(d: Diseno, rgba: Uint8ClampedArray, rgbaSinFondo: Uint8ClampedArray, p: ProductoId, largo_cm?: number): number {
+  if (d.fondo.tipo === 'ninguno' || p === 'digital') return 0;
+  const ahora = precio(p, tramoDiseno(d, rgba), largo_cm);
+  const sinFondo = precio(p, tramoFinal('blanco', tramoCobertura(cobertura(rgbaSinFondo))), largo_cm);
+  return Math.max(0, ahora - sinFondo);
+}

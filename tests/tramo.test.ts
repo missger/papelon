@@ -35,3 +35,16 @@ test('tramoDiseno combina fondo y píxeles', () => {
   assert.equal(tramoDiseno(nuevoDiseno(), pixeles([255, 255, 255])), 'blanco');
   assert.equal(tramoDiseno(nuevoDiseno(), pixeles([20, 20, 20])), 'color');
 });
+
+test('ahorroFondoBlanco: 0 si ya es blanco; si no, la diferencia de precio con fondo "ninguno"', async () => {
+  const { ahorroFondoBlanco } = await import('../src/lib/diseno/tramo.ts');
+  const { precio } = await import('../src/data/precios.ts');
+  const blanco = pixeles([255, 255, 255]);
+  assert.equal(ahorroFondoBlanco(nuevoDiseno(), blanco, blanco, 'pliego'), 0);
+  const rojo = { ...nuevoDiseno(), fondo: { tipo: 'color', color: '#C3006A' } } as const;
+  assert.equal(ahorroFondoBlanco(rojo, pixeles([195, 0, 106]), blanco, 'pliego'), precio('pliego', 'color') - precio('pliego', 'blanco'));
+  // el motivo ya es denso: sacar el fondo no baja de tramo
+  assert.equal(ahorroFondoBlanco(rojo, pixeles([195, 0, 106]), pixeles([20, 20, 20]), 'pliego'), 0);
+  assert.equal(ahorroFondoBlanco(rojo, pixeles([195, 0, 106]), blanco, 'digital'), 0);
+  assert.equal(ahorroFondoBlanco(rojo, pixeles([195, 0, 106]), blanco, 'a_medida', 120), precio('a_medida', 'color', 120) - precio('a_medida', 'blanco', 120));
+});

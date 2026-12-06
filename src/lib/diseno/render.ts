@@ -155,6 +155,22 @@ export function dibujarCapa(ctx: Ctx2D, capa: Capa, r: Recursos, pxPorCm: number
   ctx.restore();
 }
 
+/** Tamaño en px de una capa sin transformar (escala 1, sin rotar). Lo usan el hit del lienzo y el Transformer. */
+export function medirCapa(ctx: Pick<Ctx2D, 'font' | 'measureText'>, capa: Capa, r: Recursos, pxPorCm: number): { w: number; h: number } {
+  if (capa.tipo === 'texto') {
+    const px = capa.tamano_pt * PT_A_CM * pxPorCm;
+    ctx.font = `800 ${px}px "${familiaDe(capa.fuente)}", sans-serif`;
+    return { w: ctx.measureText(capa.texto).width, h: px };
+  }
+  const w = capa.ancho_cm * pxPorCm;
+  if (capa.tipo === 'sticker') {
+    const im = r.stickers.get(capa.stickerId);
+    return { w, h: im ? (w * im.height) / im.width : w };
+  }
+  const im = r.fotos.get(capa.fotoId);
+  return { w, h: im ? (w * capa.recorte.h * im.height) / (capa.recorte.w * im.width) : w };
+}
+
 export function dibujarMotivo(ctx: Ctx2D, d: Diseno, r: Recursos, pxPorCm: number): void {
   for (const capa of d.motivo.capas) dibujarCapa(ctx, capa, r, pxPorCm);
 }

@@ -58,3 +58,7 @@ export function tablaPrecios() {
   const fila = (p: 'pliego' | 'pliego_xl' | 'kit') => ({ blanco: precio(p, 'blanco'), pastel: precio(p, 'pastel'), color: precio(p, 'color') });
   return { pliego: fila('pliego'), pliego_xl: fila('pliego_xl'), kit: fila('kit') };
 }
+
+/** Producto físico que corresponde a un largo de diseño (el kit se elige al agregar al carrito). */
+export const productoPorLargo = (largo_cm: number): Exclude<ProductoId, 'kit' | 'digital'> =>
+  largo_cm === 70 ? 'pliego' : largo_cm === 100 ? 'pliego_xl' : 'a_medida';

@@ -39,3 +39,8 @@ test('desde = tramo blanco', () => {
   assert.equal(desde('pliego'), 5990);
   assert.equal(desde('kit'), 12990);
 });
+
+test('productoPorLargo: 70 pliego, 100 XL, el resto a medida', async () => {
+  const { productoPorLargo } = await import('../src/data/precios.ts');
+  assert.deepEqual([70, 100, 120, 85, 150].map(productoPorLargo), ['pliego', 'pliego_xl', 'a_medida', 'a_medida', 'a_medida']);
+});

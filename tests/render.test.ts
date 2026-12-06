@@ -39,3 +39,17 @@ test('recurso faltante y texto de 40 caracteres no lanzan', async () => {
   const largo: CapaTexto = { ...(fixture.motivo.capas[1] as CapaTexto), texto: 'Ñ'.repeat(40) };
   dibujarCapa(x, largo, vacio, 20);
 });
+
+test('medirCapa: caja en px de cada tipo de capa (hit del lienzo y Transformer)', async () => {
+  const { medirCapa } = await import('../src/lib/diseno/render.ts');
+  const { createCanvas } = await import('@napi-rs/canvas');
+  const ctx = createCanvas(10, 10).getContext('2d') as any;
+  const r = { fotos: new Map([['f', { width: 200, height: 100 }]]), stickers: new Map([['s', { width: 200, height: 200 }]]) };
+  const b = { id: 'a', x: 0, y: 0, rot: 0, escala: 1, editable: true };
+  assert.deepEqual(medirCapa(ctx, { ...b, tipo: 'sticker', stickerId: 's', ancho_cm: 4 }, r, 10), { w: 40, h: 40 });
+  assert.deepEqual(medirCapa(ctx, { ...b, tipo: 'foto', fotoId: 'f', mascara: 'circulo', recorte: { x: 0, y: 0, w: 1, h: 1 }, ancho_cm: 6 }, r, 10), { w: 60, h: 30 });
+  assert.deepEqual(medirCapa(ctx, { ...b, tipo: 'foto', fotoId: 'no', mascara: 'circulo', recorte: { x: 0, y: 0, w: 1, h: 1 }, ancho_cm: 6 }, r, 10), { w: 60, h: 60 });
+  const t = medirCapa(ctx, { ...b, tipo: 'texto', texto: 'Hola', fuente: 'bricolage', tamano_pt: 72, color: '#000000' }, r, 10);
+  assert.equal(Math.round(t.h), 25); // 72 pt = 2,54 cm → 25,4 px
+  assert.ok(t.w > 30 && t.w < 120, `ancho ${t.w}`);
+});
