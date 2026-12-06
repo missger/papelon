@@ -4,8 +4,8 @@ const BLANCO = '#FFFCF9', TINTA = '#0E0A07', MAGENTA = '#C3006A', ROJO = '#E4252
 
 export const NAVIDAD: Plantilla[] = [
   // — Familia
-  { id: 'familia-tio-famoso', ocasion: 'navidad', subtema: 'familia', nombre: 'El tío famoso',
-    diseno: diseno({
+  { id: 'familia-tio-famoso', ocasion: 'navidad', para: 'familia', nombre: 'El tío famoso',
+    diseno: diseno({ ocasion: 'navidad',
       fondo: { tipo: 'trama', trama: 'nieve', color: '#0F5E3A', color2: '#CFEBDD', escala_cm: 3 },
       motivo: { ancho_cm: 14, alto_cm: 13, capas: [
         foto({ y: -1, ancho: 8, mascara: 'circulo' }),
@@ -14,8 +14,8 @@ export const NAVIDAD: Plantilla[] = [
       ] },
       patron: { modo: 'diagonal', espaciado_cm: 2.5, escala: 1, rotacion: 0, rotacionAleatoria: 0, semilla: 3 },
     }) },
-  { id: 'familia-mejor-regalo', ocasion: 'navidad', subtema: 'familia', nombre: 'Me porté bien',
-    diseno: diseno({
+  { id: 'familia-mejor-regalo', ocasion: 'navidad', para: 'familia', nombre: 'Me porté bien',
+    diseno: diseno({ ocasion: 'navidad',
       fondo: { tipo: 'trama', trama: 'rayas', color: ROJO, color2: '#F04A4F', escala_cm: 2 },
       motivo: { ancho_cm: 16, alto_cm: 9, capas: [
         texto('Me porté', { y: -1.6, fuente: 'navidad', pt: 40, color: BLANCO, contorno: TINTA }),
@@ -24,8 +24,8 @@ export const NAVIDAD: Plantilla[] = [
       ] },
       patron: { modo: 'disperso', espaciado_cm: 2, escala: 1, rotacion: 0, rotacionAleatoria: 12, semilla: 11 },
     }) },
-  { id: 'familia-arbolitos', ocasion: 'navidad', subtema: 'familia', nombre: 'Arbolitos y esferas',
-    diseno: diseno({
+  { id: 'familia-arbolitos', ocasion: 'navidad', para: 'familia', nombre: 'Arbolitos y esferas',
+    diseno: diseno({ ocasion: 'navidad',
       fondo: { tipo: 'color', color: '#FFF3E6' },
       motivo: { ancho_cm: 10, alto_cm: 10, capas: [
         sticker('arbol', { x: -2.2, y: -1, ancho: 5 }),
@@ -35,8 +35,8 @@ export const NAVIDAD: Plantilla[] = [
       patron: { modo: 'diagonal', espaciado_cm: 1, escala: 1, rotacion: 0, rotacionAleatoria: 0, semilla: 5 },
     }) },
   // — Oficina
-  { id: 'oficina-jefe-del-mes', ocasion: 'navidad', subtema: 'oficina', nombre: 'Empleado del mes',
-    diseno: diseno({
+  { id: 'oficina-jefe-del-mes', ocasion: 'navidad', para: 'pega', nombre: 'Empleado del mes',
+    diseno: diseno({ ocasion: 'navidad',
       fondo: { tipo: 'trama', trama: 'cuadrille', color: '#EAF6FD', color2: '#B1DEFF', escala_cm: 1 },
       motivo: { ancho_cm: 13, alto_cm: 13, capas: [
         foto({ y: -1.2, ancho: 7, mascara: 'estrella' }),
@@ -45,8 +45,8 @@ export const NAVIDAD: Plantilla[] = [
       ] },
       patron: { modo: 'grilla', espaciado_cm: 2, escala: 1, rotacion: 0, rotacionAleatoria: 0, semilla: 2 },
     }) },
-  { id: 'oficina-horas-extra', ocasion: 'navidad', subtema: 'oficina', nombre: 'Ho-ho-horas extra',
-    diseno: diseno({
+  { id: 'oficina-horas-extra', ocasion: 'navidad', para: 'pega', nombre: 'Ho-ho-horas extra',
+    diseno: diseno({ ocasion: 'navidad',
       fondo: { tipo: 'color', color: AMARILLO },
       motivo: { ancho_cm: 17, alto_cm: 8, capas: [
         texto('Ho-ho-horas extra', { y: -1.2, fuente: 'bricolage', pt: 34, color: TINTA }),
@@ -56,8 +56,8 @@ export const NAVIDAD: Plantilla[] = [
       ] },
       patron: { modo: 'disperso', espaciado_cm: 2, escala: 1, rotacion: 0, rotacionAleatoria: 10, semilla: 21 },
     }) },
-  { id: 'oficina-post-its', ocasion: 'navidad', subtema: 'oficina', nombre: 'Post-its y café',
-    diseno: diseno({
+  { id: 'oficina-post-its', ocasion: 'navidad', para: 'pega', nombre: 'Post-its y café',
+    diseno: diseno({ ocasion: 'navidad',
       fondo: { tipo: 'trama', trama: 'lunares', color: '#00406A', color2: '#005B89', escala_cm: 1.6 },
       motivo: { ancho_cm: 11, alto_cm: 10, capas: [
         sticker('post-it', { x: -2.4, y: -1.6, rot: -8, ancho: 4.4 }),
@@ -68,8 +68,8 @@ export const NAVIDAD: Plantilla[] = [
       patron: { modo: 'disperso', espaciado_cm: 1, escala: 1, rotacion: 0, rotacionAleatoria: 25, semilla: 8 },
     }) },
   // — Niños
-  { id: 'ninos-nombre-grande', ocasion: 'navidad', subtema: 'ninos', nombre: 'Su nombre bien grande',
-    diseno: diseno({
+  { id: 'ninos-nombre-grande', ocasion: 'navidad', para: 'ninos', nombre: 'Su nombre bien grande',
+    diseno: diseno({ ocasion: 'navidad',
       fondo: { tipo: 'trama', trama: 'zigzag', color: CIAN, color2: '#77C7FF', escala_cm: 2.4 },
       motivo: { ancho_cm: 15, alto_cm: 9, capas: [
         texto('SOFÍA', { y: 0, fuente: 'bungee', pt: 56, color: BLANCO, contorno: TINTA, campo: 'Nombre' }),
@@ -78,8 +78,8 @@ export const NAVIDAD: Plantilla[] = [
       ] },
       patron: { modo: 'diagonal', espaciado_cm: 2, escala: 1, rotacion: 0, rotacionAleatoria: 0, semilla: 4 },
     }) },
-  { id: 'ninos-duende-ayudante', ocasion: 'navidad', subtema: 'ninos', nombre: 'Duende ayudante',
-    diseno: diseno({
+  { id: 'ninos-duende-ayudante', ocasion: 'navidad', para: 'ninos', nombre: 'Duende ayudante',
+    diseno: diseno({ ocasion: 'navidad',
       fondo: { tipo: 'trama', trama: 'lunares', color: VERDE, color2: '#2FB56A', escala_cm: 1.4 },
       motivo: { ancho_cm: 12, alto_cm: 13, capas: [
         foto({ y: -1, ancho: 6.5, mascara: 'circulo' }),
@@ -88,8 +88,8 @@ export const NAVIDAD: Plantilla[] = [
       ] },
       patron: { modo: 'grilla', espaciado_cm: 2, escala: 1, rotacion: 0, rotacionAleatoria: 0, semilla: 6 },
     }) },
-  { id: 'ninos-trineo', ocasion: 'navidad', subtema: 'ninos', nombre: 'Trineo y amigos',
-    diseno: diseno({
+  { id: 'ninos-trineo', ocasion: 'navidad', para: 'ninos', nombre: 'Trineo y amigos',
+    diseno: diseno({ ocasion: 'navidad',
       fondo: { tipo: 'degradado', de: '#FFF3E6', a: '#FFE3EB', angulo: 90 },
       motivo: { ancho_cm: 12, alto_cm: 10, capas: [
         sticker('trineo', { x: -2, y: 1.6, ancho: 5 }),

@@ -1,9 +1,10 @@
 // Ayudas para escribir plantillas cortas y legibles. Todo termina validado por DisenoSchema (tests/catalogo.test.ts).
 import type { Capa, Diseno } from '../../lib/diseno/esquema.ts';
 import type { FuenteId } from '../../lib/diseno/fuentes.ts';
-import type { SubtemaSlug } from '../ocasiones.ts';
+import type { OcasionSlug } from '../ocasiones.ts';
 
-export type Plantilla = { id: string; ocasion: 'navidad'; subtema: SubtemaSlug; nombre: string; diseno: Diseno };
+/** `para`: filtro de las ocasiones mixtas (Navidad, Amigo Secreto). `rubro`: solo Días por rubro. */
+export type Plantilla = { id: string; ocasion: OcasionSlug; para?: 'familia' | 'pega' | 'ninos'; rubro?: string; nombre: string; diseno: Diseno };
 
 let n = 0;
 const id = (p: string) => `${p}${++n}`;

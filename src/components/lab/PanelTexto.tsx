@@ -4,7 +4,7 @@ import { agregarCapa, cambiarCapa, capaSeleccionada, lleno, quitarCapa } from '.
 import { asegurarRecursos } from './recursos.ts';
 import { Muestras, TINTAS } from './colores.tsx';
 import { FUENTES } from '../../lib/diseno/fuentes.ts';
-import { FRASES } from '../../data/frases.ts';
+import { frasesDe } from '../../data/frases.ts';
 import type { CapaTexto } from '../../lib/diseno/esquema.ts';
 
 const EMOJI = /\p{Extended_Pictographic}/u;
@@ -24,7 +24,7 @@ export default function PanelTexto() {
       <button type="button" class="lab-boton lab-boton--primario" onClick={() => nuevo()} disabled={lleno()}>Agregar texto</button>
       {lleno() && <p class="lab-ayuda">Llegaste a 12 elementos: quita uno para agregar otro.</p>}
       <p class="lab-etiqueta">O parte con una frase</p>
-      <div class="chips">{FRASES.map((f) => <button key={f} type="button" class="chip" onClick={() => nuevo(f)} disabled={lleno()}>{f}</button>)}</div>
+      <div class="chips">{frasesDe(diseno.value.ocasion).map((f) => <button key={f.texto} type="button" class="chip" onClick={() => nuevo(f.texto)} disabled={lleno()}>{f.texto}</button>)}</div>
     </div>
   );
 

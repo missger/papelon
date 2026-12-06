@@ -4,11 +4,9 @@ import { readFileSync, statSync } from 'node:fs';
 import { STICKERS } from '../src/data/stickers.ts';
 import { FRASES } from '../src/data/frases.ts';
 
-test('al menos 20 stickers, ids únicos y con subtema', () => {
+test('al menos 20 stickers e ids únicos', () => {
   assert.ok(STICKERS.length >= 20);
   assert.equal(new Set(STICKERS.map((s) => s.id)).size, STICKERS.length);
-  for (const s of STICKERS) assert.ok(s.subtemas.length > 0, s.id);
-  for (const sub of ['familia', 'oficina', 'ninos'] as const) assert.ok(STICKERS.filter((s) => s.subtemas.includes(sub)).length >= 4, sub);
 });
 
 test('cada archivo existe, pesa < 4 KB y es SVG seguro', () => {
@@ -26,8 +24,9 @@ test('licencia de terceros ⇒ fuente_url', () => {
 });
 
 test('frases propias cortas (caben en una capa de texto)', () => {
-  assert.ok(FRASES.length >= 6);
-  for (const f of FRASES) assert.ok(f.length <= 40, f);
+  const todas = Object.values(FRASES).flat();
+  assert.ok(todas.length >= 6);
+  for (const f of todas) assert.ok(f.texto.length <= 40, f.texto);
 });
 
 test('todo SVG rasterizable declara width y height (sin eso Skia y los navegadores asumen 150 px)', () => {

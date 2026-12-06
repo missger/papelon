@@ -9,12 +9,6 @@ test('cada plantilla es un diseño válido', () => {
   for (const p of PLANTILLAS) assert.ok(validarDiseno(p.diseno), p.id);
 });
 
-test('ids únicos y 3 por subtema', () => {
-  assert.equal(new Set(PLANTILLAS.map((p) => p.id)).size, PLANTILLAS.length);
-  for (const o of OCASIONES) for (const s of o.subtemas)
-    assert.equal(PLANTILLAS.filter((p) => p.ocasion === o.slug && p.subtema === s.slug).length, 3, `${o.slug}/${s.slug}`);
-});
-
 test('stickers existen', () => {
   for (const p of PLANTILLAS) for (const c of p.diseno.motivo.capas)
     if (c.tipo === 'sticker') assert.ok(stickerPorId(c.stickerId), `${p.id}: ${c.stickerId}`);

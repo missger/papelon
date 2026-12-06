@@ -1,39 +1,9 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { ruta } from '../../lib/ruta';
-import TarjetaPlantilla from '../../components/TarjetaPlantilla.astro';
-import { OCASIONES, type Ocasion } from '../../data/ocasiones';
-import { PLANTILLAS } from '../../data/plantillas/index';
-
-export function getStaticPaths() {
-  const o = OCASIONES.find((x) => x.slug === 'navidad')!;
-  return o.subtemas.map((s) => ({ params: { subtema: s.slug }, props: { s, o } }));
-}
-interface Props { s: Ocasion['subtemas'][number]; o: Ocasion }
-const { s, o } = Astro.props;
-const lista = PLANTILLAS.filter((p) => p.subtema === s.slug);
+export function getStaticPaths() { return ["familia", "oficina", "ninos"].map((subtema) => ({ params: { subtema } })); }
+import { ruta } from "../../lib/ruta";
+const destino = ruta("/ocasiones/");
 ---
-<Base title={`Papel de regalo de Navidad: ${s.nombre} · Papelón`} description={s.descripcion} actual="navidad">
-  <section class="seccion">
-    <div class="contenedor">
-      <div class="cabeza">
-        <a class="volver" href={ruta('/navidad/')}><span aria-hidden="true">←</span> {o.nombre}</a>
-        <h1 class="titulo">{s.nombre}</h1>
-        <p class="bajada">{s.descripcion}</p>
-      </div>
-      <ul role="list" class="grilla">
-        {lista.map((p, j) => <li><TarjetaPlantilla plantilla={p} prioridad={j === 0} /></li>)}
-      </ul>
-      <p class="blanco">¿Nada te convence? <a href={ruta('/laboratorio/')}>Parte de una hoja en blanco</a>.</p>
-    </div>
-  </section>
-</Base>
-
-<style>
-  .cabeza { display: grid; gap: var(--space-3); }
-  .volver { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap); font-weight: 700; text-decoration: none; }
-  .grilla { display: grid; gap: var(--space-6); }
-  .blanco { font-size: 1.125rem; }
-  .blanco a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; color: var(--ss-primary); }
-  @media (min-width: 760px) { .grilla { grid-template-columns: repeat(3, 1fr); } }
-</style>
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content={`0; url=${destino}`}><link rel="canonical" href={destino}><title>Donpliego</title>
+<script is:inline define:vars={{ destino }}>location.replace(destino);</script></head>
+<body><a href={destino}>Ir a las ocasiones</a></body></html>

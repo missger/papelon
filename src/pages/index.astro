@@ -8,8 +8,10 @@ import { OCASIONES } from '../data/ocasiones';
 import { previewDe, PLANTILLAS } from '../data/plantillas/index';
 import { desde } from '../data/precios';
 import { HORARIO, RETIRO } from '../data/negocio';
-const navidad = OCASIONES[0];
-const portada = (sub: string) => PLANTILLAS.find((p) => p.subtema === sub)!;
+const navidad = OCASIONES.find((o) => o.slug === 'navidad')!;
+// Provisorio hasta Task 4 (inicio nuevo): las tres ideas de Navidad v1
+const IDEAS = [{ slug: 'familia', nombre: 'Familia' }, { slug: 'pega', nombre: 'Oficina' }, { slug: 'ninos', nombre: 'Niños' }] as const;
+const portada = (para: string) => PLANTILLAS.find((p) => p.para === para)!;
 ---
 <Base title="Papelón · Papel de regalo personalizado en Santiago" description="Diseña en tu celular papel de regalo con la cara, el nombre o el chiste del festejado. Mañana en tu casa o hoy en Inés de Suárez." actual="inicio">
   <section class="hero">
@@ -45,11 +47,11 @@ const portada = (sub: string) => PLANTILLAS.find((p) => p.subtema === sub)!;
         <h2 id="t-ideas" class="titulo" data-reveal>Ideas para partir</h2>
       </div>
       <ul role="list" class="ideas">
-        {navidad.subtemas.map((s) => {
+        {IDEAS.map((s) => {
           const img = previewDe(portada(s.slug).id);
           return (
             <li data-reveal>
-              <a href={ruta(`/navidad/${s.slug}/`)} class="idea">
+              <a href={ruta(`/laboratorio/?plantilla=${portada(s.slug).id}`)} class="idea">
                 <span class="hoja marcas-corte">
                   <picture>
                     <source srcset={ruta(img.avif)} type="image/avif" />
@@ -57,7 +59,7 @@ const portada = (sub: string) => PLANTILLAS.find((p) => p.subtema === sub)!;
                   </picture>
                 </span>
                 <b>{s.nombre}</b>
-                <span class="muted">{s.descripcion}</span>
+                <span class="muted">{portada(s.slug).nombre}</span>
               </a>
             </li>
           );

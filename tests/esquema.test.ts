@@ -62,3 +62,12 @@ test('rechaza patrones patológicos (paso < 2 cm: decenas de miles de copias con
   d.patron.escala = 1; // paso 2 cm: el mínimo permitido
   assert.ok(validarDiseno(d));
 });
+
+test('acepta ocasion válida y diseño sin ocasion (v1)', () => {
+  assert.ok(validarDiseno({ ...nuevoDiseno(70), ocasion: 'cumpleanos-infantil' }));
+  assert.ok(validarDiseno(nuevoDiseno(70)));
+});
+
+test('rechaza ocasion desconocida', () => {
+  assert.equal(validarDiseno({ ...nuevoDiseno(70), ocasion: 'halloween' }), null);
+});

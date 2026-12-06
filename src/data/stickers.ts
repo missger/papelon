@@ -1,32 +1,41 @@
 // Stickers del laboratorio. Licencia 'propia': dibujados para Papelón (scripts/stickers.py).
 // Cualquier sticker de terceros necesita licencia permisiva verificada + fuente_url + registro en ../licencias.md.
-export type Subtema = 'familia' | 'oficina' | 'ninos';
-export type Sticker = { id: string; nombre: string; subtemas: Subtema[]; archivo: string; licencia: 'propia' | 'mit'; fuente_url?: string };
+import { ocasionPorSlug, type OcasionSlug } from './ocasiones.ts';
 
-const s = (id: string, nombre: string, subtemas: Subtema[]): Sticker =>
-  ({ id, nombre, subtemas, archivo: `stickers/navidad/${id}.svg`, licencia: 'propia' });
+export type Publico = 'todos' | 'adultos' | 'ninos' | 'empresa';
+export type Sticker = { id: string; nombre: string; archivo: string; ocasiones: OcasionSlug[]; publico: Publico; rubros?: string[]; licencia: 'propia' | 'mit'; fuente_url?: string };
+
+// Set Navidad v1 (se redibuja en la fase 2). Los de oficina también sirven para el amigo secreto.
+const nav = (id: string, nombre: string, publico: Publico = 'todos'): Sticker =>
+  ({ id, nombre, archivo: `stickers/navidad/${id}.svg`, ocasiones: publico === 'empresa' ? ['navidad', 'amigo-secreto'] : ['navidad'], publico, licencia: 'propia' });
 
 export const STICKERS: Sticker[] = [
-  s('arbol', 'Árbol', ['familia', 'oficina', 'ninos']),
-  s('regalo', 'Regalo', ['familia', 'oficina', 'ninos']),
-  s('esfera', 'Esfera', ['familia', 'oficina']),
-  s('gorro', 'Gorro', ['familia', 'oficina', 'ninos']),
-  s('reno', 'Reno', ['familia', 'ninos']),
-  s('galleta', 'Galleta', ['familia', 'ninos']),
-  s('muneco-nieve', 'Mono de nieve', ['familia', 'ninos']),
-  s('estrella', 'Estrella', ['familia', 'ninos']),
-  s('vela', 'Vela', ['familia']),
-  s('calcetin', 'Calcetín', ['familia', 'ninos']),
-  s('taza-cafe', 'Café', ['oficina']),
-  s('post-it', 'Post-it', ['oficina']),
-  s('corchete', 'Corchetera', ['oficina']),
-  s('planilla', 'Planilla', ['oficina']),
-  s('ok-jefe', 'Ok del jefe', ['oficina']),
-  s('reloj-horas-extra', 'Horas extra', ['oficina']),
-  s('trineo', 'Trineo', ['ninos', 'familia']),
-  s('duende', 'Duende', ['ninos']),
-  s('dulce', 'Bastón de dulce', ['ninos', 'familia']),
-  s('oso', 'Oso', ['ninos']),
+  nav('arbol', 'Árbol'),
+  nav('regalo', 'Regalo'),
+  nav('esfera', 'Esfera'),
+  nav('gorro', 'Gorro'),
+  nav('reno', 'Reno'),
+  nav('galleta', 'Galleta'),
+  nav('muneco-nieve', 'Mono de nieve'),
+  nav('estrella', 'Estrella'),
+  nav('vela', 'Vela'),
+  nav('calcetin', 'Calcetín'),
+  nav('taza-cafe', 'Café', 'empresa'),
+  nav('post-it', 'Post-it', 'empresa'),
+  nav('corchete', 'Corchetera', 'empresa'),
+  nav('planilla', 'Planilla', 'empresa'),
+  nav('ok-jefe', 'Ok del jefe', 'empresa'),
+  nav('reloj-horas-extra', 'Horas extra', 'empresa'),
+  nav('trineo', 'Trineo'),
+  nav('duende', 'Duende', 'ninos'),
+  nav('dulce', 'Bastón de dulce'),
+  nav('oso', 'Oso', 'ninos'),
 ];
 
 export const stickerPorId = (id: string) => STICKERS.find((x) => x.id === id);
+
+/** Stickers de una ocasión (y su rubro). Sin ocasión (enlace v1): solo los 'todos' de ocasiones listas. */
+export function stickersDe(slug?: OcasionSlug, rubro?: string): Sticker[] {
+  if (!slug) return STICKERS.filter((s) => s.publico === 'todos' && s.ocasiones.some((o) => ocasionPorSlug(o)?.estado === 'lista'));
+  return STICKERS.filter((s) => s.ocasiones.includes(slug) && (!s.rubros || (rubro !== undefined && s.rubros.includes(rubro))));
+}

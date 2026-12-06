@@ -3,6 +3,7 @@
 import * as z from 'zod/mini';
 import { FUENTE_IDS } from './fuentes.ts';
 import { LARGO_MAX, LARGO_MIN } from './medidas.ts';
+import { OCASION_SLUGS } from '../../data/ocasiones.ts';
 
 export const PASO_MIN_CM = 2;
 const num = (min: number, max: number) => z.number().check(z.minimum(min), z.maximum(max));
@@ -78,6 +79,8 @@ export const DisenoSchema = z.strictObject({
   tarjeta: Texto120,
   etiqueta: Texto120,
   tubo: Texto120,
+  /** Ocasión del Taller (iteración 2): reabre el diseño con sus frases y stickers. Opcional: los diseños v1 no la traen. */
+  ocasion: z.optional(z.enum(OCASION_SLUGS)),
 }).check(z.refine(
   // Paso mínimo del patrón 2 cm: un motivo de 2 cm a escala 0,2 sin espacio son ~60.000 copias (congela la pestaña y el PDF)
   (d) => Math.min(d.motivo.ancho_cm, d.motivo.alto_cm) * d.patron.escala + d.patron.espaciado_cm >= PASO_MIN_CM,
