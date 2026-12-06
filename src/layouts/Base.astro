@@ -14,8 +14,10 @@ interface Props {
   actual?: 'inicio' | 'navidad' | 'preguntas' | 'carrito' | 'laboratorio';
   noindex?: boolean;
   pie?: boolean;
+  /** Pantalla de app (laboratorio): sin pie ni barra inferior del kit, que tapan las herramientas. */
+  app?: boolean;
 }
-const { title, description, actual, noindex = false, pie = true } = Astro.props;
+const { title, description, actual, noindex = false, pie = true, app = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -41,8 +43,8 @@ const { title, description, actual, noindex = false, pie = true } = Astro.props;
     <a class="salto" href="#contenido">Saltar al contenido</a>
     <Encabezado actual={actual} />
     <main id="contenido"><slot /></main>
-    {pie && <Pie />}
-    <KitPapelon actual={actual} />
+    {pie && !app && <Pie />}
+    {!app && <KitPapelon actual={actual} />}
     <script>
       import '../scripts/reveal';
     </script>

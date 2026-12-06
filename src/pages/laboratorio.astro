@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import Laboratorio from '../components/lab/Laboratorio.tsx';
+---
+<Base title="Laboratorio · Diseña tu papel · Papelón" description="Diseña tu papel de regalo: foto, nombre, stickers y patrón." actual="laboratorio" app noindex>
+  <Laboratorio client:only="preact">
+    <div slot="fallback" class="lab-esqueleto" aria-busy="true" style="height: calc(100dvh - 61px - env(safe-area-inset-top)); background: var(--ss-chrome);"></div>
+  </Laboratorio>
+</Base>
